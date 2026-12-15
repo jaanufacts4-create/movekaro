@@ -1545,7 +1545,7 @@ async function cloudBoot(){
 function renderLogin(msg){
   $('#loginBody').innerHTML=`<h1>Move<b>Karo</b></h1><p class="tag">${esc(ct('login'))}</p>
   <form id="loginF" class="loginF"><label><span>${esc(ct('mobile'))}</span><input id="lgM" type="text" inputmode="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80" required></label>
-  <label><span>${esc(ct('pass'))}</span><input id="lgP" type="password" inputmode="numeric" autocomplete="current-password" maxlength="32" required></label>
+  <label><span>${esc(ct('pass'))}</span><input id="lgP" type="password" autocomplete="current-password" maxlength="32" required></label>
   <button class="btn" type="submit">${esc(ct('go'))}</button></form><p id="loginErr" class="err">${msg?esc(msg):''}</p><p class="tip">${esc(ct('noAcc'))}</p>`;
   $('#loginF').onsubmit=async e=>{e.preventDefault();$('#loginErr').textContent=ct('loading');
     try{await sbLoad();const{error}=await sb.auth.signInWithPassword({email:toEmail($('#lgM').value),password:$('#lgP').value});
