@@ -1535,7 +1535,7 @@ const CT={
 const ct=k=>CT[L][k];
 const fmtDate=s=>{if(!s)return'—';const d=new Date(s);return d.toLocaleDateString(L==='hi'?'en-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'})};
 async function sbLoad(){if(sb)return sb;const mod=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');sb=mod.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,storageKey:'mk_auth',autoRefreshToken:true}});return sb}
-const toEmail=id=>{const v=String(id).trim().toLowerCase();const d=v.replace(/\D/g,'');return(d.length>=10&&/^[\d\s+\-]+$/.test(v)?d.slice(-10):v)+'@'+DOMAIN};
+const toEmail=id=>{const v=String(id).trim().toLowerCase();if(v.includes('@'))return v;const d=v.replace(/\D/g,'');return(d.length>=10&&/^[\d\s+\-]+$/.test(v)?d.slice(-10):v)+'@'+DOMAIN};
 function okPlan(r){if(!r)return'wrong';if(!r.active)return'blocked';if(r.expires_at&&new Date(r.expires_at)<new Date()&&r.role!=='admin')return'expired';return null}
 async function cloudBoot(){
   if(!CLOUD)return;
@@ -1549,13 +1549,13 @@ function renderLogin(msg){
   <button class="btn" type="submit">${esc(ct('go'))}</button></form><p id="loginErr" class="err">${msg?esc(msg):''}</p><p class="tip">${esc(ct('noAcc'))}</p>`;
   $('#loginF').onsubmit=async e=>{e.preventDefault();$('#loginErr').textContent=ct('loading');
     try{await sbLoad();const{error}=await sb.auth.signInWithPassword({email:toEmail($('#lgM').value),password:$('#lgP').value});
-      if(error){$('#loginErr').textContent=ct('wrong');return}await afterLogin()}catch(er){$('#loginErr').textContent=String(er.message||er)}};
+      if(error){$('#loginErr').textContent=ct('wrong')+' ['+(error.message||error.code||'auth')+']';return}await afterLogin()}catch(er){$('#loginErr').textContent=String(er.message||er)}};
 }
 async function afterLogin(){
   SID=Math.random().toString(36).slice(2)+Date.now().toString(36);
   const{data,error}=await sb.rpc('claim_session',{sid:SID,dev:navigator.userAgent.slice(0,120)});
   const r=Array.isArray(data)?data[0]:data,bad=error?'wrong':okPlan(r);
-  if(bad){await sb.auth.signOut();renderLogin(ct(bad));show('login');return}
+  if(bad){await sb.auth.signOut();const why=error?' [rpc: '+(error.message||error.code)+']':!r?' [members row missing]':'';renderLogin(ct(bad)+why);show('login');return}
   MEMBER=r;renderHome();show('menu');
   clearInterval(statusT);statusT=setInterval(checkStatus,15000);
 }
