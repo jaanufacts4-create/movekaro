@@ -15,6 +15,7 @@ video{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
 .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;padding:28px 20px;text-align:center;overflow-y:auto;background:radial-gradient(1200px 600px at 50% -10%,#28306b 0%,var(--bg) 60%)}
 .screen.mid{justify-content:center}
 .screen.on{display:flex}
+.screen>*{flex-shrink:0}
 h1{font-size:clamp(44px,8vw,84px);line-height:1;font-weight:800;letter-spacing:-1px}
 h1 b{color:var(--acc)}
 .tag{color:var(--muted);font-size:clamp(17px,2.2vw,22px)}
@@ -38,6 +39,15 @@ h1 b{color:var(--acc)}
 .song{background:var(--card);border:3px solid;border-radius:20px;padding:18px;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px;text-align:left;min-height:110px}
 .song b{font-size:26px}.song span{color:var(--muted)}.song i{font-style:normal;color:var(--lime)}
 #songBody h2{font-size:32px}
+.loginF{display:flex;flex-direction:column;gap:12px;width:100%}.loginF label{flex-direction:column;align-items:stretch;gap:4px}.loginF input{width:100%;font-size:20px}
+.err{color:#ff8a8a;min-height:1.2em}.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:15px}
+.btn.sm{font-size:15px;padding:6px 12px;min-height:40px}.btn.wa{background:#25d366;color:#062;text-decoration:none;display:inline-flex;align-items:center}.btn.danger{border-color:#7a2a2a;color:#ff8a8a}
+.addF{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px}.addF h3{width:100%}.addF input{width:220px}
+.made{background:#0f2a12;border:2px solid var(--lime);border-radius:16px;padding:14px}.made pre{white-space:pre-wrap;font:600 16px/1.4 'Baloo 2',sans-serif;margin:8px 0;user-select:text;-webkit-user-select:text}
+.utab{width:100%;border-collapse:collapse;font-size:15px}.utab th,.utab td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.utab th{color:var(--muted);font-weight:600}
+.utab .good{color:var(--lime)}.utab .bad{color:#ff8a8a}.acts{display:flex;flex-wrap:wrap;gap:6px}
+.rcode{font-size:64px;font-weight:800;letter-spacing:12px;color:var(--lime);line-height:1}.ogrid{width:100%}.ogrid .card{min-height:70px}
+@media(max-width:600px){.utab thead{display:none}.utab tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.utab td{border:0;padding:2px 0}.utab td[data-l]::before{content:attr(data-l)': ';color:var(--muted)}}
 .duoRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;width:100%}.duoRow label{flex-direction:column;align-items:stretch;font-size:18px}
 #duoBody h2{font-size:32px}
 .ep{width:min(1000px,100%);text-align:left}.ep h2{font-size:24px;margin:10px 0 8px}
@@ -116,7 +126,7 @@ input{width:84px}
 
 <section id="menu" class="screen on">
   <div class="seg" id="lang"><button data-l="en">English</button><button data-l="hi">Hinglish</button></div>
-  <button class="pchip" id="pchip"></button>
+  <div class="row"><button class="pchip" id="pchip"></button><span id="cbarBox"></span></div>
   <h1>Move<b>Karo</b></h1>
   <p class="tag" data-i="tag"></p>
   <div class="qbox" id="qbox"></div>
@@ -129,6 +139,10 @@ input{width:84px}
   <p class="best" id="best"></p>
   <p class="tip" data-i="tip"></p>
 </section>
+
+<section id="login" class="screen mid"><div id="loginBody" style="display:flex;flex-direction:column;gap:14px;align-items:center;width:min(420px,100%)"></div></section>
+<section id="admin" class="screen"><div id="adminBody" style="display:flex;flex-direction:column;gap:14px;width:min(1000px,100%);text-align:left"></div></section>
+<section id="online" class="screen mid"><div id="onlineBody" style="display:flex;flex-direction:column;gap:14px;align-items:center;width:min(900px,100%)"></div></section>
 
 <section id="songs" class="screen mid"><div id="songBody" style="display:flex;flex-direction:column;gap:16px;align-items:center;width:min(900px,100%)"></div></section>
 
@@ -338,6 +352,7 @@ function showAward(A){
 function renderHome(){
   const p=me();if(!p)return;ensureQuests(p);
   $('#pchip').innerHTML=`<span class="av" style="background:${p.color}">${esc(p.name[0]||'?').toUpperCase()}</span><span><b>${esc(p.name)}</b><small> · ${pt('lv')} ${lvOf(p.xp)} · 🔥 ${p.streak} ${pt('streak')}</small></span>`;
+  if($('#cbarBox')){$('#cbarBox').innerHTML=cloudBar();wireCloudBar()}
   $('#qbox').innerHTML=`<h3>${pt('quests')}</h3>`+p.quests.list.map(q=>`<div class="qr${q.done?' ok':''}"><span>${q.done?'✓ ':''}${esc(qText(q))}</span><span class="bar"><i style="width:${Math.round(100*Math.min(1,q.prog/q.goal))}%"></i></span><span class="qn">${Math.floor(q.prog)}/${q.goal}</span></div>`).join('');
 }
 let newColor=1;
@@ -383,7 +398,22 @@ function showBest(){const b=store.get(PK('best'),{});const parts=Object.keys(MOD
 // ---------- audio ----------
 let ac=null;
 function beep(f=880,d=.09,type='sine',vol=.25){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
-function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang=L==='hi'?'hi-IN':'en-IN';u.rate=1.05;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+let VOICES=[];
+function loadVoices(){try{VOICES=speechSynthesis.getVoices()||[]}catch(e){VOICES=[]}}
+loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}
+const isDeva=x=>/[\u0900-\u097F]/.test(x);
+function pickVoice(lang){const want=lang.toLowerCase(),norm=v=>(v.lang||'').replace('_','-').toLowerCase();
+  const m=VOICES.filter(v=>norm(v)===want),p=VOICES.filter(v=>norm(v).startsWith(want.slice(0,2)));
+  const best=a=>a.find(v=>/natural|online|google/i.test(v.name))||a[0];return best(m)||best(p)||null}
+function speak(t,alt){try{
+  const ss=window.speechSynthesis;if(!ss)return;if(!VOICES.length)loadVoices();
+  let lang=L==='hi'?'hi-IN':'en-IN',v=pickVoice(lang);
+  if(L==='hi'&&!v&&VOICES.length){if(isDeva(t)){if(!alt)return;t=alt}v=pickVoice('en-IN')||pickVoice('en-GB')||pickVoice('en-US');lang=v?v.lang:'en-IN'}
+  if(L!=='hi'&&!v)v=pickVoice('en-GB')||pickVoice('en-US');
+  const u=new SpeechSynthesisUtterance(t);u.lang=lang;if(v)u.voice=v;u.rate=1.05;window.__utt=u;
+  if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>{try{ss.speak(u)}catch(e){}},80)}else ss.speak(u);
+  if(ss.paused)ss.resume();
+}catch(e){}}
 
 function show(id){if(id==='menu')renderHome();for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);$('#hud').classList.toggle('on',id==='hud')}
 function flash(text,color='#fff',stay=false){const m=$('#msg');m.style.textShadow='';m.style.fontSize='';m.textContent=text;m.style.color=color;m.className='';void m.offsetWidth;m.className=stay?'stay':'pop'}
@@ -413,7 +443,7 @@ const weight=()=>Math.max(25,+$('#wt').value||70);
 
 async function start(mode){
   lastMode=mode;beep(1,.01,'sine',.001);runTutDone=false;
-  plan=mode==='circuit'?CIRCUIT.map(([m,s])=>({m,s})):mode==='kids'?KIDS.map(([m,s])=>({m,s})):mode==='beat'?[{m:'beat',s:Math.ceil(songLen(SONGS[SONG]))+2}]:mode==='duo'?VS.map(([m,s])=>({m,s})):mode==='shadow'?SH_LV.map((_,i)=>({m:'shadow',s:99999,lv:i})).slice(Math.min(store.get(PK('shLv'),0),SH_LV.length-1)):[{m:mode,s:+$('#dur').value}];
+  plan=mode.startsWith('online:')?[{m:mode.split(':')[1],s:+mode.split(':')[2]}]:mode==='circuit'?CIRCUIT.map(([m,s])=>({m,s})):mode==='kids'?KIDS.map(([m,s])=>({m,s})):mode==='beat'?[{m:'beat',s:Math.ceil(songLen(SONGS[SONG]))+2}]:mode==='duo'?VS.map(([m,s])=>({m,s})):mode==='shadow'?SH_LV.map((_,i)=>({m:'shadow',s:99999,lv:i})).slice(Math.min(store.get(PK('shLv'),0),SH_LV.length-1)):[{m:mode,s:+$('#dur').value}];
   seg=0;done=[];
   show('load');$('#err').textContent='';$('#back1').style.display='none';
   try{await init()}catch(e){let inFrame=false;try{inFrame=window.self!==window.top}catch(x){inFrame=true}
@@ -452,14 +482,15 @@ function finish(){
   $('#home').textContent=t_('menu');
   if(lastMode==='quest'){questFinish();return}
   if(lastMode==='duo'){duoFinish();$('#again').textContent=t_('again');return}
-  if(lastMode==='kids'){const st=done.reduce((a,s)=>a+s.count,0);$('#totK').textContent='⭐ '+st;$('#results .tag').textContent=t_('kDone');$('#again').textContent=t_('kGate');speak(t_('kSay'))}
+  if(lastMode==='kids'){const st=done.reduce((a,s)=>a+s.count,0);$('#totK').textContent='⭐ '+st;$('#results .tag').textContent=t_('kDone');$('#again').textContent=t_('kGate');speak(t_('kSay'),TX.en.kSay)}
   else{$('#results .tag').textContent=t_('done');$('#again').textContent=t_('again');speak(t_('sayDone'))}
+  onlineFinish();
 }
 const fmt=s=>{s=Math.ceil(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 $('#back1').onclick=()=>show('menu');
 $('#skip').onclick=()=>{if(state==='tut')tutEnd(performance.now())};
 $('#home').onclick=()=>{if(lastMode==='quest'){openMap();return}state='menu';show('menu')};
-$('#again').onclick=()=>{if(lastMode==='quest'){if(QL.stars&&QL.next)startLevel(QL.next.e,QL.next.l);else if(QL.stars)openMap();else startLevel(QL.e,QL.l);return}if(lastMode!=='kids')start(lastMode)};
+$('#again').onclick=()=>{if(String(lastMode).startsWith('online:')){if(ONLINE)openOnline();else{openOnline()}return}if(lastMode==='quest'){if(QL.stars&&QL.next)startLevel(QL.next.e,QL.next.l);else if(QL.stars)openMap();else startLevel(QL.e,QL.l);return}if(lastMode!=='kids')start(lastMode)};
 $('#mapBack').onclick=()=>show('menu');
 $('#pchip').onclick=()=>{renderProf();show('prof')};
 $('#profBack').onclick=()=>show('menu');
@@ -728,8 +759,8 @@ const KT={
 };
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const txtK=(en,hi)=>L==='hi'?hi:en;
-const sayK=(en,hs)=>speak(L==='hi'?hs:en);
-const sayN=n=>speak(L==='hi'?(KT.numHi[n]||String(n)):String(n));
+const sayK=(en,hs)=>speak(L==='hi'?hs:en,en);
+const sayN=n=>speak(L==='hi'?(KT.numHi[n]||String(n)):String(n),String(n));
 const handPts=()=>lm?[15,16,19,20].map(S).filter(p=>p.v>.4):[];
 function upperBody(){if(!lm)return false;return[11,12,23,24].every(i=>{const p=S(i);return p.v>.5&&p.y>0&&p.y<H&&p.x>0&&p.x<W})}
 function kidStar(x,y){addCount(1);beep(1200,.08,'triangle');setTimeout(()=>beep(1600,.1,'triangle'),90);burst(x??W/2,y??H/2,'#ffd23f',22);
@@ -870,7 +901,7 @@ const QT={
   say:{confirm:'जवाब वाली लाइन में जाओ, फिर दोनों हाथ ऊपर करो',watch:'पोज़ ध्यान से देखो',turn:'अब तुम्हारी बारी! उसी क्रम में करो',again:'फिर से गिनो!',tooMany:'ज़्यादा जंप हो गए!',wrong:'यह नहीं, फिर कोशिश करो',done:'लेवल पूरा! शाबाश!',fail:'बस थोड़ा सा! फिर कोशिश करो',next_q:'आगे क्या आएगा?'},
   posesHs:{up:'दोनों हाथ ऊपर',tpose:'हवाई जहाज़ की तरह हाथ फैलाओ',squat:'नीचे बैठो',star:'स्टार पोज़',one:'एक हाथ ऊपर'}}};
 const qt=k=>QT[L][k]??QT.en[k];
-const sayQ=k=>speak(L==='hi'?(QT.hi.say[k]||QT.hi[k]):QT.en[k]);
+const sayQ=k=>speak(L==='hi'?(QT.hi.say[k]||QT.hi[k]):QT.en[k],QT.en[k]);
 const RID=[
  {q:{en:"Which animal says 'moo'?",hi:"Kaunsa janwar 'moo' bolta hai?"},hs:'कौन सा जानवर मू बोलता है?',a:[{en:'Cow',hi:'Gaay'},{en:'Dog',hi:'Kutta'},{en:'Cat',hi:'Billi'}]},
  {q:{en:'What do we drink when we are thirsty?',hi:'Pyaas lage to kya peete hain?'},hs:'प्यास लगे तो क्या पीते हैं?',a:[{en:'Water',hi:'Paani'},{en:'Sand',hi:'Ret'},{en:'Stone',hi:'Patthar'}]},
@@ -941,14 +972,14 @@ function drawBanner(text,y,maxFs){
 // ----- question makers -----
 function makeQ(q,i){
   if(q.kind==='riddle'){const r=RID[q.set[i]],ord=[0,1,2].sort(()=>Math.random()-.5);
-    return{text:r.q[L],say:L==='hi'?r.hs:r.q.en,opts:ord.map(k=>({text:r.a[k][L]})),c:ord.indexOf(0)}}
+    return{text:r.q[L],say:L==='hi'?r.hs:r.q.en,sayEn:r.q.en,opts:ord.map(k=>({text:r.a[k][L]})),c:ord.indexOf(0)}}
   if(q.kind==='math'){let a,b,op,ans;do{a=1+Math.floor(Math.random()*q.max);b=1+Math.floor(Math.random()*q.max);op=Math.random()<.5?'+':'−';ans=op==='+'?a+b:a-b}while(ans<0||ans>q.max*1.5);
     const set=new Set([ans]);while(set.size<3){const d=ans+(Math.floor(Math.random()*7)-3);if(d>=0)set.add(d)}
     const opts=[...set].sort(()=>Math.random()-.5);
-    return{text:`${a} ${op} ${b} = ?`,say:L==='hi'?`${a} ${op==='+'?'जमा':'घटा'} ${b} कितना होता है?`:`What is ${a} ${op==='+'?'plus':'minus'} ${b}?`,opts:opts.map(v=>({text:String(v)})),c:opts.indexOf(ans)}}
+    return{text:`${a} ${op} ${b} = ?`,say:L==='hi'?`${a} ${op==='+'?'जमा':'घटा'} ${b} कितना होता है?`:`What is ${a} ${op==='+'?'plus':'minus'} ${b}?`,sayEn:`What is ${a} ${op==='+'?'plus':'minus'} ${b}?`,opts:opts.map(v=>({text:String(v)})),c:opts.indexOf(ans)}}
   const T=['ABABAB','AABAAB','ABCABC','ABBABB'][Math.floor(Math.random()*4)],sh=[0,1,2,3].sort(()=>Math.random()-.5),seq=[...T].map(ch=>sh['ABC'.indexOf(ch)]);
   const ans=seq[5],others=[0,1,2,3].filter(x=>x!==ans).sort(()=>Math.random()-.5).slice(0,2),opts=[ans,...others].sort(()=>Math.random()-.5);
-  return{text:qt('next_q'),say:L==='hi'?QT.hi.say.next_q:QT.en.next_q,seq:seq.slice(0,5),opts:opts.map(s=>({shape:s})),c:opts.indexOf(ans)};
+  return{text:qt('next_q'),say:L==='hi'?QT.hi.say.next_q:QT.en.next_q,sayEn:QT.en.next_q,seq:seq.slice(0,5),opts:opts.map(s=>({shape:s})),c:opts.indexOf(ans)};
 }
 function layoutLetters(Z){
   const letters=[...Z.word],pool='ABCDEFGHIJKLMNOPRSTUW'.split('').filter(c=>!letters.includes(c)).sort(()=>Math.random()-.5).slice(0,3);
@@ -964,13 +995,13 @@ function poseOK(k,m){
   if(k==='one'){const a=lm[15].y<lm[0].y,b=lm[16].y<lm[0].y;return a!==b}
   const ok=(w,s)=>Math.abs(lm[w].y-lm[s].y)<.35*B.torso;return ok(15,11)&&ok(16,12)&&Math.abs(lm[15].x-lm[16].x)>m.sw*2.2;
 }
-const speakPose=k=>speak(L==='hi'?QT.hi.posesHs[k]:QT.en.poses[k]);
+const speakPose=k=>speak(L==='hi'?QT.hi.posesHs[k]:QT.en.poses[k],QT.en.poses[k]);
 const QUPD={
   q_spell(t,el,dt){
     const q=cur.quest,Z=cur.qz||(cur.qz={wi:-1,next:t+400,mis:0});
     if(Z.fin)return;
     if(Z.next&&t>Z.next){Z.next=0;Z.wi++;if(Z.wi>=q.words.length){Z.fin=1;qBrainDone(t,Z.mis);return}
-      Z.word=q.words[Z.wi];Z.pos=0;layoutLetters(Z);speak(L==='hi'?`${Z.word.split('').join(' ')}. ${Z.word} की स्पेलिंग बनाओ`:`Spell ${Z.word}. ${Z.word.split('').join(' ')}`);qProg(Z.wi,q.words.length);return}
+      Z.word=q.words[Z.wi];Z.pos=0;layoutLetters(Z);speak(L==='hi'?`${Z.word.split('').join(' ')}. ${Z.word} की स्पेलिंग बनाओ`:`Spell ${Z.word}. ${Z.word.split('').join(' ')}`,`Spell ${Z.word}. ${Z.word.split('').join(' ')}`);qProg(Z.wi,q.words.length);return}
     if(Z.next||!Z.word)return;
     const hs=handPts();
     for(const b of Z.bubbles){if(b.used||t<b.cool)continue;
@@ -985,7 +1016,7 @@ const QUPD={
     if(Z.fin)return;
     const n=q.kind==='riddle'?q.set.length:q.n;
     if(Z.next&&t>Z.next){Z.next=0;Z.i++;Z.res=-1;if(Z.i>=n){Z.fin=1;qBrainDone(t,Z.mis);return}
-      Z.items=makeQ(q,Z.i);Z.lock=-1;Z.hold=0;speak(Z.items.say);if(Z.i===0)setTimeout(()=>{if(cur&&cur.qz===Z&&!Z.next)sayQ('confirm')},3500);qProg(Z.i,n)}
+      Z.items=makeQ(q,Z.i);Z.lock=-1;Z.hold=0;speak(Z.items.say,Z.items.sayEn);if(Z.i===0)setTimeout(()=>{if(cur&&cur.qz===Z&&!Z.next)sayQ('confirm')},3500);qProg(Z.i,n)}
     if(Z.next||!Z.items||!lm||!B)return;
     const m=M(),dx=m.nx-B.cx;if(dx<-.08)Z.lane=0;else if(dx>.08)Z.lane=2;else if(Math.abs(dx)<.045)Z.lane=1;
     if(m.up&&Z.lane!==Z.lock)Z.hold+=dt;else Z.hold=Math.max(0,Z.hold-dt*2);
@@ -1000,7 +1031,7 @@ const QUPD={
     if(Z.next&&t>Z.next){Z.next=0;Z.i++;if(Z.i>=q.n){Z.fin=1;qBrainDone(t,Z.mis);return}
       let a,b;do{a=1+Math.floor(Math.random()*4);b=1+Math.floor(Math.random()*3)}while(a+b>q.max);
       const minus=Math.random()<.35&&a>b;Z.ans=minus?a-b:a+b;Z.text=`${a} ${minus?'−':'+'} ${b} = ?`;Z.cnt=0;Z.st=0;Z.lastJ=0;
-      speak(L==='hi'?`${a} ${minus?'घटा':'जमा'} ${b}. जवाब जितनी बार कूदो!`:`${a} ${minus?'minus':'plus'} ${b}. Jump the answer!`);qProg(Z.i,q.n)}
+      speak(L==='hi'?`${a} ${minus?'घटा':'जमा'} ${b}. जवाब जितनी बार कूदो!`:`${a} ${minus?'minus':'plus'} ${b}. Jump the answer!`,`${a} ${minus?'minus':'plus'} ${b}. Jump the answer!`);qProg(Z.i,q.n)}
     if(Z.next||!lm||!B)return;
     const m=M(),j=isJump(m);if(j&&!Z.st){Z.cnt++;Z.lastJ=t;beep(700+Z.cnt*60,.06,'triangle');sayN(Z.cnt)}Z.st=j;
     if(!j&&!isDuck(m))B.hipY=B.hipY*.98+m.hipY*.02;
@@ -1092,7 +1123,7 @@ const SHT={
  hi:{intro:'Jagah pe jogging karo to chaloge. Jump se kudo, squat se jhuko.',jump:'Kudo!',duck:'Squat karke neeche se niklo!',wait:'Lakdi ke jaane ka intezaar… phir jao!',push:'Chalte raho, box khiskao',climb:'Box pe kudo, phir chattan pe',rocks:'Girte pattharon se bacho!',plate:'Box ko patthar ki plate pe khiskao',cp:'Checkpoint',fell:'Phir try karo!',done:'Level poora!'},
  hs:{intro:'जगह पर जॉगिंग करो तो चलोगे। जंप से कूदो, स्क्वॉट से झुको।',jump:'कूदो!',duck:'स्क्वॉट करके नीचे से निकलो!',wait:'लकड़ी के जाने का इंतज़ार… फिर जाओ!',push:'चलते रहो, बॉक्स खिसकाओ',climb:'बॉक्स पर कूदो, फिर चट्टान पर',rocks:'गिरते पत्थरों से बचो!',plate:'बॉक्स को पत्थर की प्लेट पर खिसकाओ',cp:'चेकपॉइंट',fell:'फिर कोशिश करो!',done:'लेवल पूरा!'}};
 const sht=k=>SHT[L][k];
-function shFlash(txt,_c,stay){flash(txt,'#141414',stay);const m=$('#msg');m.style.textShadow='0 0 18px #fff,0 0 6px #fff';m.style.fontSize='clamp(20px,3.4vw,44px)'}const shSay=k=>speak(L==='hi'?SHT.hs[k]:SHT.en[k]);
+function shFlash(txt,_c,stay){flash(txt,'#141414',stay);const m=$('#msg');m.style.textShadow='0 0 18px #fff,0 0 6px #fff';m.style.fontSize='clamp(20px,3.4vw,44px)'}const shSay=k=>speak(L==='hi'?SHT.hs[k]:SHT.en[k],SHT.en[k]);
 const SH_LV=[
  {name:{en:'Misty Forest',hi:'Dhundh ka Jungle'},ground:[[-6,12],[14,30],[32,58],[60,90]],spikes:[[7,.8],[37,.8]],branches:[[20,3]],logs:[[47,0]],
   checks:[33,53],exit:84,hints:[[3.5,'jump'],[17,'duck'],[41.5,'wait']]},
@@ -1479,6 +1510,183 @@ function drawKeepy(t){
   for(const b of K.bs){ctx.save();ctx.translate(b.x,b.y);ctx.scale(1+b.wob*.12,1-b.wob*.1);drawBalloon({x:0,y:0,r:b.r,ci:b.ci,ph:b.ph},t);ctx.restore()}
   for(let i=0;i<3;i++){ctx.fillStyle=i<K.lives?'#ff4d6d':'rgba(255,255,255,.3)';const x=W/2+(i-1)*34*DPR,y=H*.17;ctx.beginPath();ctx.arc(x-6*DPR,y,7*DPR,0,7);ctx.arc(x+6*DPR,y,7*DPR,0,7);ctx.moveTo(x-13*DPR,y+2*DPR);ctx.lineTo(x,y+16*DPR);ctx.lineTo(x+13*DPR,y+2*DPR);ctx.fill()}
 }
+// ---------- Cloud: login, one device, expiry, admin panel, online rooms ----------
+const SB_URL='https://ssrflsmefpzseevkzbnf.supabase.co',SB_KEY='sb_publishable_ffj9CeMLd6oJdOGuaMINlg_180B21Cv';
+const CLOUD=/^https:\/\//.test(SB_URL)&&SB_KEY.length>20;
+const DOMAIN='movekaro.app';
+let sb=null,MEMBER=null,SID=null,statusT=null;
+const CT={
+ en:{login:'Login',mobile:'Mobile number',pass:'Password',go:'Login',wrong:'Mobile number or password is wrong',expired:'Your plan has expired. Please contact us to renew.',blocked:'This account is turned off. Please contact us.',
+  kicked:'You were logged out because this account was opened on another device.',noAcc:'No account? Ask the MoveKaro team to create one for you.',logout:'Logout',valid:'Valid till',admin:'Admin',online:'Play online',
+  addUser:'Create user',name:'Name (optional)',days:'Validity',create:'Create',users:'Users',extend:'+30 days',block:'Turn off',unblock:'Turn on',reset:'New password',del:'Delete',sure:'Tap again to confirm',
+  created:'User created. Send these details:',copy:'Copy',copied:'Copied',wa:'Send on WhatsApp',status:'Status',on:'On',off:'Off',exp:'Expired',last:'Last login',never:'never',back:'Back',loading:'Loading…',
+  waMsg:(m,p,u,d)=>`MoveKaro login\nMobile: ${m}\nPassword: ${p}\nValid till: ${d}\nOpen: ${u}`,
+  room:'Online room',create2:'Create room',join:'Join',code:'Room code',share:'Share this code with your friend',waiting:'Waiting for your friend…',
+  pick:'Pick a game',startG:'Start',full:'This room is full',notFound:'Waiting for the host to start…',left:'Your friend left the room',you:'You',
+  dur:'Time',onlineNeed:'Online play needs internet and login.',win:'You win!',lose:'Your friend wins!',tie:"It's a tie!",vs:'vs'},
+ hi:{login:'Login',mobile:'Mobile number',pass:'Password',go:'Login karo',wrong:'Mobile number ya password galat hai',expired:'Aapka plan khatam ho gaya hai. Renew ke liye sampark karein.',blocked:'Yeh account band hai. Sampark karein.',
+  kicked:'Yeh account doosre device pe khula, isliye yahan se logout ho gaya.',noAcc:'Account nahi hai? MoveKaro team se banwayein.',logout:'Logout',valid:'Valid till',admin:'Admin',online:'Online khelo',
+  addUser:'Naya user banao',name:'Naam (optional)',days:'Validity',create:'Banao',users:'Users',extend:'+30 din',block:'Band karo',unblock:'Chalu karo',reset:'Naya password',del:'Delete',sure:'Confirm ke liye dobara dabao',
+  created:'User ban gaya. Yeh details bhejo:',copy:'Copy',copied:'Copy ho gaya',wa:'WhatsApp pe bhejo',status:'Status',on:'Chalu',off:'Band',exp:'Expired',last:'Last login',never:'kabhi nahi',back:'Wapas',loading:'Load ho raha hai…',
+  waMsg:(m,p,u,d)=>`MoveKaro login\nMobile: ${m}\nPassword: ${p}\nValid till: ${d}\nLink: ${u}`,
+  room:'Online room',create2:'Room banao',join:'Join karo',code:'Room code',share:'Yeh code apne dost ko bhejo',waiting:'Dost ka intezaar…',
+  pick:'Game chuno',startG:'Shuru karo',full:'Yeh room bhar gaya hai',notFound:'Host ke shuru karne ka intezaar…',left:'Dost room se chala gaya',you:'Tum',
+  dur:'Time',onlineNeed:'Online khelne ke liye internet aur login chahiye.',win:'Tum jeete!',lose:'Dost jeeta!',tie:'Barabar!',vs:'vs'}};
+const ct=k=>CT[L][k];
+const fmtDate=s=>{if(!s)return'—';const d=new Date(s);return d.toLocaleDateString(L==='hi'?'en-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'})};
+async function sbLoad(){if(sb)return sb;const mod=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');sb=mod.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,storageKey:'mk_auth',autoRefreshToken:true}});return sb}
+const toEmail=id=>{const v=String(id).trim().toLowerCase();const d=v.replace(/\D/g,'');return(d.length>=10&&/^[\d\s+\-]+$/.test(v)?d.slice(-10):v)+'@'+DOMAIN};
+function okPlan(r){if(!r)return'wrong';if(!r.active)return'blocked';if(r.expires_at&&new Date(r.expires_at)<new Date()&&r.role!=='admin')return'expired';return null}
+async function cloudBoot(){
+  if(!CLOUD)return;
+  show('login');renderLogin();
+  try{await sbLoad();const{data:{session}}=await sb.auth.getSession();if(session)await afterLogin()}catch(e){$('#loginErr').textContent=String(e.message||e)}
+}
+function renderLogin(msg){
+  $('#loginBody').innerHTML=`<h1>Move<b>Karo</b></h1><p class="tag">${esc(ct('login'))}</p>
+  <form id="loginF" class="loginF"><label><span>${esc(ct('mobile'))}</span><input id="lgM" type="tel" inputmode="tel" autocomplete="username" maxlength="16" required></label>
+  <label><span>${esc(ct('pass'))}</span><input id="lgP" type="password" inputmode="numeric" autocomplete="current-password" maxlength="32" required></label>
+  <button class="btn" type="submit">${esc(ct('go'))}</button></form><p id="loginErr" class="err">${msg?esc(msg):''}</p><p class="tip">${esc(ct('noAcc'))}</p>`;
+  $('#loginF').onsubmit=async e=>{e.preventDefault();$('#loginErr').textContent=ct('loading');
+    try{await sbLoad();const{error}=await sb.auth.signInWithPassword({email:toEmail($('#lgM').value),password:$('#lgP').value});
+      if(error){$('#loginErr').textContent=ct('wrong');return}await afterLogin()}catch(er){$('#loginErr').textContent=String(er.message||er)}};
+}
+async function afterLogin(){
+  SID=Math.random().toString(36).slice(2)+Date.now().toString(36);
+  const{data,error}=await sb.rpc('claim_session',{sid:SID,dev:navigator.userAgent.slice(0,120)});
+  const r=Array.isArray(data)?data[0]:data,bad=error?'wrong':okPlan(r);
+  if(bad){await sb.auth.signOut();renderLogin(ct(bad));show('login');return}
+  MEMBER=r;renderHome();show('menu');
+  clearInterval(statusT);statusT=setInterval(checkStatus,15000);
+}
+async function checkStatus(){
+  if(!sb||!MEMBER)return;
+  try{const{data,error}=await sb.rpc('my_status');if(error)return;const r=Array.isArray(data)?data[0]:data;
+    if(!r)return kick(ct('wrong'));const bad=okPlan({...r,role:MEMBER.role});if(bad)return kick(ct(bad));if(r.session_id!==SID)return kick(ct('kicked'))}catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkStatus()});
+async function kick(msg){clearInterval(statusT);MEMBER=null;try{if(cur&&state==='play'){musStop();shMus(false);rStop()}state='menu';onlineLeave();await sb.auth.signOut({scope:'local'})}catch(e){}renderLogin(msg);show('login')}
+async function logout(){clearInterval(statusT);MEMBER=null;onlineLeave();try{await sb.auth.signOut({scope:'local'})}catch(e){}renderLogin();show('login')}
+function cloudBar(){
+  if(!CLOUD||!MEMBER)return'';
+  const isA=MEMBER.role==='admin';
+  return`<span class="cbar"><span>📱 ${esc(MEMBER.mobile==='admin'?'Admin':MEMBER.mobile)}${!isA&&MEMBER.expires_at?` · ${esc(ct('valid'))} ${esc(fmtDate(MEMBER.expires_at))}`:''}</span>
+   <button class="btn ghost sm" id="onBtn">${esc(ct('online'))}</button>${isA?`<button class="btn ghost sm" id="adBtn">${esc(ct('admin'))}</button>`:''}<button class="btn ghost sm" id="loBtn">${esc(ct('logout'))}</button></span>`;
+}
+function wireCloudBar(){const a=$('#adBtn'),o=$('#onBtn'),l=$('#loBtn');if(a)a.onclick=openAdmin;if(o)o.onclick=openOnline;if(l)l.onclick=logout}
+// ----- admin panel -----
+let lastCreated=null;
+async function openAdmin(){show('admin');await renderAdmin()}
+async function renderAdmin(){
+  const box=$('#adminBody');box.innerHTML=`<p class="tip">${esc(ct('loading'))}</p>`;
+  const{data:rows,error}=await sb.from('members').select('*').order('created_at',{ascending:false});
+  const url=location.origin+location.pathname;
+  const res=lastCreated?`<div class="made"><b>${esc(ct('created'))}</b><pre id="madeTxt">${esc(ct('waMsg')(lastCreated.mobile,lastCreated.password,url,fmtDate(lastCreated.expires_at)))}</pre>
+    <div class="row" style="justify-content:flex-start"><button class="btn sm" id="cpBtn">${esc(ct('copy'))}</button>
+    <a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/91${encodeURIComponent(lastCreated.mobile)}?text=${encodeURIComponent(ct('waMsg')(lastCreated.mobile,lastCreated.password,url,fmtDate(lastCreated.expires_at)))}">${esc(ct('wa'))}</a></div>
+    <p class="muted small">WhatsApp: +91 ${esc(lastCreated.mobile)}</p></div>`:'';
+  box.innerHTML=`<div class="row" style="justify-content:space-between;width:100%"><button class="btn ghost" id="adBack">${esc(ct('back'))}</button><h2>${esc(ct('admin'))}</h2></div>
+  <form id="addF" class="addF"><h3>${esc(ct('addUser'))}</h3>
+   <input id="auM" type="tel" inputmode="numeric" placeholder="${esc(ct('mobile'))} (10 digit)" maxlength="13" required>
+   <input id="auN" placeholder="${esc(ct('name'))}" maxlength="40">
+   <label><span>${esc(ct('days'))}</span><select id="auD"><option value="30">30 din</option><option value="90">90 din</option><option value="180">6 mahine</option><option value="365" selected>1 saal</option></select></label>
+   <button class="btn" type="submit">${esc(ct('create'))}</button><p id="addErr" class="err"></p></form>
+  ${res}
+  <h3>${esc(ct('users'))} (${rows?rows.length:0})</h3>
+  ${error?`<p class="err">${esc(error.message)}</p>`:''}
+  <div class="scroll"><table class="utab stack"><thead><tr><th>${esc(ct('mobile'))}</th><th>${esc(ct('name'))}</th><th>${esc(ct('valid'))}</th><th>${esc(ct('status'))}</th><th>${esc(ct('last'))}</th><th></th></tr></thead><tbody>
+  ${(rows||[]).filter(r=>r.role!=='admin').map(r=>{const ex=r.expires_at&&new Date(r.expires_at)<new Date();return`<tr>
+   <td data-l="${esc(ct('mobile'))}">${esc(r.mobile)}</td><td data-l="${esc(ct('name'))}">${esc(r.name||'')}</td>
+   <td data-l="${esc(ct('valid'))}" class="${ex?'bad':''}">${esc(fmtDate(r.expires_at))}${ex?' · '+esc(ct('exp')):''}</td>
+   <td data-l="${esc(ct('status'))}" class="${r.active?'good':'bad'}">${esc(r.active?ct('on'):ct('off'))}</td>
+   <td data-l="${esc(ct('last'))}">${r.session_at?esc(fmtDate(r.session_at)):esc(ct('never'))}</td>
+   <td class="acts"><button class="btn ghost sm" data-ext="${esc(r.id)}">${esc(ct('extend'))}</button><button class="btn ghost sm" data-tog="${esc(r.id)}">${esc(r.active?ct('block'):ct('unblock'))}</button><button class="btn ghost sm" data-rst="${esc(r.id)}">${esc(ct('reset'))}</button><button class="btn ghost sm danger" data-del="${esc(r.id)}">${esc(ct('del'))}</button></td></tr>`}).join('')}
+  </tbody></table></div>`;
+  $('#adBack').onclick=()=>show('menu');
+  const cp=$('#cpBtn');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText($('#madeTxt').textContent);cp.textContent=ct('copied')}catch(e){}};
+  $('#addF').onsubmit=async e=>{e.preventDefault();$('#addErr').textContent=ct('loading');
+    const{data,error}=await sb.functions.invoke('admin-users',{body:{action:'create',mobile:$('#auM').value,name:$('#auN').value,days:+$('#auD').value}});
+    if(error||data&&data.error){let m=data&&data.error;if(!m&&error&&error.context&&error.context.json){try{m=(await error.context.json()).error}catch(x){}}$('#addErr').textContent=m||(error&&error.message)||'error';return}
+    lastCreated=data;renderAdmin()};
+  const byId=id=>(rows||[]).find(r=>r.id===id);
+  for(const b of box.querySelectorAll('[data-ext]'))b.onclick=async()=>{const r=byId(b.dataset.ext),base=r.expires_at&&new Date(r.expires_at)>new Date()?new Date(r.expires_at):new Date();
+    await sb.rpc('admin_update',{target:r.id,new_expires:new Date(base.getTime()+30*86400000).toISOString(),new_active:r.active});renderAdmin()};
+  for(const b of box.querySelectorAll('[data-tog]'))b.onclick=async()=>{const r=byId(b.dataset.tog);await sb.rpc('admin_update',{target:r.id,new_expires:r.expires_at,new_active:!r.active});renderAdmin()};
+  for(const b of box.querySelectorAll('[data-rst]'))b.onclick=async()=>{const r=byId(b.dataset.rst);const{data}=await sb.functions.invoke('admin-users',{body:{action:'reset',user_id:r.id}});
+    if(data&&data.password){lastCreated={mobile:r.mobile,password:data.password,expires_at:r.expires_at};renderAdmin()}};
+  for(const b of box.querySelectorAll('[data-del]'))b.onclick=async()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent=ct('sure');return}
+    await sb.functions.invoke('admin-users',{body:{action:'delete',user_id:b.dataset.del}});renderAdmin()};
+}
+// ----- online rooms -----
+const CID=Math.random().toString(36).slice(2,10);
+let ONLINE=null;
+const ONLINE_GAMES=['jack','squat','fruit','knee','boxing','runner'];
+function myName(){const p=me(),n=p&&p.name;if(n&&!/^Player \d$/.test(n))return n;if(MEMBER&&MEMBER.name)return MEMBER.name;if(MEMBER&&MEMBER.mobile&&MEMBER.mobile!=='admin')return'…'+MEMBER.mobile.slice(-4);return n||ct('you')}
+async function openOnline(){show('online');renderOnline()}
+function renderOnline(){
+  const O=ONLINE,box=$('#onlineBody');
+  if(!O){box.innerHTML=`<h2>${esc(ct('room'))}</h2><p class="tip">${esc(ct('onlineNeed'))}</p>
+    <button class="btn" id="mkRoom">${esc(ct('create2'))}</button>
+    <div class="row"><input id="jnCode" inputmode="numeric" maxlength="4" placeholder="${esc(ct('code'))}" style="width:140px;text-align:center;font-size:24px"><button class="btn ghost" id="jnBtn">${esc(ct('join'))}</button></div>
+    <p id="onErr" class="err"></p><button class="btn ghost" id="onBack">${esc(ct('back'))}</button>`;
+    $('#mkRoom').onclick=()=>onlineJoin(String(Math.floor(1000+Math.random()*9000)),true);
+    $('#jnBtn').onclick=()=>{const c=$('#jnCode').value.replace(/\D/g,'');if(c.length===4)onlineJoin(c,false)};
+    $('#onBack').onclick=()=>show('menu');return}
+  const ppl=O.people||[],opp=ppl.find(p=>p.cid!==CID);
+  box.innerHTML=`<h2>${esc(ct('room'))}</h2><div class="rcode">${esc(O.code)}</div><p class="tip">${esc(ct('share'))}</p>
+   <div class="plist">${ppl.map(p=>`<span class="pchip cur"><span class="av" style="background:${p.host?'#ff5a36':'#38c8ff'}">${esc((p.name||'?')[0]).toUpperCase()}</span><b>${esc(p.name)}${p.cid===CID?' ('+esc(ct('you'))+')':''}</b></span>`).join('')}</div>
+   ${!opp?`<p class="tip">${esc(ct('waiting'))}</p>`:O.host?`<h3>${esc(ct('pick'))}</h3><div class="grid ogrid">${ONLINE_GAMES.map(m=>`<button class="card" data-og="${m}"><div class="t">${esc(mn(m))}</div></button>`).join('')}</div>
+     <label><span>${esc(ct('dur'))}</span><select id="ogDur"><option value="30">30 sec</option><option value="60" selected>60 sec</option><option value="90">90 sec</option></select></label>`:`<p class="tip">${esc(ct('notFound'))}</p>`}
+   <p id="onErr" class="err">${O.err?esc(O.err):''}</p><button class="btn ghost" id="onLeave">${esc(ct('back'))}</button>`;
+  $('#onLeave').onclick=()=>{onlineLeave();renderOnline();show('menu')};
+  for(const b of box.querySelectorAll('[data-og]'))b.onclick=()=>{const m=b.dataset.og,dur=+$('#ogDur').value;onlineSend({type:'start',m,dur});onlineStart(m,dur)};
+}
+async function onlineJoin(code,host){
+  try{await sbLoad()}catch(e){$('#onErr').textContent=String(e.message||e);return}
+  onlineLeave();
+  const ch=sb.channel('mk-room-'+code,{config:{broadcast:{self:false},presence:{key:CID}}});
+  ONLINE={code,host,ch,people:[],opp:{score:0,pts:null,name:'',end:null},playing:false};
+  ch.on('presence',{event:'sync'},()=>{if(!ONLINE||ONLINE.ch!==ch)return;const st=ch.presenceState();
+    const ppl=Object.entries(st).map(([cid,arr])=>({cid,...(arr[0]||{})})).sort((a,b)=>(a.t||0)-(b.t||0));
+    if(ppl.length>2&&ppl.slice(0,2).every(p=>p.cid!==CID)){ONLINE.err=ct('full');onlineLeave();renderOnline();$('#onErr').textContent=ct('full');return}
+    const hadOpp=ONLINE.people.some(p=>p.cid!==CID);ONLINE.people=ppl.slice(0,2);const opp=ONLINE.people.find(p=>p.cid!==CID);
+    if(opp)ONLINE.opp.name=opp.name;if(hadOpp&&!opp){ONLINE.err=ct('left');flash(ct('left'),'#ffd38a')}
+    if(!ONLINE.playing)renderOnline()});
+  ch.on('broadcast',{event:'mk'},({payload:p})=>{if(!ONLINE)return;
+    if(p.type==='start'&&!ONLINE.host)onlineStart(p.m,p.dur);
+    if(p.type==='s'){ONLINE.opp.score=p.sc;ONLINE.opp.pts=p.pts;ONLINE.opp.t=performance.now()}
+    if(p.type==='end'){ONLINE.opp.end=p.sc;ONLINE.opp.score=p.sc;onlineResult()}});
+  ch.subscribe(async s=>{if(s==='SUBSCRIBED')await ch.track({name:myName(),host,t:Date.now()})});
+  renderOnline();
+}
+function onlineSend(p){try{ONLINE&&ONLINE.ch.send({type:'broadcast',event:'mk',payload:p})}catch(e){}}
+function onlineLeave(){if(ONLINE){try{sb.removeChannel(ONLINE.ch)}catch(e){}}ONLINE=null}
+function onlineStart(m,dur){ONLINE.playing=true;ONLINE.m=m;ONLINE.opp.score=0;ONLINE.opp.end=null;ONLINE.mine=null;ONLINE.err='';start('online:'+m+':'+dur)}
+let onlineSendT=0;
+function onlineTick(t){
+  if(!ONLINE||!ONLINE.playing||state!=='play'||t<onlineSendT)return;onlineSendT=t+250;
+  const pts=lm?[0,11,12,13,14,15,16,23,24,25,26,27,28].map(i=>[Math.round((1-lm[i].x)*999),Math.round(lm[i].y*999)]):null;
+  onlineSend({type:'s',sc:cur.count||0,pts});
+}
+function drawOnline(){
+  if(!ONLINE||!ONLINE.playing)return;const O=ONLINE.opp,w=Math.min(W*.2,H*.32),h=w*1.1,x=W-w-16*DPR,y=H*.3;
+  ctx.fillStyle='rgba(20,16,60,.75)';ctx.beginPath();ctx.roundRect(x,y,w,h,14*DPR);ctx.fill();ctx.strokeStyle='#38c8ff';ctx.lineWidth=3*DPR;ctx.stroke();
+  ctx.fillStyle='#38c8ff';ctx.font=`800 ${Math.round(w*.11)}px 'Baloo 2',sans-serif`;ctx.textAlign='center';ctx.fillText(`${O.name||'?'}: ${O.score}`,x+w/2,y+w*.14);
+  if(O.pts){const P=i=>({x:x+w*.1+O.pts[i][0]/999*w*.8,y:y+w*.2+O.pts[i][1]/999*(h-w*.25)});const map=[0,11,12,13,14,15,16,23,24,25,26,27,28],ix=n=>map.indexOf(n);
+    ctx.strokeStyle='#38c8ff';ctx.lineWidth=3*DPR;ctx.lineCap='round';for(const[a,b]of BONES){const p=P(ix(a)),q=P(ix(b));ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
+    const hd=P(0);ctx.fillStyle='#38c8ff';ctx.beginPath();ctx.arc(hd.x,hd.y,w*.04,0,7);ctx.fill()}
+}
+function onlineResult(){
+  if(!ONLINE||ONLINE.mine==null||state!=='results')return;
+  const a=ONLINE.mine,b=ONLINE.opp.end!=null?ONLINE.opp.end:ONLINE.opp.score;
+  const msg=a===b?ct('tie'):a>b?ct('win'):ct('lose');
+  $('#totK').textContent='🌐 '+msg;$('#results .tag').textContent=`${myName()} ${a}  ${ct('vs')}  ${b} ${ONLINE.opp.name||''}`;
+}
+function onlineFinish(){
+  if(!ONLINE||!ONLINE.playing)return false;
+  const sc=done.length?done[done.length-1].count||0:0;ONLINE.mine=sc;ONLINE.playing=false;onlineSend({type:'end',sc});
+  $('#again').textContent=ct('room');onlineResult();setTimeout(onlineResult,3000);return true;
+}
 // ---------- drawing helpers ----------
 function shade(h,k=.55){const n=parseInt(h.slice(1),16);const f=v=>Math.round(v*k);return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`}
 function drawFruit(f,t){
@@ -1729,6 +1937,7 @@ function loop(t){
     if(['fruit','runner','wall','boxing'].includes(m)||m.startsWith('k_')||m.startsWith('q_')||m==='shadow'||m.startsWith('v_')||m==='beat'||m==='keepy')UPD[m](t,el,dt);else if(lm)UPD[m](t,el,dt);
     if(lm&&(fullBody()||m==='fruit'||m==='boxing'||m==='beat'||m==='keepy'||m.startsWith('k_')))cur.kcal+=MODES[m].met*weight()*dt/3600000;
     if(cur.quest)qCheck(t);
+    onlineTick(t);
     const tot=done.reduce((a,s)=>a+s.kcal,0)+cur.kcal;$('#kcal').textContent=`~${tot.toFixed(1)} kcal`;
     if(left<=3&&left>0&&Math.ceil(left)!==cur.lastBeep){cur.lastBeep=Math.ceil(left);beep(500,.08)}
     if(left<=0||(cur.endAt&&t>cur.endAt)){cur.secs=Math.min(segDur,el);endSeg(t)}
@@ -1746,10 +1955,12 @@ function loop(t){
     for(const p of cur.parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.25*DPR;ctx.globalAlpha=p.life;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,6*DPR,0,7);ctx.fill()}
     ctx.globalAlpha=1}
   if(isRun||isSh)drawPip();else if(!isV)drawSkeleton();
+  if(state==='play')drawOnline();
   drawMeter();
 }
 applyLang();
 requestAnimationFrame(loop);
+cloudBoot();
 }
 </script>
 </body>
