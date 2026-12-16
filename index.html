@@ -34,6 +34,7 @@ h1 b{color:var(--acc)}
 .card.dark .d{color:#c9cdc6}
 .card.duo{background:linear-gradient(135deg,#ff5a36 0%,#ff5a36 50%,#38c8ff 50%,#38c8ff 100%);border-color:transparent}
 .card.duo .d{color:#fff}
+.card.breath{background:linear-gradient(135deg,#0b1030,#1b1650 55%,#0f766e);border-color:transparent}.card.breath .d{color:#d6f5ef}
 .card.beat{background:linear-gradient(135deg,#1e0b4d,#7c3aed 60%,#22d3ee);border-color:transparent}.card.beat .d{color:#e9e2ff}
 .songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;width:100%}
 .song{background:var(--card);border:3px solid;border-radius:20px;padding:18px;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px;text-align:left;min-height:110px}
@@ -216,7 +217,7 @@ en:{tag:'Play in front of the camera. The game is your workout.',time:'Time',wei
  w_left:'Move LEFT',w_right:'Move RIGHT',w_up:'Arms UP',w_squat:'SQUAT low',w_star:'STAR jump pose',
  t_jog:'Jog on the spot to start running',t_left:'Step LEFT',t_right:'Step RIGHT',t_center:'Back to the CENTER',t_jump:'JUMP!',t_down:'Squat DOWN!',t_good:'Great!',t_ready:'Ready? Run!',skip:'Skip tutorial',
  cheers:{pass:['Oh wow!','Nice!','Excellent!','Awesome!','Great move!'],fast:['Super fast!','You are flying!','Excellent speed!'],coins:['Coin combo!','Excellent!','Amazing!'],slow:['Run faster!','Keep moving!'],mile:['meters! Excellent!','meters! Keep going!']},
- units:{points:'points',reps:'reps',score:'score',walls:'walls',hits:'hits',stars:'stars',tries:'tries',bounce:'hits'},kDone:'All done for today! Time to rest and drink some water.',kSay:'All done! Now rest and drink water.',kGate:'Parents: press and hold 3 sec to play again',kHold:'Keep holding…'},
+ units:{points:'points',reps:'reps',score:'score',walls:'walls',hits:'hits',stars:'stars',tries:'tries',bounce:'hits',sync:'% in sync'},kDone:'All done for today! Time to rest and drink some water.',kSay:'All done! Now rest and drink water.',kGate:'Parents: press and hold 3 sec to play again',kHold:'Keep holding…'},
 hi:{tag:'Camera ke saamne khelo, game khelte-khelte exercise ho jayegi',time:'Time',weight:'Weight',fullscreen:'Fullscreen',back:'Wapas',stop:'Rok do',done:'Shabash! Workout poora hua',again:'Phir se khelo',menu:'Menu',
  kcalNote:'Calories ek andaza hai (MET formula, body weight ke hisaab se), exact value nahi.',
  tip:'Setup: tab ya phone ko TV ke neeche rakho, front camera tumhari taraf, aur screen TV pe cast karo. 2–3 meter peeche khade ho jao, sir se pair tak poori body frame mein dikhni chahiye. Roshni achhi ho.',
@@ -231,11 +232,12 @@ hi:{tag:'Camera ke saamne khelo, game khelte-khelte exercise ho jayegi',time:'Ti
  w_left:'LEFT jao',w_right:'RIGHT jao',w_up:'Haath UPAR',w_squat:'SQUAT karo',w_star:'STAR pose banao',
  t_jog:'Jagah pe jogging karo, tabhi daudoge',t_left:'LEFT khisko',t_right:'RIGHT khisko',t_center:'Wapas BEECH mein aao',t_jump:'JUMP karo!',t_down:'Neeche SQUAT karo!',t_good:'Badhiya!',t_ready:'Taiyaar? Bhaago!',skip:'Tutorial skip karo',
  cheers:{pass:['Oh wow!','Wah!','Zabardast!','Kya baat hai!','Shabash!'],fast:['Bahut tez!','Udd rahe ho!','Shandaar speed!'],coins:['Coin combo!','Excellent!','Kamaal!'],slow:['Tez bhaago!','Ruko mat!'],mile:['meter! Shabash!','meter! Chalte raho!']},
- units:{points:'points',reps:'reps',score:'score',walls:'deewarein',hits:'punch',stars:'taare',tries:'koshish',bounce:'baar'},kDone:'Aaj ka khel poora! Ab aaram karo aur paani piyo.',kSay:'खेल पूरा हुआ! अब आराम करो और पानी पियो।',kGate:'Parents: dobara khilane ke liye 3 sec dabake rakho',kHold:'Dabaye rakho…'}};
+ units:{points:'points',reps:'reps',score:'score',walls:'deewarein',hits:'punch',stars:'taare',tries:'koshish',bounce:'baar',sync:'% saath'},kDone:'Aaj ka khel poora! Ab aaram karo aur paani piyo.',kSay:'खेल पूरा हुआ! अब आराम करो और पानी पियो।',kGate:'Parents: dobara khilane ke liye 3 sec dabake rakho',kHold:'Dabaye rakho…'}};
 const MODES={
  circuit:{big:true,name:{en:'Full Workout',hi:'Full Workout'},d:{en:'All games one after another with short breaks · ~6 min',hi:'Saare games baari-baari se, beech mein chhota break · ~6 min'}},
  beat:{beatCard:true,isNew:true,met:6,unit:'score',name:{en:'Beat Rush',hi:'Beat Rush'},d:{en:'Rhythm game: touch the glowing circles on the beat, squat on the bars · 3 songs',hi:'Rhythm game: beat pe chamakte gole chhuo, patti pe squat · 3 gaane'},h:{en:'Touch circles on the beat · squat on yellow bars',hi:'Beat pe gole chhuo · peeli patti pe squat'}},
  keepy:{isNew:true,met:5,unit:'bounce',name:{en:'Balloon Keep-Up',hi:'Gubbara Uchhaalo'},d:{en:'Keep the balloon in the air with hands or head. Great for 2 people',hi:'Haath ya sir se gubbara hawa mein rakho. 2 log saath bhi khel sakte hain'},h:{en:'Do not let it touch the floor!',hi:'Zameen pe mat girne do!'}},
+ breathe:{breathCard:true,isNew:true,met:1.5,unit:'sync',name:{en:'Calm Breath',hi:'Shant Saans'},d:{en:'Guided breathing with your arms: balloon, sips, box, 4-7-8, breath stairs · 1–2 min',hi:'Haathon ke saath saans: gubbara, sip, box, 4-7-8, saans ki seedhi · 1–2 min'},h:{en:'Arms up = breathe in · arms down = breathe out',hi:'Haath upar = saans andar · haath neeche = saans bahar'}},
  duo:{duoCard:true,isNew:true,name:{en:'2 Player Battle',hi:'2 Player Battle'},d:{en:'Two players, one camera. Fruit battle, jumping-jack race, pose duel, squat race',hi:'Do players, ek camera. Fruit battle, jumping jack race, pose duel, squat race'}},
  shadow:{dark:true,isNew:true,met:5,unit:'tries',name:{en:'Shadow Run',hi:'Shadow Run'},d:{en:'A misty silhouette adventure. Jog to walk, jump over traps, squat under branches, push boxes · 3 levels',hi:'Dhundh bhari parchhaiyon ki duniya. Jogging se chalo, jaal pe kudo, daali ke neeche jhuko, box khiskao · 3 levels'},h:{en:'Jog = walk · Jump = jump · Squat = duck',hi:'Jogging = chalo · Jump = kudo · Squat = jhuko'}},
  quest:{questCard:true,isNew:true,name:{en:'MoveKaro Quest (6–12 yrs)',hi:'MoveKaro Quest (6–12 saal)'},d:{en:'18 levels: riddles, spelling, maths, memory + body games. Unlock as you go, no timer',hi:'18 levels: paheli, spelling, maths, memory + body games. Level kholte jao, koi timer nahi'}},
@@ -385,8 +387,8 @@ function applyLang(){
   document.documentElement.lang=L==='hi'?'hi':'en';
   for(const b of document.querySelectorAll('#lang button'))b.classList.toggle('on',b.dataset.l===L);
   for(const el of document.querySelectorAll('[data-i]'))el.textContent=t_(el.dataset.i);
-  $('#cards').innerHTML=Object.keys(MODES).filter(k=>!MODES[k].hidden).map(k=>{const m=MODES[k];return`<button class="card${m.big?' big':''}${m.kid?' kid':''}${m.questCard?' quest':''}${m.dark?' dark':''}${m.duoCard?' duo':''}${m.beatCard?' beat':''}" data-mode="${k}">${m.isNew?'<span class="new">NEW</span>':''}<div class="t">${m.name[L]}</div><div class="d">${m.d[L]}</div></button>`}).join('');
-  for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>b.dataset.mode==='quest'?openMap():b.dataset.mode==='duo'?openDuo():b.dataset.mode==='beat'?openSongs():start(b.dataset.mode);
+  $('#cards').innerHTML=Object.keys(MODES).filter(k=>!MODES[k].hidden).map(k=>{const m=MODES[k];return`<button class="card${m.big?' big':''}${m.kid?' kid':''}${m.questCard?' quest':''}${m.dark?' dark':''}${m.duoCard?' duo':''}${m.beatCard?' beat':''}${m.breathCard?' breath':''}" data-mode="${k}">${m.isNew?'<span class="new">NEW</span>':''}<div class="t">${m.name[L]}</div><div class="d">${m.d[L]}</div></button>`}).join('');
+  for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>b.dataset.mode==='quest'?openMap():b.dataset.mode==='duo'?openDuo():b.dataset.mode==='beat'?openSongs():b.dataset.mode==='breathe'?openBreath():start(b.dataset.mode);
   showBest();renderHome();
 }
 for(const b of document.querySelectorAll('#lang button'))b.onclick=()=>{L=b.dataset.l;store.set('lang',L);applyLang()};
@@ -443,7 +445,7 @@ const weight=()=>Math.max(25,+$('#wt').value||70);
 
 async function start(mode){
   lastMode=mode;beep(1,.01,'sine',.001);runTutDone=false;
-  plan=mode.startsWith('online:')?[{m:mode.split(':')[1],s:+mode.split(':')[2]}]:mode==='circuit'?CIRCUIT.map(([m,s])=>({m,s})):mode==='kids'?KIDS.map(([m,s])=>({m,s})):mode==='beat'?[{m:'beat',s:Math.ceil(songLen(SONGS[SONG]))+2}]:mode==='duo'?VS.map(([m,s])=>({m,s})):mode==='shadow'?SH_LV.map((_,i)=>({m:'shadow',s:99999,lv:i})).slice(Math.min(store.get(PK('shLv'),0),SH_LV.length-1)):[{m:mode,s:+$('#dur').value}];
+  plan=mode.startsWith('online:')?[{m:mode.split(':')[1],s:+mode.split(':')[2]}]:mode==='circuit'?CIRCUIT.map(([m,s])=>({m,s})):mode==='kids'?KIDS.map(([m,s])=>({m,s})):mode==='beat'?[{m:'beat',s:Math.ceil(songLen(SONGS[SONG]))+2}]:mode==='breathe'?[{m:'breathe',s:Math.ceil(brTotal(BRP))+8}]:mode==='duo'?VS.map(([m,s])=>({m,s})):mode==='shadow'?SH_LV.map((_,i)=>({m:'shadow',s:99999,lv:i})).slice(Math.min(store.get(PK('shLv'),0),SH_LV.length-1)):[{m:mode,s:+$('#dur').value}];
   seg=0;done=[];
   show('load');$('#err').textContent='';$('#back1').style.display='none';
   try{await init()}catch(e){let inFrame=false;try{inFrame=window.self!==window.top}catch(x){inFrame=true}
@@ -460,18 +462,19 @@ function beginSeg(needPos){
   progress=-1;
   if(p.quest)qSetup(p.quest);
   if(p.m.startsWith('v_')){$('#mName').textContent='2 Player · '+mn(p.m);$('#count').textContent='';$('#unit').textContent='';if(p.m==='v_pose')$('#timer').textContent=''}
+  if(p.m==='breathe'){$('#mName').textContent=MODES.breathe.name[L]+' · '+BR_PAT[BRP].name[L];cur.br=null}
   if(p.m==='shadow'){cur.lv=p.lv;cur.sh=null;$('#mName').textContent='Shadow Run · '+SH_LV[p.lv].name[L];$('#timer').textContent=''}
   if(needPos){state='pos';posOK=0;flash(t_('fullBody'),'#fff',true)}
   else if(p.m==='runner'&&!runTutDone)tutStart(performance.now());
   else{state='count';cdStart=performance.now();cdLast=-1}
 }
 function endSeg(t){
-  musStop();shMus(false);rStop();done.push(cur);seg++;
+  musStop();shMus(false);brPad(false);rStop();done.push(cur);seg++;
   if(seg<plan.length){state='rest';restStart=t;flash(t_('brk')+mn(plan[seg].m),'#ffd38a',true);speak(t_('sayBreak')+mn(plan[seg].m));beep(440,.3)}
   else finish();
 }
 function finish(){
-  musStop();shMus(false);rStop();$('#skip').style.display='none';state='results';show('results');showAward(lastMode==='duo'?null:award(done));
+  musStop();shMus(false);brPad(false);rStop();$('#skip').style.display='none';state='results';show('results');showAward(lastMode==='duo'?null:award(done));
   const best=store.get(PK('best'),{});let tk=0;const agg={};
   for(const s of done){tk+=s.kcal;agg[s.m]=(agg[s.m]||0)+s.count;if(!best[s.m]||s.count>best[s.m])best[s.m]=s.count}
   store.set(PK('best'),best);showBest();
@@ -1278,6 +1281,7 @@ function drawShPlayer(S,t,X,Y,SC){
   ctx.fillStyle='#ffd27a';ctx.fillRect(lx-.06*u,ly+.05*u,.12*u,.17*u);
   ctx.restore();
 }
+window.__brS=()=>cur&&cur.br;
 window.__mk={S:()=>cur&&cur.sh,LV:SH_LV,PV,logEnd,keys:KEYS,jump:()=>{KJUMP=true}};
 // ---------- 2 Player Battle ----------
 let LMS=[];
@@ -1515,6 +1519,106 @@ function drawKeepy(t){
   const gr=ctx.createLinearGradient(0,H*.9,0,H);gr.addColorStop(0,'rgba(255,80,80,0)');gr.addColorStop(1,'rgba(255,80,80,.45)');ctx.fillStyle=gr;ctx.fillRect(0,H*.9,W,H*.1);
   for(const b of K.bs){ctx.save();ctx.translate(b.x,b.y);ctx.scale(1+b.wob*.12,1-b.wob*.1);drawBalloon({x:0,y:0,r:b.r,ci:b.ci,ph:b.ph},t);ctx.restore()}
   for(let i=0;i<3;i++){ctx.fillStyle=i<K.lives?'#ff4d6d':'rgba(255,255,255,.3)';const x=W/2+(i-1)*34*DPR,y=H*.17;ctx.beginPath();ctx.arc(x-6*DPR,y,7*DPR,0,7);ctx.arc(x+6*DPR,y,7*DPR,0,7);ctx.moveTo(x-13*DPR,y+2*DPR);ctx.lineTo(x,y+16*DPR);ctx.lineTo(x+13*DPR,y+2*DPR);ctx.fill()}
+}
+// ---------- Shant Saans (guided breathing with arm sync) ----------
+const BRT={
+ en:{pick:'Pick a breath',tip:'Raise your arms as you breathe in, lower them as you breathe out. The camera checks you are in sync.',safe:'Feeling dizzy or uneasy? Stop and breathe normally.',
+   in:'Breathe in',hold:'Hold',out:'Breathe out',sip:'Sip',rest:'Rest',round:'Round',level:'Level',sync:'in sync',kids:'All ages',teen:'10+ yrs',adult:'Teens & adults',best:'Best',
+   end:'Well done! Calm and fresh.',syncOK:'Great, in sync!',arms:'Move your arms with the circle',sips:'Three little sips in, then one long breath out'},
+ hi:{pick:'Saans chuno',tip:'Saans andar lete waqt haath upar, bahar chhodte waqt neeche. Camera dekhega ki aap saath chal rahe ho.',safe:'Chakkar ya bechaini lage to ruk jao aur normal saans lo.',
+   in:'Saans andar',hold:'Roko',out:'Dheere bahar',sip:'Sip',rest:'Aaram',round:'Round',level:'Level',sync:'saath',kids:'Sab umar',teen:'10+ saal',adult:'Teens aur bade',best:'Best',
+   end:'Shabash! Ab shaant aur taaza.',syncOK:'Badhiya, bilkul saath!',arms:'Gole ke saath haath upar-neeche karo',sips:'Teen chhoti sip andar, phir ek lambi saans bahar'},
+ hs:{in:'साँस अंदर',hold:'रोको',out:'धीरे बाहर',end:'शाबाश! अब शांत और ताज़ा।',syncOK:'बढ़िया, बिल्कुल साथ चल रहे हो!',arms:'गोले के साथ हाथ ऊपर नीचे करो',sips:'तीन छोटी सिप अंदर, फिर एक लंबी साँस बाहर'}};
+const brt=k=>BRT[L][k];
+const brSay=k=>speak(L==='hi'?BRT.hs[k]:BRT.en[k],BRT.en[k]);
+// phase: k=in|hold|out|sip|pause, d=sec, a=start height, b=end height (0 arms down .. 1 arms up)
+const ph=(k,d,a,b,lv)=>({k,d,a,b,lv});
+const BR_PAT=[
+ {id:'balloon',age:'kids',col:'#34d399',name:{en:'Balloon Breath',hi:'Gubbara Saans'},d:{en:'In 3 · out 4 · no holding',hi:'Andar 3 · bahar 4 · rokna nahi'},rounds:6,
+  cyc:()=>[ph('in',3,0,1),ph('out',4,1,0)]},
+ {id:'sips',age:'kids',col:'#fbbf24',name:{en:'Sip-Sip-Let Go',hi:'Sip-Sip-Chhodo'},d:{en:'3 little sips in · 1 long breath out',hi:'3 chhoti sip andar · 1 lambi saans bahar'},rounds:5,
+  cyc:()=>[ph('sip',1,0,.34),ph('pause',.35,.34,.34),ph('sip',1,.34,.67),ph('pause',.35,.67,.67),ph('sip',1,.67,1),ph('out',6,1,0)]},
+ {id:'box',age:'teen',col:'#60a5fa',name:{en:'Box Breath',hi:'Box Saans'},d:{en:'In 4 · hold 4 · out 4 · hold 4',hi:'Andar 4 · roko 4 · bahar 4 · roko 4'},rounds:4,
+  cyc:()=>[ph('in',4,0,1),ph('hold',4,1,1),ph('out',4,1,0),ph('rest',4,0,0)]},
+ {id:'478',age:'adult',col:'#f472b6',name:{en:'4-7-8 Calm',hi:'4-7-8 Shaanti'},d:{en:'In 4 · hold 7 · out 8',hi:'Andar 4 · roko 7 · bahar 8'},rounds:4,
+  cyc:()=>[ph('in',4,0,1),ph('hold',7,1,1),ph('out',8,1,0)]},
+ {id:'stairs',age:'adult',col:'#a78bfa',name:{en:'Breath Stairs',hi:'Saans ki Seedhi'},d:{en:'Breaths grow 1·1·2·3·5·8 sec. Reach level 6?',hi:'Saans badhti hai 1·1·2·3·5·8 sec. Level 6 tak pahunchoge?'},rounds:1,
+  cyc:()=>[1,1,2,3,5,8].flatMap((s,i)=>[ph('in',s,0,1,i+1),ph('out',s,1,0,i+1)])}];
+let BRP=0;
+function openBreath(){
+  const best=store.get(PK('best'),{}),bb=store.get(PK('brBest'),{});
+  const tag={kids:brt('kids'),teen:brt('teen'),adult:brt('adult')};
+  $('#songBody').innerHTML=`<h2>${MODES.breathe.name[L]} · ${brt('pick')}</h2><p class="tip">${brt('tip')}</p><div class="songs">${BR_PAT.map((p,i)=>{const tot=Math.round(p.cyc().reduce((a,q)=>a+q.d,0)*p.rounds);
+    return`<button class="song" data-bi="${i}" style="border-color:${p.col}"><b style="color:${p.col}">${p.name[L]}</b><span>${p.d[L]}</span><span>${tag[p.age]} · ${p.rounds>1?p.rounds+' rounds · ':''}${fmt(tot)}</span><i>${bb[p.id]?brt('best')+': '+bb[p.id]+'%':''}</i></button>`}).join('')}</div><p class="tip" style="color:#ffd38a">⚠️ ${brt('safe')}</p><button class="btn ghost" id="brBack">${t_('back')}</button>`;
+  for(const b of document.querySelectorAll('#songBody [data-bi]'))b.onclick=()=>{BRP=+b.dataset.bi;start('breathe')};
+  $('#brBack').onclick=()=>show('menu');show('songs');
+}
+function brBuild(){const p=BR_PAT[BRP],seq=[];let t0=0;for(let r=0;r<p.rounds;r++)for(const q of p.cyc()){seq.push({...q,t0,r});t0+=q.d}return{p,seq,total:t0}}
+const brTotal=i=>{const p=BR_PAT[i];return p.cyc().reduce((a,q)=>a+q.d,0)*p.rounds};
+const brEase=x=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,x)));
+function brAt(Bz,s){if(s<0)return{q:Bz.seq[0],i:0,f:0,h:0};if(s>=Bz.total){const q=Bz.seq[Bz.seq.length-1];return{q,i:Bz.seq.length-1,f:1,h:q.b}}
+  let lo=0,hi=Bz.seq.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(Bz.seq[m].t0<=s)lo=m;else hi=m-1}
+  const q=Bz.seq[lo],f=(s-q.t0)/q.d;return{q,i:lo,f,h:q.a+(q.b-q.a)*brEase(f)}}
+function brHands(){if(!lm)return null;const P=i=>{const l=lm[i];return{x:l.x*G.vw,y:l.y*G.vh,v:l.visibility??1}};
+  const s1=P(11),s2=P(12);if(s1.v<.5||s2.v<.5)return null;const sw=Math.max(20,Math.hypot(s1.x-s2.x,s1.y-s2.y)),shY=(s1.y+s2.y)/2;
+  const w=[P(15),P(16)].filter(p=>p.v>.35);if(!w.length)return 0;const wy=w.reduce((a,p)=>a+p.y,0)/w.length;
+  const down=shY+1.45*sw,up=shY-1.25*sw;return Math.max(0,Math.min(1,(down-wy)/(down-up)))}
+const BRM={n:null};
+function brPad(on){try{
+  if(on){if(BRM.n)return;ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+    const g=ac.createGain();g.gain.value=0;g.connect(ac.destination);g.gain.setTargetAtTime(.09,ac.currentTime,1.2);
+    const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;lp.connect(g);
+    const os=[1,1.5,2].map((m,i)=>{const o=ac.createOscillator();o.type=i?'sine':'triangle';o.frequency.value=196*m;o.detune.value=(i-1)*6;const og=ac.createGain();og.gain.value=i===2?.12:.3;o.connect(og).connect(lp);o.start();return o});
+    BRM.n={g,lp,os}}
+  else{if(!BRM.n)return;const n=BRM.n;BRM.n=null;n.g.gain.setTargetAtTime(0,ac.currentTime,.5);setTimeout(()=>{n.os.forEach(o=>{try{o.stop()}catch(e){}});n.g.disconnect()},2000)}
+}catch(e){}}
+function brPadSet(h){const n=BRM.n;if(!n)return;const T=ac.currentTime;n.os.forEach((o,i)=>o.frequency.setTargetAtTime(196*[1,1.5,2][i]*(1+.25*h),T,.25));n.lp.frequency.setTargetAtTime(500+900*h,T,.3)}
+UPD.breathe=function(t,el,dt){
+  const Bz=cur.br||(cur.br={...brBuild(),last:-1,good:0,seen:0,hist:[],said:0,hand:null,hs:0,okSaid:false,fin:false});
+  const s=el,a=brAt(Bz,s);Bz.a=a;Bz.s=s;
+  if(!BRM.n)brPad(true);brPadSet(a.h);
+  if(a.i!==Bz.last&&!Bz.fin){Bz.last=a.i;const q=a.q;
+    if(q.k!=='pause')beep(q.k==='in'||q.k==='sip'?660:q.k==='out'?440:550,.25,'sine',.07);
+    if(a.i===0){flash(brt('arms'),'#fff');setTimeout(()=>{if(cur&&cur.br===Bz)(BR_PAT[BRP].id==='sips'?brSay('sips'):0)},1800)}
+    const big=q.d>=2&&['in','hold','out'].includes(q.k),early=q.r<2||q.lv;
+    if(big&&early&&a.i>0)brSay(q.k)}
+  const h=brHands();
+  if(h!=null){Bz.hand=Bz.hand==null?h:Bz.hand+(h-Bz.hand)*Math.min(1,dt/120);
+    if(s>1.5&&!Bz.fin){const tg=[a.h,brAt(Bz,s-.45).h,brAt(Bz,s-.9).h],e=Math.min(...tg.map(v=>Math.abs(v-Bz.hand)));
+      Bz.seen+=dt;if(e<.22)Bz.good+=dt;Bz.hs=e<.22?Math.min(1,Bz.hs+dt/400):Math.max(0,Bz.hs-dt/400)}}
+  const pct=Bz.seen>0?Math.round(100*Bz.good/Bz.seen):0;cur.count=pct;$('#count').textContent=pct;
+  if(!Bz.okSaid&&Bz.seen>15000&&pct>=75){Bz.okSaid=true;flash(brt('syncOK'),'#b6f23a');setTimeout(()=>brSay('syncOK'),300)}
+  $('#timer').textContent=fmt(Math.max(0,Bz.total-s));
+  if(s>=Bz.total&&!Bz.fin){Bz.fin=true;flash(brt('end'),'#b6f23a',true);brSay('end');cur.endAt=t+3500;brPad(false);
+    const bb=store.get(PK('brBest'),{}),id=BR_PAT[BRP].id;if(!bb[id]||pct>bb[id]){bb[id]=pct;store.set(PK('brBest'),bb)}}
+};
+function drawBreath(t){
+  const Bz=cur&&cur.br,p=BR_PAT[BRP];
+  let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1030');g.addColorStop(.6,'#1b1650');g.addColorStop(1,'#0e2b3a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  for(let i=0;i<70;i++){const x=hsh(i*3.1)*W,y=hsh(i*7.7)*H*.8,tw=.35+.35*Math.sin(t/900+i);ctx.fillStyle=`rgba(255,255,255,${tw*.6})`;ctx.fillRect(x,y,1.6*DPR,1.6*DPR)}
+  const a=Bz&&Bz.a?Bz.a:{h:0,q:{k:'in',d:3,lv:0,r:0},f:0},q=a.q,col=q.k==='in'||q.k==='sip'?'#5eead4':q.k==='hold'?'#fcd34d':q.k==='out'?'#c4b5fd':'#93c5fd';
+  const U=Math.min(W,H),cx=W/2,cy=H*(W<H?.5:.56),R0=U*.09,R1=U*.22,r=R0+(R1-R0)*a.h;
+  // timeline wave
+  if(Bz){const span=12,x0=W*.1,x1=W*.9,yb=H*(W<H?.22:.26),amp=H*.07,xn=x0+(x1-x0)*.25;
+    ctx.lineWidth=3*DPR;ctx.lineCap='round';ctx.beginPath();
+    for(let k=0;k<=160;k++){const ss=Bz.s-span*.25+span*k/160,v=brAt(Bz,Math.min(ss,Bz.total)).h,x=x0+(x1-x0)*k/160,y=yb-amp*v+amp/2;k?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+    const lg=ctx.createLinearGradient(x0,0,x1,0);lg.addColorStop(0,'rgba(255,255,255,.08)');lg.addColorStop(.25,'rgba(255,255,255,.75)');lg.addColorStop(1,'rgba(255,255,255,.18)');ctx.strokeStyle=lg;ctx.stroke();
+    const yn=yb-amp*a.h+amp/2,gd=ctx.createRadialGradient(xn,yn,0,xn,yn,18*DPR);gd.addColorStop(0,'#fff8dc');gd.addColorStop(1,'rgba(255,240,180,0)');ctx.fillStyle=gd;ctx.beginPath();ctx.arc(xn,yn,18*DPR,0,7);ctx.fill();
+    ctx.fillStyle='#ffe9a8';ctx.beginPath();ctx.arc(xn,yn,7*DPR,0,7);ctx.fill()}
+  // breath orb
+  const og=ctx.createRadialGradient(cx,cy,r*.2,cx,cy,r*1.6);og.addColorStop(0,col+'cc');og.addColorStop(.6,col+'44');og.addColorStop(1,col+'00');ctx.fillStyle=og;ctx.beginPath();ctx.arc(cx,cy,r*1.6,0,7);ctx.fill();
+  ctx.fillStyle=col+'33';ctx.strokeStyle=col;ctx.lineWidth=4*DPR;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();ctx.stroke();
+  // phase progress arc
+  ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=6*DPR;ctx.beginPath();ctx.arc(cx,cy,R1+16*DPR,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,a.f));ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,.12)';ctx.beginPath();ctx.arc(cx,cy,R1+16*DPR,0,7);ctx.stroke();
+  // your hands ring
+  if(Bz&&Bz.hand!=null){const rh=R0+(R1-R0)*Bz.hand,ok=Bz.hs>.5;ctx.setLineDash([10*DPR,8*DPR]);ctx.strokeStyle=ok?'#b6f23a':'rgba(255,255,255,.7)';ctx.lineWidth=3*DPR;ctx.beginPath();ctx.arc(cx,cy,rh,0,7);ctx.stroke();ctx.setLineDash([])}
+  // texts
+  const word=q.k==='pause'?brt('sip'):brt(q.k),left=Math.max(0,Math.ceil(q.d*(1-a.f)-1e-3));
+  ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font=`800 ${Math.round(U*.075)}px system-ui,sans-serif`;ctx.fillText(word,cx,cy+R1+U*.115);
+  if(q.d>=2){ctx.font=`800 ${Math.round(U*.09)}px system-ui,sans-serif`;ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=12*DPR;ctx.fillText(String(left||1),cx,cy+U*.03);ctx.shadowBlur=0}
+  ctx.font=`600 ${Math.round(U*.032)}px system-ui,sans-serif`;ctx.fillStyle='rgba(255,255,255,.7)';
+  ctx.fillText(q.lv?`${brt('level')} ${q.lv} / 6`:p.rounds>1?`${brt('round')} ${Math.min(p.rounds,(q.r||0)+1)} / ${p.rounds}`:'',cx,cy+R1+U*.165);
 }
 // ---------- Cloud: login, one device, expiry, admin panel, online rooms ----------
 const SB_URL='https://ssrflsmefpzseevkzbnf.supabase.co',SB_KEY='sb_publishable_ffj9CeMLd6oJdOGuaMINlg_180B21Cv';
@@ -1924,12 +2028,12 @@ function loop(t){
   const isRun=cur&&cur.m==='runner'&&(state==='play'||state==='count'||state==='tut');
   const isKid=cur&&cur.m.startsWith('k_');
   const isQ=cur&&cur.m.startsWith('q_');const isV=cur&&cur.m.startsWith('v_');const isB=cur&&cur.m==='beat';const isK=cur&&cur.m==='keepy';
-  const isSh=cur&&cur.m==='shadow'&&(state==='play'||state==='count');
-  if(isSh)drawShadow(t);else if(isRun)drawRunner(t);else drawVideo(isKid?.18:isB?.15:isQ||isV||isK?.3:.45);
+  const isSh=cur&&cur.m==='shadow'&&(state==='play'||state==='count');const isBr=cur&&cur.m==='breathe'&&(state==='play'||state==='count');
+  if(isBr)drawBreath(t);else if(isSh)drawShadow(t);else if(isRun)drawRunner(t);else drawVideo(isKid?.18:isB?.15:isQ||isV||isK?.3:.45);
 
   if(state==='pos'){
     drawGuide();
-    if(cur.m.startsWith('v_')?vsReady():cur.m.startsWith('k_')||cur.m.startsWith('q_')||cur.m==='beat'||cur.m==='keepy'?upperBody():fullBody()){posOK+=dt;if(posOK>1200){if(cur.m==='runner'&&!runTutDone)tutStart(t);else{state='count';cdStart=t;cdLast=-1}}}
+    if(cur.m.startsWith('v_')?vsReady():cur.m.startsWith('k_')||cur.m.startsWith('q_')||cur.m==='beat'||cur.m==='keepy'||cur.m==='breathe'?upperBody():fullBody()){posOK+=dt;if(posOK>1200){if(cur.m==='runner'&&!runTutDone)tutStart(t);else{state='count';cdStart=t;cdLast=-1}}}
     else{posOK=0;flash(cur.m.startsWith('v_')?dt_('both'):lm?t_('backUp'):t_('comeFront'),'#fff',true)}
   }else if(state==='tut'){tutStep(t,dt)
   }else if(state==='count'){
@@ -1940,8 +2044,8 @@ function loop(t){
     if(left<=0)beginSeg(false);
   }else if(state==='play'){
     const el=(t-segStart)/1000,left=Math.max(0,segDur-el);
-    const m=cur.m;$('#timer').textContent=m.startsWith('k_')||cur.quest||m==='shadow'||m==='v_pose'?'':fmt(left);
-    if(['fruit','runner','wall','boxing'].includes(m)||m.startsWith('k_')||m.startsWith('q_')||m==='shadow'||m.startsWith('v_')||m==='beat'||m==='keepy')UPD[m](t,el,dt);else if(lm)UPD[m](t,el,dt);
+    const m=cur.m;$('#timer').textContent=m.startsWith('k_')||cur.quest||m==='shadow'||m==='v_pose'||m==='breathe'?'':fmt(left);
+    if(['fruit','runner','wall','boxing'].includes(m)||m.startsWith('k_')||m.startsWith('q_')||m==='shadow'||m.startsWith('v_')||m==='beat'||m==='keepy'||m==='breathe')UPD[m](t,el,dt);else if(lm)UPD[m](t,el,dt);
     if(lm&&(fullBody()||m==='fruit'||m==='boxing'||m==='beat'||m==='keepy'||m.startsWith('k_')))cur.kcal+=MODES[m].met*weight()*dt/3600000;
     if(cur.quest)qCheck(t);
     onlineTick(t);
@@ -1961,7 +2065,7 @@ function loop(t){
     cur.parts=cur.parts.filter(p=>(p.life-=.03)>0);
     for(const p of cur.parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.25*DPR;ctx.globalAlpha=p.life;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,6*DPR,0,7);ctx.fill()}
     ctx.globalAlpha=1}
-  if(isRun||isSh)drawPip(isSh);else if(!isV)drawSkeleton();
+  if(isRun||isSh||isBr)drawPip(isSh||isBr);else if(!isV)drawSkeleton();
   if(state==='play')drawOnline();
   drawMeter();
 }
