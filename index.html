@@ -217,7 +217,7 @@ en:{tag:'Play in front of the camera. The game is your workout.',time:'Time',wei
  w_left:'Move LEFT',w_right:'Move RIGHT',w_up:'Arms UP',w_squat:'SQUAT low',w_star:'STAR jump pose',
  t_jog:'Jog on the spot to start running',t_left:'Step LEFT',t_right:'Step RIGHT',t_center:'Back to the CENTER',t_jump:'JUMP!',t_down:'Squat DOWN!',t_good:'Great!',t_ready:'Ready? Run!',skip:'Skip tutorial',
  cheers:{pass:['Oh wow!','Nice!','Excellent!','Awesome!','Great move!'],fast:['Super fast!','You are flying!','Excellent speed!'],coins:['Coin combo!','Excellent!','Amazing!'],slow:['Run faster!','Keep moving!'],mile:['meters! Excellent!','meters! Keep going!']},
- units:{points:'points',reps:'reps',score:'score',walls:'walls',hits:'hits',stars:'stars',tries:'tries',bounce:'hits',sync:'% in sync'},kDone:'All done for today! Time to rest and drink some water.',kSay:'All done! Now rest and drink water.',kGate:'Parents: press and hold 3 sec to play again',kHold:'Keep holding…'},
+ units:{points:'points',reps:'reps',score:'score',walls:'walls',hits:'hits',stars:'stars',tries:'tries',coins:'coins',bounce:'hits',sync:'% in sync'},kDone:'All done for today! Time to rest and drink some water.',kSay:'All done! Now rest and drink water.',kGate:'Parents: press and hold 3 sec to play again',kHold:'Keep holding…'},
 hi:{tag:'Camera ke saamne khelo, game khelte-khelte exercise ho jayegi',time:'Time',weight:'Weight',fullscreen:'Fullscreen',back:'Wapas',stop:'Rok do',done:'Shabash! Workout poora hua',again:'Phir se khelo',menu:'Menu',
  kcalNote:'Calories ek andaza hai (MET formula, body weight ke hisaab se), exact value nahi.',
  tip:'Setup: tab ya phone ko TV ke neeche rakho, front camera tumhari taraf, aur screen TV pe cast karo. 2–3 meter peeche khade ho jao, sir se pair tak poori body frame mein dikhni chahiye. Roshni achhi ho.',
@@ -232,14 +232,14 @@ hi:{tag:'Camera ke saamne khelo, game khelte-khelte exercise ho jayegi',time:'Ti
  w_left:'LEFT jao',w_right:'RIGHT jao',w_up:'Haath UPAR',w_squat:'SQUAT karo',w_star:'STAR pose banao',
  t_jog:'Jagah pe jogging karo, tabhi daudoge',t_left:'LEFT khisko',t_right:'RIGHT khisko',t_center:'Wapas BEECH mein aao',t_jump:'JUMP karo!',t_down:'Neeche SQUAT karo!',t_good:'Badhiya!',t_ready:'Taiyaar? Bhaago!',skip:'Tutorial skip karo',
  cheers:{pass:['Oh wow!','Wah!','Zabardast!','Kya baat hai!','Shabash!'],fast:['Bahut tez!','Udd rahe ho!','Shandaar speed!'],coins:['Coin combo!','Excellent!','Kamaal!'],slow:['Tez bhaago!','Ruko mat!'],mile:['meter! Shabash!','meter! Chalte raho!']},
- units:{points:'points',reps:'reps',score:'score',walls:'deewarein',hits:'punch',stars:'taare',tries:'koshish',bounce:'baar',sync:'% saath'},kDone:'Aaj ka khel poora! Ab aaram karo aur paani piyo.',kSay:'खेल पूरा हुआ! अब आराम करो और पानी पियो।',kGate:'Parents: dobara khilane ke liye 3 sec dabake rakho',kHold:'Dabaye rakho…'}};
+ units:{points:'points',reps:'reps',score:'score',walls:'deewarein',hits:'punch',stars:'taare',tries:'koshish',coins:'sikke',bounce:'baar',sync:'% saath'},kDone:'Aaj ka khel poora! Ab aaram karo aur paani piyo.',kSay:'खेल पूरा हुआ! अब आराम करो और पानी पियो।',kGate:'Parents: dobara khilane ke liye 3 sec dabake rakho',kHold:'Dabaye rakho…'}};
 const MODES={
  circuit:{big:true,name:{en:'Full Workout',hi:'Full Workout'},d:{en:'All games one after another with short breaks · ~6 min',hi:'Saare games baari-baari se, beech mein chhota break · ~6 min'}},
  beat:{beatCard:true,isNew:true,met:6,unit:'score',name:{en:'Beat Rush',hi:'Beat Rush'},d:{en:'Rhythm game: touch the glowing circles on the beat, squat on the bars · 3 songs',hi:'Rhythm game: beat pe chamakte gole chhuo, patti pe squat · 3 gaane'},h:{en:'Touch circles on the beat · squat on yellow bars',hi:'Beat pe gole chhuo · peeli patti pe squat'}},
  keepy:{isNew:true,met:5,unit:'bounce',name:{en:'Balloon Keep-Up',hi:'Gubbara Uchhaalo'},d:{en:'Keep the balloon in the air with hands or head. Great for 2 people',hi:'Haath ya sir se gubbara hawa mein rakho. 2 log saath bhi khel sakte hain'},h:{en:'Do not let it touch the floor!',hi:'Zameen pe mat girne do!'}},
  breathe:{breathCard:true,isNew:true,met:1.5,unit:'sync',name:{en:'Calm Breath',hi:'Shant Saans'},d:{en:'Guided breathing with your arms: balloon, sips, box, 4-7-8, breath stairs · 1–2 min',hi:'Haathon ke saath saans: gubbara, sip, box, 4-7-8, saans ki seedhi · 1–2 min'},h:{en:'Arms up = breathe in · arms down = breathe out',hi:'Haath upar = saans andar · haath neeche = saans bahar'}},
  duo:{duoCard:true,isNew:true,name:{en:'2 Player Battle',hi:'2 Player Battle'},d:{en:'Two players, one camera. Fruit battle, jumping-jack race, pose duel, squat race',hi:'Do players, ek camera. Fruit battle, jumping jack race, pose duel, squat race'}},
- shadow:{dark:true,isNew:true,met:5,unit:'tries',name:{en:'Shadow Run',hi:'Shadow Run'},d:{en:'A misty silhouette adventure. Jog to walk, jump over traps, squat under branches, push boxes · 3 levels',hi:'Dhundh bhari parchhaiyon ki duniya. Jogging se chalo, jaal pe kudo, daali ke neeche jhuko, box khiskao · 3 levels'},h:{en:'Jog = walk · Jump = jump · Squat = duck',hi:'Jogging = chalo · Jump = kudo · Squat = jhuko'}},
+ shadow:{dark:true,isNew:true,met:5,unit:'coins',name:{en:'Shadow Run',hi:'Shadow Run'},d:{en:'A misty silhouette adventure. Jog to walk, jump over traps, squat under branches, push boxes, collect coins · 6 levels',hi:'Dhundh bhari parchhaiyon ki duniya. Jogging se chalo, jaal pe kudo, daali ke neeche jhuko, box khiskao, sikke jodo · 6 levels'},h:{en:'Jog = walk · Jump · Squat = duck · Step left = back · Hands up = stop',hi:'Jogging = chalo · Jump · Squat = jhuko · Left kadam = peeche · Haath upar = ruko'}},
  quest:{questCard:true,isNew:true,name:{en:'MoveKaro Quest (6–12 yrs)',hi:'MoveKaro Quest (6–12 saal)'},d:{en:'18 levels: riddles, spelling, maths, memory + body games. Unlock as you go, no timer',hi:'18 levels: paheli, spelling, maths, memory + body games. Level kholte jao, koi timer nahi'}},
  kids:{kid:true,isNew:true,name:{en:'Chhota Champ (3–5 yrs)',hi:'Chhota Champ (3–5 saal)'},d:{en:'Balloons, animal moves, claps, shapes, freeze dance. Voice guided, no reading needed · ~10 min',hi:'Gubbare, janwar ki nakal, taali, shapes, freeze dance. Awaaz se guide, padhna zaroori nahi · ~10 min'}},
  runner:{isNew:true,met:8,unit:'score',name:{en:'Track Runner',hi:'Track Runner'},d:{en:'Jog on the spot, step sideways to switch lanes, jump and squat past obstacles',hi:'Jagah pe jogging, side mein khisak ke lane badlo, jump aur squat se obstacles paar karo'},h:{en:'Faster jogging = faster run + up to x3 points',hi:'Jitni tez jogging, utni tez speed + x3 tak points'}},
@@ -1122,40 +1122,71 @@ const KEYS=new Set();let KJUMP=false;
 addEventListener('keydown',e=>{KEYS.add(e.key);if(['ArrowUp',' ','w'].includes(e.key))KJUMP=true});
 addEventListener('keyup',e=>KEYS.delete(e.key));
 const SHT={
- en:{intro:'Jog on the spot to walk. Jump over, squat under.',jump:'Jump!',duck:'Squat down to pass!',wait:'Wait for the log… then go!',push:'Keep walking to push the box',climb:'Jump on the box, then up the rock',rocks:'Watch out for falling rocks!',plate:'Push the box onto the stone plate',cp:'Checkpoint',fell:'Try again!',done:'Level complete!'},
- hi:{intro:'Jagah pe jogging karo to chaloge. Jump se kudo, squat se jhuko.',jump:'Kudo!',duck:'Squat karke neeche se niklo!',wait:'Lakdi ke jaane ka intezaar… phir jao!',push:'Chalte raho, box khiskao',climb:'Box pe kudo, phir chattan pe',rocks:'Girte pattharon se bacho!',plate:'Box ko patthar ki plate pe khiskao',cp:'Checkpoint',fell:'Phir try karo!',done:'Level poora!'},
- hs:{intro:'जगह पर जॉगिंग करो तो चलोगे। जंप से कूदो, स्क्वॉट से झुको।',jump:'कूदो!',duck:'स्क्वॉट करके नीचे से निकलो!',wait:'लकड़ी के जाने का इंतज़ार… फिर जाओ!',push:'चलते रहो, बॉक्स खिसकाओ',climb:'बॉक्स पर कूदो, फिर चट्टान पर',rocks:'गिरते पत्थरों से बचो!',plate:'बॉक्स को पत्थर की प्लेट पर खिसकाओ',cp:'चेकपॉइंट',fell:'फिर कोशिश करो!',done:'लेवल पूरा!'}};
+ en:{intro:'Jog on the spot to walk. Step left to go back. Both hands up to stop.',jump:'Jump!',duck:'Squat down to pass!',wait:'Wait for the log… then go!',push:'Keep walking to push the box',climb:'Jump on the box, then up the rock',rocks:'Watch out for falling rocks!',plate:'Push the box onto the stone plate',cp:'Checkpoint',fell:'Try again!',done:'Level clear!',
+   plat:'Wait for the moving plank, then step on',spring:'Walk onto the mushroom to bounce high!',feather:'Feather power: super jump!',shield:'50 coins! You got a shield',saved:'Shield saved you!',coins:'Collect the coins!',back:'Missed it? Step left to walk back',ready:'Jog to start',stop:'Stopped'},
+ hi:{intro:'Jagah pe jogging karo to chaloge. Left kadam = peeche. Dono haath upar = ruko.',jump:'Kudo!',duck:'Squat karke neeche se niklo!',wait:'Lakdi ke jaane ka intezaar… phir jao!',push:'Chalte raho, box khiskao',climb:'Box pe kudo, phir chattan pe',rocks:'Girte pattharon se bacho!',plate:'Box ko patthar ki plate pe khiskao',cp:'Checkpoint',fell:'Phir try karo!',done:'Level poora!',
+   plat:'Hilte phatte ka intezaar karo, phir us pe chadho',spring:'Mushroom pe chalo, oonchi chhalaang!',feather:'Pankh power: super jump!',shield:'50 sikke! Shield mil gaya',saved:'Shield ne bacha liya!',coins:'Sikke ikatthe karo!',back:'Chhoot gaya? Left kadam lo, peeche chalo',ready:'Jogging karo, shuru karo',stop:'Ruk gaye'},
+ hs:{intro:'जगह पर जॉगिंग करो तो चलोगे। बाएँ कदम लो तो पीछे। दोनों हाथ ऊपर तो रुको।',jump:'कूदो!',duck:'स्क्वॉट करके नीचे से निकलो!',wait:'लकड़ी के जाने का इंतज़ार… फिर जाओ!',push:'चलते रहो, बॉक्स खिसकाओ',climb:'बॉक्स पर कूदो, फिर चट्टान पर',rocks:'गिरते पत्थरों से बचो!',plate:'बॉक्स को पत्थर की प्लेट पर खिसकाओ',cp:'चेकपॉइंट',fell:'फिर कोशिश करो!',done:'लेवल पूरा!',
+   plat:'हिलते फट्टे का इंतज़ार करो, फिर उस पर चढ़ो',spring:'मशरूम पर चलो, ऊँची छलांग!',feather:'पंख पावर! सुपर जंप!',shield:'पचास सिक्के! शील्ड मिल गई',saved:'शील्ड ने बचा लिया!',coins:'सिक्के इकट्ठे करो!',back:'छूट गया? बाएँ कदम लो, पीछे चलो',ready:'जॉगिंग करो, शुरू करो',stop:'रुक गए'}};
 const sht=k=>SHT[L][k];
 function shFlash(txt,_c,stay){flash(txt,'#141414',stay);const m=$('#msg');m.style.textShadow='0 0 18px #fff,0 0 6px #fff';m.style.fontSize='clamp(20px,3.4vw,44px)'}const shSay=k=>speak(L==='hi'?SHT.hs[k]:SHT.en[k],SHT.en[k]);
+// coins: ['r',x0,x1,y] row, ['a',x0,x1,h] arc (jump path)
 const SH_LV=[
- {name:{en:'Misty Forest',hi:'Dhundh ka Jungle'},ground:[[-6,12],[14,30],[32,58],[60,90]],spikes:[[7,.8],[37,.8]],branches:[[20,3]],logs:[[47,0]],
+ {name:{en:'Misty Forest',hi:'Dhundh ka Jungle'},th:0,ground:[[-6,12],[14,30],[32,58],[60,90]],spikes:[[7,.8],[37,.8]],branches:[[20,3]],logs:[[47,0]],
+  coins:[['r',2,6,.5],['a',6.2,8.6,1.6],['a',11.6,14.4,1.5],['r',15,18.5,.5],['r',24,29,.5],['a',36.2,38.6,1.6],['r',53,57,.5],['r',62,70,.5],['r',74,82,.5]],
   checks:[33,53],exit:84,hints:[[3.5,'jump'],[17,'duck'],[41.5,'wait']]},
- {name:{en:'Stone Valley',hi:'Patthar ki Ghati'},ground:[[-6,22],[24,92]],rocks:[[10,2.4,0],[13,2.4,1.2]],crates:[30],blocks:[[36,8,1.8]],branches:[[52,3]],spikes:[[58,.8]],logs:[[68,.8]],
+ {name:{en:'Stone Valley',hi:'Patthar ki Ghati'},th:0,ground:[[-6,22],[24,92]],rocks:[[10,2.4,0],[13,2.4,1.2]],crates:[30],blocks:[[36,8,1.8]],branches:[[52,3]],spikes:[[58,.8]],logs:[[68,.8]],
+  coins:[['r',2,8,.5],['a',21.6,24.4,1.5],['r',37,43.5,2.3],['r',46,51,.5],['a',57.2,59.6,1.6],['r',73,84,.5]],
   checks:[26,46,61],exit:86,hints:[[6,'rocks'],[27,'push'],[33.2,'climb'],[49,'duck'],[62.5,'wait']]},
- {name:{en:'The Old Gate',hi:'Purana Darwaza'},ground:[[-6,18],[20,40],[42,100]],spikes:[[8,.8]],crates:[26],plates:[[32.9,1.1,0]],gates:[[34]],logs:[[52,0],[63,1.6]],rocks:[[75,2.2,0],[78,2.2,1.1]],branches:[[84,3]],
-  checks:[21,44,57.6,71],exit:95,hints:[[5,'jump'],[23,'plate'],[47.5,'wait'],[72,'rocks'],[82,'duck']]}];
+ {name:{en:'The Old Gate',hi:'Purana Darwaza'},th:0,ground:[[-6,18],[20,40],[42,100]],spikes:[[8,.8]],crates:[26],plates:[[32.9,1.1,0]],gates:[[34]],logs:[[52,0],[63,1.6]],rocks:[[75,2.2,0],[78,2.2,1.1]],branches:[[84,3]],
+  coins:[['r',2,6.5,.5],['a',7.2,9.6,1.6],['a',17.6,20.4,1.5],['r',35.5,39.5,.5],['a',39.6,42.4,1.5],['r',43,46,.5],['r',66,72,.5],['r',88,93,.5]],
+  checks:[21,44,57.6,71],exit:93,hints:[[5,'jump'],[23,'plate'],[47.5,'wait'],[72,'rocks'],[82,'duck']]},
+ {name:{en:'Sunset Fields',hi:'Khet ki Shaam'},th:1,ground:[[-6,16],[18,40],[44,70],[72,98]],springs:[[25.2]],blocks:[[27.6,3,3.2]],spikes:[[34,.8],[80,.8],[86,.8]],plats:[[40,44]],branches:[[50,3]],feathers:[[56,1]],logs:[[62,0]],
+  coins:[['r',2,14.5,.5],['a',15.6,18.4,1.5],['r',19,24,.5],['a',25.3,27.6,4],['r',28,30.4,3.7],['a',33.2,35.6,1.6],['r',45,49,.5],['r',57,60,2.5],['a',69.6,72.4,2],['r',73,79,.5],['a',79.2,81.6,1.6],['a',85.2,87.6,1.6]],
+  checks:[19,45,64],exit:91,hints:[[3,'coins'],[23,'spring'],[38,'plat'],[47.5,'duck'],[55,'feather']]},
+ {name:{en:'Echo Cave',hi:'Goonjti Gufa'},th:2,ground:[[-6,20],[22,50],[54,80],[82,100]],branches:[[8,3],[14,3]],rocks:[[27,2,0],[30,2,1]],logs:[[38,0]],plats:[[50,54]],feathers:[[57,1]],spikes:[[62,.8],[67,.8]],springs:[[71.6]],blocks:[[74,3,3]],
+  coins:[['r',2,7,.5],['r',12,13.5,.5],['a',19.6,22.4,1.5],['r',23,26,.5],['r',43,49,.5],['r',55,56.5,.5],['a',61.2,63.6,2.4],['a',66.2,68.6,2.4],['r',74.5,76.5,3.5],['a',79.6,82.4,1.5],['r',83,92,.5]],
+  checks:[23,44,56,77],exit:93,hints:[[5,'duck'],[24,'rocks'],[33,'wait'],[48,'plat'],[57,'feather'],[70,'spring']]},
+ {name:{en:'Night Bridge',hi:'Raat ka Pul'},th:3,ground:[[-6,14],[18,22],[26,30],[34,60],[64,68],[72,100]],plats:[[14,18],[22,26],[30,34],[60,64],[68,72]],logs:[[52,.6]],spikes:[[80,.8]],rocks:[[86,2.2,0]],
+  coins:[['r',2,12,.5],['r',18.5,21.5,.5],['r',26.5,29.5,.5],['r',35,50,.5],['r',64.5,67.5,.5],['r',73,79,.5],['a',79.2,81.6,1.6],['r',90,93,.5]],
+  checks:[19,35,65],exit:93,hints:[[2,'back'],[11,'plat'],[47.5,'wait'],[83,'rocks']]}];
+const SH_TH=[
+ {sky:['#d7dad3','#9da29a','#474b45'],sun:'255,255,244',l:['#c1c5be','#8e948c','#7a8078'],haze:'215,218,211',fog:'226,229,220',dust:'255,255,255'},
+ {sky:['#f6cf98','#d98c5f','#4a2a22'],sun:'255,236,190',l:['#e8b48a','#b9775a','#8f5844'],haze:'246,206,160',fog:'250,214,170',dust:'255,230,180'},
+ {sky:['#a9bdb9','#5f7470','#1d2828'],sun:'200,235,225',l:['#8aa19d','#62786f','#4f6360'],haze:'160,186,180',fog:'176,200,194',dust:'190,240,225'},
+ {sky:['#3d5089','#243466','#0b1126'],sun:'225,232,255',l:['#3b4b7c','#2c3a66','#22305a'],haze:'70,88,140',fog:'110,128,190',dust:'210,220,255'}];
 const PV={y:4.2,len:3.2,amp:1.2,w:1.2,r:.5};
 const ovl=(a,b)=>a.x0<b.x1&&a.x1>b.x0&&a.y0<b.y1&&a.y1>b.y0;
 const prect=p=>({x0:p.x,x1:p.x+p.w,y0:p.y,y1:p.y+p.h});
 function circRect(cx,cy,r,R){const nx=Math.max(R.x0,Math.min(cx,R.x1)),ny=Math.max(R.y0,Math.min(cy,R.y1));return(cx-nx)**2+(cy-ny)**2<r*r}
 function logEnd(lg,tt){const a=PV.amp*Math.sin(PV.w*tt+lg.ph);return{x:lg.x+Math.sin(a)*PV.len,y:PV.y-Math.cos(a)*PV.len,a}}
 const hsh=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
-function shBuild(i,tt){const d=SH_LV[i];return{
+function shCoins(d){const out=[];for(const c of d.coins||[]){const[k,x0,x1,y]=c,n=Math.max(1,Math.round((x1-x0)/.8));
+  for(let i=0;i<=n;i++){const f=i/n,x=x0+(x1-x0)*f;out.push({x,y:k==='a'?.6+y*4*f*(1-f):y})}}return out}
+function shBuild(i,tt,taken){const d=SH_LV[i];const o={
   ground:d.ground.map(([a,b])=>({x0:a,x1:b,y0:-30,y1:0})),blocks:(d.blocks||[]).map(([x,w,h])=>({x0:x,x1:x+w,y0:0,y1:h})),
   branches:(d.branches||[]).map(([x,w])=>({x0:x,x1:x+w,y0:1.05,y1:1.7})),spikes:(d.spikes||[]).map(([x,w])=>({x0:x,x1:x+w})),
   logs:(d.logs||[]).map(([x,ph])=>({x,ph})),drops:(d.rocks||[]).map(([x,per,ph])=>({x,per,next:tt+ph})),rocks:[],
   crates:(d.crates||[]).map(x=>({x0:x,x1:x+1.1,y0:0,y1:1.1,vy:0})),plates:(d.plates||[]).map(([x,w,g])=>({x0:x,x1:x+w,g,on:false})),
-  gates:(d.gates||[]).map(([x])=>({x0:x,x1:x+.3,h:3.2,open:0,lat:false}))}}
-function newShP(x){return{x,y:0,vx:0,vy:0,w:.6,h:1.6,g:true,cro:false,coy:0,jb:0,anim:0,dead:0}}
-function shInit(lv,t){const S={lv,d:SH_LV[lv],time:0,cp:0,hints:new Set(),parts:[],cam:1,prevAir:false,R:newRun()};S.o=shBuild(lv,0);S.p=newShP(1);
+  gates:(d.gates||[]).map(([x])=>({x0:x,x1:x+.3,h:3.2,open:0,lat:false})),
+  plats:(d.plats||[]).map(([a,b],k)=>({xa:a-.15,xb:b-1.85,w:2,per:4.2,ph:k*1.7,x0:a,x1:a+2,y0:-.35,y1:0,dx:0,plat:1})),
+  springs:(d.springs||[]).map(([x])=>({x0:x,x1:x+.9,hit:-9})),feathers:(d.feathers||[]).map(([x,y])=>({x,y:y||1,got:false})),
+  coins:shCoins(d).map((c,k)=>({...c,k,got:taken&&taken.has(k)}))};
+  for(const p of o.plats)platPos(p,tt);return o}
+function platPos(p,tt){const f=.5-.5*Math.cos(2*Math.PI*tt/p.per+p.ph),x=p.xa+(p.xb-p.xa)*f;p.dx=x-p.x0;p.x0=x;p.x1=x+p.w}
+function newShP(x){return{x,y:0,vx:0,vy:0,w:.6,h:1.6,g:true,cro:false,coy:0,jb:0,anim:0,dead:0,dir:1}}
+function shInit(lv,t){const S={lv,d:SH_LV[lv],time:0,cp:0,hints:new Set(),parts:[],cam:1,R:newRun(),taken:new Set(),tries:0,coinsLv:0,shield:0,inv:0,feather:0,safeX:1,ready:t+800,stopSaid:0,backSaid:0};
+  S.o=shBuild(lv,0,S.taken);S.p=newShP(1);S.total=S.o.coins.length;
   shMus(true);shFlash(SH_LV[lv].name[L],'#fff',false);setTimeout(()=>shSay('intro'),900);return S}
-function shRespawn(S){S.o=shBuild(S.lv,S.time);S.p=newShP(S.cp?S.cp+.4:1);S.cam=S.p.x}
+function shRespawn(S,t){S.o=shBuild(S.lv,S.time,S.taken);S.p=newShP(S.cp?S.cp+.4:1);S.cam=S.p.x;S.ready=t+700;S.onPlat=null;shFlash(sht('ready'),'#fff')}
 const gateSolid=g=>({x0:g.x0,x1:g.x1,y0:g.open*g.h,y1:g.h+g.open*g.h});
 function shStep(S,h,inp){
   const p=S.p,O=S.o;S.time+=h;
   for(const pl of O.plates){const oc=O.crates.find(c=>c.x0>pl.x0-.2&&c.x1<pl.x1+.2&&Math.abs(c.y0)<.05);pl.on=pl.on||!!oc;if(oc)oc.lock=true;const g=O.gates[pl.g];if(pl.on&&g&&!g.lat){g.lat=true;beep(196,.5,'triangle',.25)}}
   for(const g of O.gates)if(g.lat)g.open=Math.min(1,g.open+h*.8);
-  const sol=[...O.ground,...O.blocks,...O.branches,...O.gates.map(gateSolid)];
+  for(const pl of O.plats)platPos(pl,S.time);
+  const wall={x0:-7,x1:-5.6,y0:-30,y1:30};
+  const sol=[...O.ground,...O.blocks,...O.branches,...O.gates.map(gateSolid),wall];
   for(const c of O.crates){c.vy-=25*h;const dy=c.vy*h;c.y0+=dy;c.y1+=dy;
     for(const s of sol.concat(O.crates.filter(o=>o!==c)))if(ovl(c,s)){if(c.vy<0){const hh=c.y1-c.y0;c.y0=s.y1;c.y1=c.y0+hh}c.vy=0}}
   O.crates=O.crates.filter(c=>c.y0>-25);
@@ -1166,44 +1197,91 @@ function shStep(S,h,inp){
   if(inp.duck&&!p.cro){p.cro=true;p.h=.95}
   else if(!inp.duck&&p.cro){const tr={x0:p.x,x1:p.x+p.w,y0:p.y,y1:p.y+1.6};if(!sol.concat(O.crates).some(s=>ovl(tr,s))){p.cro=false;p.h=1.6}}
   const tv=inp.I*4.2*(p.cro?.5:1);
-  if(tv===0&&p.g){p.vx*=Math.max(0,1-h*22);if(Math.abs(p.vx)<.15)p.vx=0}else p.vx+=(tv-p.vx)*Math.min(1,h*(p.g?7:1.5));
-  if(inp.jump)p.jb=S.time+.35;
+  if(tv===0&&p.g){p.vx*=Math.max(0,1-h*22);if(Math.abs(p.vx)<.15)p.vx=0}else p.vx+=(tv-p.vx)*Math.min(1,h*(p.g?8:1.5));
+  if(Math.abs(p.vx)>.2)p.dir=p.vx>0?1:-1;
+  if(inp.jump)p.jb=S.time+.3;
   if(p.g)p.coy=S.time+.15;
-  if(p.jb>S.time&&p.coy>S.time&&!p.cro){p.vy=9;p.jb=0;p.coy=0;p.g=false;beep(330,.06,'triangle',.08)}
+  if(p.jb>S.time&&p.coy>S.time&&!p.cro){p.vy=S.feather>S.time?11.5:9;p.jb=0;p.coy=0;p.g=false;S.onPlat=null;beep(330,.06,'triangle',.08)}
+  if(p.g&&S.onPlat)p.x+=S.onPlat.dx;
   p.vy-=25*h;if(p.vy<-20)p.vy=-20;
   p.x+=p.vx*h;let r=prect(p);
-  for(const s of sol)if(ovl(r,s)){p.x=p.vx>=0?s.x0-p.w:s.x1;p.vx=0;r=prect(p)}
-  for(const c of O.crates)if(c.lock&&ovl(r,c)&&r.x0<c.x0){p.x=c.x0-p.w;p.vx=0;r=prect(p)}else if(ovl(r,c)&&r.x0<c.x0&&p.vx>=0){const push=r.x1-c.x0;c.x0+=push;c.x1+=push;
-    if(sol.concat(O.crates.filter(o=>o!==c)).some(s=>ovl(c,s))){c.x0-=push;c.x1-=push;p.x=c.x0-p.w;p.vx=0}else p.vx*=.9;r=prect(p)}
-  p.y+=p.vy*h;r=prect(p);p.g=false;
+  for(const s of sol)if(ovl(r,s)){p.x=p.vx>=0&&r.x0<s.x0?s.x0-p.w:s.x1;p.vx=0;r=prect(p)}
+  for(const c of O.crates)if(ovl(r,c)){
+    if(r.x0<c.x0&&p.vx>=0&&!c.lock){const push=r.x1-c.x0;c.x0+=push;c.x1+=push;
+      if(sol.concat(O.crates.filter(o=>o!==c)).some(s=>ovl(c,s))){c.x0-=push;c.x1-=push;p.x=c.x0-p.w;p.vx=0}else p.vx*=.9}
+    else if(r.x0<c.x0){p.x=c.x0-p.w;p.vx=0}else{p.x=c.x1;p.vx=0}r=prect(p)}
+  const py0=p.y;p.y+=p.vy*h;r=prect(p);p.g=false;S.onPlat=null;
   for(const s of sol.concat(O.crates))if(ovl(r,s)){if(p.vy<=0){p.y=s.y1;p.g=true}else p.y=s.y0-p.h;p.vy=0;r=prect(p)}
+  if(p.vy<=0)for(const s of O.plats)if(ovl(r,s)&&py0>=s.y1-.12){p.y=s.y1;p.g=true;p.vy=0;S.onPlat=s;r=prect(p)}
+  for(const sp of O.springs)if(p.vy<=0&&r.x1>sp.x0+.15&&r.x0<sp.x1-.15&&p.y<.5&&p.y>-.3&&S.time-sp.hit>.3){sp.hit=S.time;p.vy=15;p.g=false;p.y=Math.max(p.y,.35);beep(260,.08,'sine',.2);setTimeout(()=>beep(520,.12,'sine',.18),60)}
+  if(p.g&&!S.onPlat&&O.ground.some(gd=>p.x>gd.x0+.6&&p.x+p.w<gd.x1-.6))S.safeX=p.x;
   p.anim+=Math.abs(p.vx)*h;
-  let die=p.y<-4;
-  for(const sp of O.spikes)if(r.x0<sp.x1-.08&&r.x1>sp.x0+.08&&r.y0<.4)die=true;
-  for(const lg of O.logs){const e=logEnd(lg,S.time);if(circRect(e.x,e.y,PV.r,r))die=true}
-  for(const k of O.rocks)if(circRect(k.x,k.y,.42,r))die=true;
+  for(const c of O.coins)if(!c.got&&circRect(c.x,c.y,.32,r)){c.got=true;S.taken.add(c.k);S.coinsLv++;shCoin(S,c)}
+  for(const f of O.feathers)if(!f.got&&circRect(f.x,f.y,.4,r)){f.got=true;S.feather=S.time+10;shFlash(sht('feather'),'#fff');shSay('feather');beep(988,.1,'triangle',.15);setTimeout(()=>beep(1319,.18,'triangle',.15),90)}
+  let die=p.y<-4?'pit':false;
+  if(S.inv<=S.time){
+    for(const sp of O.spikes)if(r.x0<sp.x1-.08&&r.x1>sp.x0+.08&&r.y0<.4)die='hit';
+    for(const lg of O.logs){const e=logEnd(lg,S.time);if(circRect(e.x,e.y,PV.r,r))die='hit'}
+    for(const k of O.rocks)if(circRect(k.x,k.y,.42,r))die='hit'}
+  if(die&&S.shield){S.shield=0;S.inv=S.time+1.6;beep(700,.2,'triangle',.2);shFlash(sht('saved'),'#fff');
+    if(die==='pit'){p.x=S.safeX;p.y=.2;p.vy=0;p.vx=0}else{p.vy=8;p.g=false}return false}
   return die;
 }
+function shCoin(S,c){cur.count++;$('#count').textContent=cur.count;const n=cur.count;beep(n%2?1318:1568,.07,'square',.06);
+  for(let i=0;i<6;i++)S.parts.push({x:c.x,y:c.y,vx:(Math.random()-.5)*3,vy:Math.random()*3,life:.7,c:'#ffd76a'});
+  if(n%50===0){S.shield=1;shFlash(sht('shield'),'#fff');shSay('shield');[784,988,1175,1568].forEach((f,i)=>setTimeout(()=>beep(f,.12,'triangle',.15),i*90))}}
+function shInput(S,t,dt){
+  const R=S.R,s=sense(R,t,dt);let walk=0,back=false,stop=false,jump=false;
+  if(lm&&B){
+    const kd=(lm[25].y-lm[26].y)/B.torso,a=Math.min(1,dt/60);S.kd=S.kd==null?kd:S.kd+(kd-S.kd)*a;
+    if(S.kdp!=null){const v=Math.abs(S.kd-S.kdp)*1000/Math.max(8,dt),b=Math.min(1,dt/150);S.wv=(S.wv||0)*(1-b)+Math.min(12,v)*b}
+    S.kdp=S.kd;
+    const m=M();stop=m.up;back=!stop&&(m.nx-B.cx)<-.09;
+    const hy=m.hipY,ha=Math.min(1,dt/35);S.hy=S.hy==null?hy:S.hy+(hy-S.hy)*ha;
+    S.hv=S.hyp!=null?(S.hyp-S.hy)*1000/Math.max(8,dt)/B.torso:0;S.hyp=S.hy;
+    const lift=(B.hipY-S.hy)/B.torso;
+    if(!S.inAir&&lift>.06&&S.hv>1.1&&!s.duck){S.inAir=true;jump=true}else if(S.inAir&&lift<.03)S.inAir=false;
+  }else{S.wv=(S.wv||0)*.9;S.kdp=null;S.hyp=null}
+  if((S.wv||0)>1.3)S.lastMove=t;
+  const moving=t-(S.lastMove||-9e3)<200;walk=moving?.5+.5*Math.max(0,Math.min(1,((S.wv||0)-1.3)/4)):0;
+  if(KEYS.has('ArrowRight')||KEYS.has('d'))walk=1;
+  if(KEYS.has('ArrowLeft')||KEYS.has('a'))back=true;
+  if(KJUMP){jump=true;KJUMP=false}
+  let I=stop?0:back?-.6:walk;if(t<S.ready)I=0;
+  if(stop&&t-S.stopSaid>4000){S.stopSaid=t;shFlash('✋ '+sht('stop'),'#fff')}
+  progress=Math.min(1,(S.wv||0)/6);
+  return{I,jump:jump&&t>=S.ready-300,duck:s.duck||KEYS.has('ArrowDown')}}
 UPD.shadow=function(t,el,dt){
-  const S=cur.sh||(cur.sh=shInit(cur.lv,t));if(S.fin){shParts(S,dt);return}
-  const R=S.R,s=sense(R,t,dt);
-  const kI=KEYS.has('ArrowRight')||KEYS.has('d')?1:0;
-  if((R.fv||0)>2.2)S.lastMove=t;const moving=t-(S.lastMove||-9e3)<200;
-  const I=Math.max(moving?Math.min(1,.45+R.int):0,kI);
-  let jump=s.air&&!S.prevAir;S.prevAir=s.air;if(KJUMP){jump=true;KJUMP=false}
-  const duck=s.duck||KEYS.has('ArrowDown');progress=R.int;
-  const p=S.p;
-  if(p.dead){if(t-p.dead>1400)shRespawn(S);else{shParts(S,dt);return}}
+  const S=cur.sh||(cur.sh=shInit(cur.lv,t));
+  if(S.fin){shEnd(S,t,dt);return}
+  const inp=shInput(S,t,dt),p=S.p;
+  if(p.dead){if(t-p.dead>1400)shRespawn(S,t);else{shParts(S,dt);S.time+=dt/1000;return}}
   let st=Math.min(dt,100)/1000,die=false;
-  while(st>1e-6){const h=Math.min(.016,st);st-=h;if(shStep(S,h,{I,jump,duck})){die=true;break}jump=false}
-  if(die){S.p.dead=t;cur.count++;$('#count').textContent=cur.count;const q=S.p;
+  while(st>1e-6){const h=Math.min(.016,st);st-=h;if(shStep(S,h,inp)){die=true;break}inp.jump=false}
+  if(die){S.p.dead=t;S.tries++;const q=S.p;
     for(let i=0;i<30;i++)S.parts.push({x:q.x+.3,y:q.y+.8,vx:(Math.random()-.5)*7,vy:Math.random()*6,life:1,c:'#050505'});beep(90,.5,'sawtooth',.22);shFlash(sht('fell'),'#fff')}
   for(const c of S.d.checks)if(p.x>c&&S.cp<c){S.cp=c;beep(880,.2,'sine',.15);shFlash(sht('cp'),'#fff7c2')}
   for(const hn of S.d.hints)if(p.x>hn[0]&&!S.hints.has(hn[0])){S.hints.add(hn[0]);shFlash(sht(hn[1]),'#fff');shSay(hn[1])}
-  if(p.x>S.d.exit&&!S.fin){S.fin=1;shFlash(sht('done'),'#fff7c2',true);shSay('done');cur.endAt=t+2400;store.set(PK('shLv'),cur.lv+1>=SH_LV.length?0:cur.lv+1);shMus(false)}
+  if(!S.backSaid&&S.d.springs&&p.x>S.d.springs[0][0]+1&&p.x<S.d.springs[0][0]+2.2&&p.g&&p.y<.1&&!p.dead){S.backSaid=1;shFlash(sht('back'),'#fff');shSay('back')}
+  if(p.x+p.w>=S.d.exit&&!S.fin)shFinish(S,t);
+  $('#seg').textContent=`Level ${S.lv+1}/${SH_LV.length} · ${TX[L].units.tries}: ${S.tries}${S.shield?' · 🛡':''}${S.feather>S.time?' · 🪶':''}`;
   shParts(S,dt);S.cam+=(p.x-S.cam)*Math.min(1,dt/350);
 };
-function shParts(S,dt){const k=dt/1000;for(const q of S.parts){q.x+=q.vx*k;q.y+=q.vy*k;q.vy-=12*k;q.life-=k*.8}S.parts=S.parts.filter(q=>q.life>0)}
+function shFinish(S,t){const p=S.p;S.fin=1;S.endT=t;S.grabY=Math.max(0,p.y);S.bonus=Math.round(S.grabY*5);p.x=S.d.exit-p.w+.05;p.vx=0;p.vy=0;p.g=true;p.cro=false;p.h=1.6;p.dir=1;
+  S.stars=S.tries===0?3:S.tries<=2?2:1;shMus(false);
+  [523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.12,'square',.09),i*110));
+  store.set(PK('shLv'),S.lv+1>=SH_LV.length?0:S.lv+1)}
+function shEnd(S,t,dt){const p=S.p,e=(t-S.endT)/1000,ex=S.d.exit;
+  if(e<1.1){p.y=Math.max(0,S.grabY*(1-e/1.1));S.flagY=4.9-3.6*Math.min(1,e/1.1);p.pole=1}
+  else if(e<1.5){p.y=0;p.pole=0;if(!S.j1){S.j1=1;[[784,.16],[1047,.16],[1319,.16],[1568,.4]].forEach(([f,d],i)=>setTimeout(()=>beep(f,d,'triangle',.12),i*150));
+      setTimeout(()=>[523,659,784].forEach(f=>beep(f,.7,'sine',.07)),650)}}
+  else if(e<3.2){p.pole=0;p.vx=2;p.x=Math.min(ex+2.6,p.x+2*dt/1000);p.anim+=2*dt/1000;if(p.x>=ex+2.6)p.vx=0}
+  else{if(!S.hide){S.hide=1;p.vx=0;const tot=S.coinsLv+S.bonus;if(S.bonus){cur.count+=S.bonus;$('#count').textContent=cur.count}
+      shFlash(`${sht('done')} ${'⭐'.repeat(S.stars)}  🪙 ${S.coinsLv}/${S.total}${S.bonus?' +'+S.bonus:''}`,'#fff',true);shSay('done');cur.endAt=t+3200}
+    if(Math.random()<dt/170){const cx=ex+1+Math.random()*4,cy=4+Math.random()*3,cols=['#ffd76a','#ff7a5c','#7ee0ff','#b6f23a','#ff9ad5'],c=cols[Math.floor(Math.random()*cols.length)];
+      beep(180+Math.random()*120,.18,'sine',.06);for(let i=0;i<30;i++){const a=i/30*6.283,v=2.5+Math.random()*1.5;S.parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1.3,c,fw:1})}}}
+  shParts(S,dt);S.cam+=(Math.min(p.x,ex+1)-S.cam)*Math.min(1,dt/500)}
+function shParts(S,dt){const k=dt/1000;for(const q of S.parts){q.x+=q.vx*k;q.y+=q.vy*k;q.vy-=(q.c==='#050505'||q.c==='#0b0b0b'?12:4)*k;q.life-=k*.8}S.parts=S.parts.filter(q=>q.life>0)}
 const SHM={n:null};
 function shMus(on){try{
   if(on){if(SHM.n)return;ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
@@ -1220,34 +1298,50 @@ function shMus(on){try{
 // ----- drawing -----
 function drawShadow(t){
   const S=cur.sh,SC=Math.min(H/9,W/13),PX=W<H?W*.22:W*.32,GY=W<H?H*.68:H*.8,cam=S?S.cam:1;
+  const TH=SH_TH[(S?S.d.th:(SH_LV[cur&&cur.lv||0]||SH_LV[0]).th)||0];
   const X=x=>(x-cam)*SC+PX,Y=y=>GY-y*SC;
-  let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#d7dad3');g.addColorStop(.62,'#9da29a');g.addColorStop(1,'#474b45');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  const sg=ctx.createRadialGradient(W*.72,H*.22,0,W*.72,H*.22,H*.7);sg.addColorStop(0,'rgba(255,255,244,.6)');sg.addColorStop(1,'rgba(255,255,244,0)');ctx.fillStyle=sg;ctx.fillRect(0,0,W,H);
+  let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,TH.sky[0]);g.addColorStop(.62,TH.sky[1]);g.addColorStop(1,TH.sky[2]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const sg=ctx.createRadialGradient(W*.72,H*.22,0,W*.72,H*.22,H*.7);sg.addColorStop(0,`rgba(${TH.sun},.6)`);sg.addColorStop(1,`rgba(${TH.sun},0)`);ctx.fillStyle=sg;ctx.fillRect(0,0,W,H);
+  if(TH===SH_TH[3]){ctx.fillStyle='rgba(240,244,255,.9)';ctx.beginPath();ctx.arc(W*.72,H*.2,SC*.9,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<40;i++)ctx.fillRect(hsh(i*2.3)*W,hsh(i*5.1)*H*.5,1.5*DPR,1.5*DPR)}
+  if(TH===SH_TH[1]){ctx.fillStyle='rgba(255,226,170,.85)';ctx.beginPath();ctx.arc(W*.72,H*.3,SC*1.3,0,7);ctx.fill()}
   const layer=(par,col,hMin,hMax,tw,gap,seed,baseY)=>{ctx.fillStyle=col;ctx.strokeStyle=col;const gp=gap*SC,off=cam*SC*par,k0=Math.floor((off-W)/gp)-1,k1=k0+Math.ceil(2.5*W/gp)+3;
     for(let k=k0;k<k1;k++){const x=k*gp-off+PX+hsh(k+seed)*gp*.6,h=(hMin+(hMax-hMin)*hsh(k*3+seed))*SC,w=tw*SC*(.7+.6*hsh(k*5+seed));
       ctx.fillRect(x-w/2,baseY-h,w,h+2);ctx.lineWidth=w*.35;ctx.lineCap='round';
       for(let b=0;b<3;b++){const by=baseY-h*(.45+.2*b),dir=b%2?1:-1;ctx.beginPath();ctx.moveTo(x,by);ctx.lineTo(x+dir*h*.28,by-h*.18);ctx.stroke()}
       ctx.beginPath();ctx.ellipse(x,baseY-h,w*2.6,w*1.6,0,0,7);ctx.fill()}};
-  layer(.12,'#c1c5be',6,10,.3,2.6,11,GY-SC*1.6);
-  ctx.fillStyle='rgba(215,218,211,.35)';ctx.fillRect(0,0,W,H);
-  layer(.35,'#8e948c',5,9,.42,3.8,23,GY-SC*.6);
-  g=ctx.createLinearGradient(0,GY-SC*3,0,GY);g.addColorStop(0,'rgba(200,204,196,0)');g.addColorStop(1,'rgba(200,204,196,.55)');ctx.fillStyle=g;ctx.fillRect(0,GY-SC*3,W,SC*3);
-  layer(.65,'#7a8078',6,11,.55,5.5,37,GY+SC*.2);
-  g=ctx.createLinearGradient(0,GY-SC*4.5,0,GY);g.addColorStop(0,'rgba(226,229,220,0)');g.addColorStop(.55,'rgba(226,229,220,.55)');g.addColorStop(1,'rgba(236,238,230,.75)');ctx.fillStyle=g;ctx.fillRect(0,GY-SC*4.5,W,SC*4.5);
+  layer(.12,TH.l[0],6,10,.3,2.6,11,GY-SC*1.6);
+  ctx.fillStyle=`rgba(${TH.haze},.35)`;ctx.fillRect(0,0,W,H);
+  layer(.35,TH.l[1],5,9,.42,3.8,23,GY-SC*.6);
+  g=ctx.createLinearGradient(0,GY-SC*3,0,GY);g.addColorStop(0,`rgba(${TH.fog},0)`);g.addColorStop(1,`rgba(${TH.fog},.55)`);ctx.fillStyle=g;ctx.fillRect(0,GY-SC*3,W,SC*3);
+  layer(.65,TH.l[2],6,11,.55,5.5,37,GY+SC*.2);
+  g=ctx.createLinearGradient(0,GY-SC*4.5,0,GY);g.addColorStop(0,`rgba(${TH.fog},0)`);g.addColorStop(.55,`rgba(${TH.fog},.55)`);g.addColorStop(1,`rgba(${TH.fog},.75)`);ctx.fillStyle=g;ctx.fillRect(0,GY-SC*4.5,W,SC*4.5);
   if(!S){ctx.fillStyle='#070807';ctx.fillRect(0,GY,W,H-GY);return}
-  const O=S.o,ink='#070807';
-  // exit light
-  { const ex=X(S.d.exit+1.5),gl=ctx.createRadialGradient(ex,Y(2),0,ex,Y(2),SC*5);gl.addColorStop(0,'rgba(255,255,240,.95)');gl.addColorStop(.3,'rgba(255,255,235,.5)');gl.addColorStop(1,'rgba(255,255,235,0)');ctx.fillStyle=gl;ctx.fillRect(ex-SC*5,Y(7),SC*10,SC*7)}
+  const O=S.o,ink='#070807',ex=S.d.exit;
+  // hut + exit light
+  { const hx=X(ex+2.4),gl=ctx.createRadialGradient(X(ex+3.1),Y(1.2),0,X(ex+3.1),Y(1.2),SC*(S.hide?6:4));gl.addColorStop(0,'rgba(255,240,200,.95)');gl.addColorStop(.3,'rgba(255,236,190,.45)');gl.addColorStop(1,'rgba(255,236,190,0)');ctx.fillStyle=gl;ctx.fillRect(hx-SC*5,Y(7),SC*12,SC*8);
+    ctx.fillStyle=ink;ctx.fillRect(hx,Y(2.2),SC*2.4,SC*2.2);ctx.beginPath();ctx.moveTo(hx-SC*.4,Y(2.1));ctx.lineTo(hx+SC*1.2,Y(3.5));ctx.lineTo(hx+SC*2.8,Y(2.1));ctx.fill();ctx.fillRect(hx+SC*1.7,Y(3.6),SC*.3,SC*.8);
+    ctx.fillStyle=S.hide?'#fff3c4':'#ffd98a';ctx.fillRect(X(ex+2.85),Y(1.35),SC*.55,SC*1.35);ctx.fillStyle='#ffcf70';ctx.fillRect(hx+SC*.25,Y(1.7),SC*.4,SC*.4)}
+  // flag pole
+  { const px=X(ex);ctx.fillStyle=ink;ctx.fillRect(px-SC*.05,Y(5.6),SC*.1,SC*5.6);ctx.beginPath();ctx.arc(px,Y(5.7),SC*.15,0,7);ctx.fill();ctx.fillRect(px-SC*.35,Y(.25),SC*.7,SC*.25);
+    const fy=S.flagY!=null?S.flagY:4.9,wv=Math.sin(t/160)*.08;ctx.fillStyle='#fff6d0';ctx.shadowColor='rgba(255,240,190,.9)';ctx.shadowBlur=SC*.3;
+    ctx.beginPath();ctx.moveTo(px-SC*.05,Y(fy+.55));ctx.quadraticCurveTo(px-SC*.6,Y(fy+.35+wv),px-SC*1.1,Y(fy+.25));ctx.quadraticCurveTo(px-SC*.6,Y(fy+.1-wv),px-SC*.05,Y(fy-.05));ctx.fill();ctx.shadowBlur=0}
   // ground
   ctx.fillStyle=ink;
   for(const s of O.ground){const x0=X(s.x0),x1=X(s.x1);if(x1<-50||x0>W+50)continue;ctx.fillRect(x0,Y(0),x1-x0,H);
     ctx.beginPath();ctx.moveTo(x0,Y(0));for(let x=s.x0;x<s.x1;x+=.22){const hh=(.12+.22*hsh(Math.round(x*10)))*SC;ctx.lineTo(X(x+.07),Y(0)-hh);ctx.lineTo(X(x+.14),Y(0))}ctx.lineTo(x1,Y(0));ctx.fill()}
   {const gs=O.ground.slice().sort((p,q)=>p.x0-q.x0);for(let i=0;i<gs.length-1;i++){const a0=X(gs[i].x1),a1=X(gs[i+1].x0);if(a1<0||a0>W||a1-a0<2)continue;const pg=ctx.createLinearGradient(0,Y(0),0,H);pg.addColorStop(0,'rgba(120,20,10,.15)');pg.addColorStop(1,'rgba(150,25,10,.7)');ctx.fillStyle=pg;ctx.fillRect(a0,Y(0),a1-a0,H-Y(0))}ctx.fillStyle=ink}
   for(const b of O.blocks){ctx.beginPath();ctx.moveTo(X(b.x0),Y(0));ctx.lineTo(X(b.x0),Y(b.y1-.1));for(let x=b.x0;x<=b.x1;x+=.5)ctx.lineTo(X(x),Y(b.y1+.12*hsh(x*7)));ctx.lineTo(X(b.x1),Y(0));ctx.fill()}
+  // moving planks
+  for(const pl of O.plats){const x0=X(pl.x0);if(x0>W+50||X(pl.x1)<-50)continue;ctx.strokeStyle=ink;ctx.lineWidth=SC*.04;for(const rx of [pl.x0+.2,pl.x1-.2]){ctx.beginPath();ctx.moveTo(X(rx),Y(0));ctx.lineTo(X(rx+(pl.dx>0?-.05:.05)),-5);ctx.stroke()}
+    ctx.fillStyle=ink;ctx.shadowColor='rgba(255,236,170,.9)';ctx.shadowBlur=SC*.25;ctx.beginPath();ctx.roundRect(x0,Y(0),(pl.x1-pl.x0)*SC,.35*SC,SC*.08);ctx.fill();ctx.shadowBlur=0;ctx.shadowColor='transparent'}
   const HZ=()=>{ctx.shadowColor='rgba(255,90,60,.95)';ctx.shadowBlur=SC*.35},NZ=()=>{ctx.shadowBlur=0;ctx.shadowColor='transparent'};
   const pulse=.5+.5*Math.sin(t/220);
   for(const sp of O.spikes){const x0=X(sp.x0);if(x0>W+50||X(sp.x1)<-50)continue;const gw=ctx.createRadialGradient(X((sp.x0+sp.x1)/2),Y(.2),0,X((sp.x0+sp.x1)/2),Y(.2),SC*1.1);gw.addColorStop(0,`rgba(255,80,50,${.35+.25*pulse})`);gw.addColorStop(1,'rgba(255,80,50,0)');ctx.fillStyle=gw;ctx.fillRect(x0-SC*.8,Y(1.3),(sp.x1-sp.x0)*SC+SC*1.6,SC*1.3);
     ctx.fillStyle=ink;HZ();ctx.beginPath();for(let x=sp.x0;x<sp.x1-.01;x+=.2){ctx.moveTo(X(x),Y(0));ctx.lineTo(X(x+.1),Y(.6+.12*hsh(x*13)));ctx.lineTo(X(x+.2),Y(0))}ctx.fill();NZ()}
+  // bounce mushrooms
+  for(const sp of O.springs){const cx=X((sp.x0+sp.x1)/2),sq=Math.max(0,1-(S.time-sp.hit)/.25)*.25;if(cx<-80||cx>W+80)continue;ctx.fillStyle=ink;ctx.fillRect(cx-SC*.12,Y(.32-sq*.3),SC*.24,SC*(.32-sq*.3));
+    ctx.shadowColor='rgba(255,170,90,.95)';ctx.shadowBlur=SC*.35;ctx.beginPath();ctx.ellipse(cx,Y(.32-sq*.3),SC*.55,SC*(.3-sq*.15),0,Math.PI,0);ctx.fill();NZ();
+    ctx.fillStyle='rgba(255,190,120,.8)';for(const d of [-.25,0,.25]){ctx.beginPath();ctx.arc(cx+d*SC,Y(.45-sq*.3),SC*.05,0,7);ctx.fill()}}
   ctx.fillStyle=ink;for(const b of O.branches){ctx.shadowColor='rgba(255,250,225,.9)';ctx.shadowBlur=SC*.3;ctx.fillRect(X(b.x1-.45),-10,.45*SC,Y(b.y0)+10);ctx.beginPath();ctx.roundRect(X(b.x0),Y(b.y1),(b.x1-b.x0)*SC,(b.y1-b.y0)*SC,SC*.25);ctx.fill();
     NZ();ctx.lineWidth=SC*.06;ctx.strokeStyle=ink;for(let x=b.x0+.3;x<b.x1-.4;x+=.7){ctx.beginPath();ctx.moveTo(X(x),Y(b.y0));ctx.lineTo(X(x-.15),Y(b.y0-.35));ctx.stroke()}}
   for(const pl of O.plates){ctx.fillStyle=pl.on?'#2f2a1c':'#1a1a17';ctx.fillRect(X(pl.x0),Y(.08),(pl.x1-pl.x0)*SC,.1*SC);if(pl.on){ctx.fillStyle='rgba(255,220,140,.35)';ctx.fillRect(X(pl.x0),Y(.2),(pl.x1-pl.x0)*SC,.12*SC)}}
@@ -1264,21 +1358,66 @@ function drawShadow(t){
   for(const d of O.drops){ctx.fillStyle=ink;ctx.fillRect(X(d.x-1.2),-5,2.4*SC,SC*.35+5);const soon=Math.max(0,1-(d.next-S.time)/1.2);if(soon>0){ctx.fillStyle=`rgba(255,80,50,${.25+.5*soon})`;ctx.beginPath();ctx.ellipse(X(d.x),Y(0)-2,SC*.6,SC*.12,0,0,7);ctx.fill()}}
   for(const c of S.d.checks){const on=S.cp>=c;for(let i=0;i<5;i++){const fx=X(c+.6*Math.sin(t/700+i*1.7)),fy=Y(1.3+.5*Math.sin(t/500+i*2.3)+i*.12),rr=(on?7:4)*DPR;
     const fg=ctx.createRadialGradient(fx,fy,0,fx,fy,rr*3);fg.addColorStop(0,on?'rgba(255,245,170,.95)':'rgba(255,245,170,.55)');fg.addColorStop(1,'rgba(255,245,170,0)');ctx.fillStyle=fg;ctx.beginPath();ctx.arc(fx,fy,rr*3,0,7);ctx.fill()}}
+  // coins
+  for(const c of O.coins){if(c.got)continue;const cx=X(c.x);if(cx<-30||cx>W+30)continue;const cy=Y(c.y+.06*Math.sin(t/300+c.x)),sp=Math.abs(Math.cos(t/350+c.x*.7));
+    const gl=ctx.createRadialGradient(cx,cy,0,cx,cy,SC*.45);gl.addColorStop(0,'rgba(255,220,120,.55)');gl.addColorStop(1,'rgba(255,220,120,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(cx,cy,SC*.45,0,7);ctx.fill();
+    ctx.fillStyle='#ffd25a';ctx.beginPath();ctx.ellipse(cx,cy,SC*.2*Math.max(.15,sp),SC*.2,0,0,7);ctx.fill();ctx.fillStyle='#fff1b0';ctx.beginPath();ctx.ellipse(cx-SC*.03*sp,cy-SC*.04,SC*.07*Math.max(.15,sp),SC*.08,0,0,7);ctx.fill()}
+  for(const f of O.feathers){if(f.got)continue;const fx=X(f.x),fy=Y(f.y+.12*Math.sin(t/400));ctx.save();ctx.translate(fx,fy);ctx.rotate(-.6);ctx.shadowColor='rgba(255,255,255,.95)';ctx.shadowBlur=SC*.4;ctx.fillStyle='#fbfbff';ctx.beginPath();ctx.ellipse(0,0,SC*.14,SC*.42,0,0,7);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#9aa3b5';ctx.lineWidth=SC*.025;ctx.beginPath();ctx.moveTo(0,-SC*.4);ctx.lineTo(0,SC*.55);ctx.stroke();ctx.restore()}
   drawShPlayer(S,t,X,Y,SC);
-  for(const q of S.parts){ctx.globalAlpha=Math.max(0,q.life);ctx.fillStyle=q.c;ctx.fillRect(X(q.x)-3*DPR,Y(q.y)-3*DPR,6*DPR,6*DPR)}ctx.globalAlpha=1;
-  ctx.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<18;i++){const dx=((hsh(i)*W+t*.012*DPR*(1+hsh(i+5)))%W),dy=(hsh(i+9)*H*.7+Math.sin(t/900+i)*10);ctx.fillRect(dx,dy,2*DPR,2*DPR)}
+  for(const q of S.parts){ctx.globalAlpha=Math.max(0,Math.min(1,q.life));ctx.fillStyle=q.c;if(q.fw){ctx.shadowColor=q.c;ctx.shadowBlur=10*DPR;ctx.beginPath();ctx.arc(X(q.x),Y(q.y),4.5*DPR,0,7);ctx.fill();ctx.shadowBlur=0}else ctx.fillRect(X(q.x)-3*DPR,Y(q.y)-3*DPR,6*DPR,6*DPR)}ctx.globalAlpha=1;
+  ctx.fillStyle=`rgba(${TH.dust},.35)`;for(let i=0;i<18;i++){const dx=((hsh(i)*W+t*.012*DPR*(1+hsh(i+5)))%W),dy=(hsh(i+9)*H*.7+Math.sin(t/900+i)*10);ctx.fillRect(dx,dy,2*DPR,2*DPR)}
   const vg=ctx.createRadialGradient(W/2,H*.45,H*.25,W/2,H*.45,W*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.35)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
 }
 function drawShPlayer(S,t,X,Y,SC){
-  const p=S.p;if(p.dead)return;const u=SC,cx=X(p.x+p.w/2),fy=Y(p.y),sy=p.cro?.6:1,ph=p.anim*3.3,mv=Math.min(1,Math.abs(p.vx)/2);
-  ctx.save();ctx.translate(cx,fy);ctx.fillStyle='#050505';ctx.strokeStyle='#050505';ctx.lineCap='round';ctx.lineWidth=.14*u;
-  if(!p.g){ctx.beginPath();ctx.moveTo(0,-.72*u*sy);ctx.lineTo(-.22*u,-.22*u);ctx.moveTo(0,-.72*u*sy);ctx.lineTo(.26*u,-.34*u);ctx.stroke()}
-  else for(const o of [0,Math.PI]){const a=Math.sin(ph+o)*.55*mv;ctx.beginPath();ctx.moveTo(0,-.72*u*sy);ctx.lineTo(Math.sin(a)*.44*u,-.72*u*sy+Math.cos(a)*.72*u*sy);ctx.stroke()}
-  ctx.beginPath();ctx.ellipse(0,-1.02*u*sy,.21*u,.36*u*sy,0,0,7);ctx.fill();
-  ctx.beginPath();ctx.arc(.04*u,-1.55*u*sy,.25*u,0,7);ctx.fill();
-  ctx.lineWidth=.09*u;const lx=.4*u,ly=-.98*u*sy+Math.sin(ph)*.04*u;ctx.beginPath();ctx.moveTo(0,-1.2*u*sy);ctx.lineTo(lx,ly);ctx.stroke();
-  const gl=ctx.createRadialGradient(lx,ly+.14*u,0,lx,ly+.14*u,1.3*u);gl.addColorStop(0,'rgba(255,210,120,.6)');gl.addColorStop(1,'rgba(255,210,120,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(lx,ly+.14*u,1.3*u,0,7);ctx.fill();
-  ctx.fillStyle='#ffd27a';ctx.fillRect(lx-.06*u,ly+.05*u,.12*u,.17*u);
+  const p=S.p;if(p.dead||S.hide)return;
+  const u=SC,dir=p.dir||1,cx=X(p.x+p.w/2),fy=Y(p.y),mv=Math.min(1,Math.abs(p.vx)/3),ph=p.anim*2.7,air=!p.g&&!p.pole,cro=p.cro,T=t/1000;
+  const P=(x,y)=>[x*u,-y*u];
+  // aura
+  if(S.shield||S.inv>S.time||S.feather>S.time){const blink=S.inv>S.time?(Math.floor(t/90)%2?.25:.8):.7,col=S.shield||S.inv>S.time?'255,215,110':'235,240,255';
+    const ag=ctx.createRadialGradient(cx,fy-.85*u,0,cx,fy-.85*u,1.3*u);ag.addColorStop(0,`rgba(${col},${.45*blink})`);ag.addColorStop(.7,`rgba(${col},${.25*blink})`);ag.addColorStop(1,`rgba(${col},0)`);ctx.fillStyle=ag;ctx.beginPath();ctx.arc(cx,fy-.85*u,1.3*u,0,7);ctx.fill()}
+  ctx.save();ctx.translate(cx,fy);ctx.scale(dir,1);ctx.fillStyle='#050505';ctx.strokeStyle='#050505';ctx.lineCap='round';ctx.lineJoin='round';
+  const breathe=Math.sin(T*2.2)*.012*(1-mv);
+  let hipH=cro?.56:.82,bob=p.g&&!cro?-Math.abs(Math.sin(ph))*.04*mv:0,lean=.13*mv+(cro?.45:0)+(air&&p.vy>0?.12:0);
+  if(p.pole){hipH=.82;lean=-.05}
+  const legs=[];
+  for(const i of [0,1]){const q=ph+i*Math.PI;let th,kn;
+    if(p.pole){th=i?.5:.15;kn=i?.9:.3}
+    else if(air){th=p.vy>0?(i?.25:.95):(i?.1:.45);kn=p.vy>0?(i?.7:1.35):(i?.35:.6)}
+    else if(cro){th=i?.75:1.0;kn=i?1.5:1.75}
+    else{th=.48*Math.sin(q)*mv+.04*Math.sin(T*1.3+i)*(1-mv);kn=.1+(.2+.8*Math.max(0,-Math.cos(q)))*mv}
+    legs.push([th,th-kn])}
+  const hip=[0,-(hipH+bob)*u],seg=(o,a,l)=>[o[0]+Math.sin(a)*l*u,o[1]+Math.cos(a)*l*u];
+  const drawLeg=([th,sh],back)=>{const k=seg(hip,th,.42),f=seg(k,sh,.42);ctx.globalAlpha=back?.85:1;
+    ctx.lineWidth=.17*u;ctx.beginPath();ctx.moveTo(hip[0],hip[1]);ctx.lineTo(k[0],k[1]);ctx.stroke();ctx.lineWidth=.13*u;ctx.beginPath();ctx.moveTo(k[0],k[1]);ctx.lineTo(f[0],f[1]);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(f[0]+.07*u,f[1],.12*u,.06*u,sh*.3,0,7);ctx.fill();ctx.globalAlpha=1};
+  const neck=[hip[0]+Math.sin(lean)*(.5+breathe)*u,hip[1]-Math.cos(lean)*(.5+breathe)*u];
+  const sho=[neck[0]-Math.sin(lean)*.05*u,neck[1]+Math.cos(lean)*.06*u];
+  const arm=(a,el,back)=>{const e=seg(sho,a,.3),h=seg(e,a-el,.28);ctx.globalAlpha=back?.85:1;ctx.lineWidth=.11*u;ctx.beginPath();ctx.moveTo(sho[0],sho[1]);ctx.lineTo(e[0],e[1]);ctx.stroke();
+    ctx.lineWidth=.085*u;ctx.beginPath();ctx.moveTo(e[0],e[1]);ctx.lineTo(h[0],h[1]);ctx.stroke();ctx.beginPath();ctx.arc(h[0],h[1],.055*u,0,7);ctx.fill();ctx.globalAlpha=1;return h};
+  // back limbs
+  drawLeg(legs[1],true);
+  let ba=-.55*Math.sin(ph)*mv+.05*Math.sin(T*1.7)*(1-mv),be=-(.3+.4*mv);if(air){ba=p.vy>0?-2.4:-1.6;be=-.4}if(p.pole){ba=-2.9;be=-.2}if(cro){ba=.6;be=-.9}
+  arm(ba,be,true);
+  // scarf
+  {const n=6,wav=(1+mv*1.5+(air?1:0));ctx.lineWidth=.07*u;ctx.beginPath();ctx.moveTo(neck[0],neck[1]+.04*u);
+    for(let k=1;k<=n;k++){const x=neck[0]-k*.11*u*(.6+.5*mv+(air?.3:0)),y=neck[1]+.04*u+k*.05*u*(1.2-mv)+Math.sin(T*9-k*.9)*.035*u*wav*(k/n);ctx.lineTo(x,y)}ctx.stroke()}
+  // torso
+  ctx.lineWidth=.26*u;ctx.beginPath();ctx.moveTo(hip[0],hip[1]-.05*u);ctx.lineTo(neck[0],neck[1]+.08*u);ctx.stroke();
+  ctx.beginPath();ctx.ellipse((hip[0]+neck[0])/2+.02*u,(hip[1]+neck[1])/2-.02*u,.17*u,.27*u,lean,0,7);ctx.fill();
+  // head
+  const hc=[neck[0]+Math.sin(lean)*.19*u+.02*u,neck[1]-Math.cos(lean)*.19*u];
+  ctx.lineWidth=.1*u;ctx.beginPath();ctx.moveTo(neck[0],neck[1]+.04*u);ctx.lineTo(hc[0],hc[1]);ctx.stroke();
+  ctx.beginPath();ctx.arc(hc[0],hc[1],.17*u,0,7);ctx.fill();
+  ctx.beginPath();ctx.moveTo(hc[0]-.16*u,hc[1]-.06*u);for(let k=0;k<4;k++){ctx.lineTo(hc[0]-.17*u+k*.08*u+Math.sin(T*6+k)*.01*u*(1+mv),hc[1]-.24*u-(k%2)*.05*u)}ctx.lineTo(hc[0]+.12*u,hc[1]-.08*u);ctx.fill();
+  const blink=(T%3.7)<.12;if(!blink){ctx.fillStyle='#f4f1e6';ctx.shadowColor='rgba(255,250,230,.9)';ctx.shadowBlur=.12*u;for(const ex of [.06,.12]){ctx.beginPath();ctx.ellipse(hc[0]+ex*u,hc[1]-.01*u,.025*u,.032*u,0,0,7);ctx.fill()}ctx.shadowBlur=0;ctx.fillStyle='#050505'}
+  // front limbs
+  drawLeg(legs[0],false);
+  let fa=.55*Math.sin(ph)*mv*.6+.55,fe=.95;if(air){fa=p.vy>0?.9:1.3;fe=.5}if(p.pole){fa=-2.7;fe=-.1}if(cro){fa=1.1;fe=.6}
+  const hand=arm(fa,fe,false);
+  if(!p.pole){const lx=hand[0],ly=hand[1]+.05*u,sw=Math.sin(T*3+ph)*.08;ctx.save();ctx.translate(lx,ly);ctx.rotate(sw);ctx.lineWidth=.03*u;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,.1*u);ctx.stroke();
+    const gl=ctx.createRadialGradient(0,.2*u,0,0,.2*u,1.3*u);gl.addColorStop(0,'rgba(255,210,120,.6)');gl.addColorStop(1,'rgba(255,210,120,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(0,.2*u,1.3*u,0,7);ctx.fill();
+    ctx.fillStyle='#050505';ctx.fillRect(-.08*u,.09*u,.16*u,.04*u);ctx.fillStyle='#ffd27a';ctx.fillRect(-.06*u,.13*u,.12*u,.16*u);ctx.fillStyle='#050505';ctx.fillRect(-.08*u,.29*u,.16*u,.04*u);ctx.restore()}
+  if(S.feather>S.time){ctx.fillStyle='rgba(245,248,255,.85)';const fl=Math.sin(T*10)*.2;for(const s of [-1,1]){ctx.save();ctx.translate(sho[0]-.1*u,sho[1]);ctx.rotate(-1.9+s*.25+fl*s);ctx.beginPath();ctx.ellipse(0,-.25*u,.07*u,.28*u,0,0,7);ctx.fill();ctx.restore()}}
   ctx.restore();
 }
 window.__brS=()=>cur&&cur.br;
