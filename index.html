@@ -36,6 +36,7 @@ h1 b{color:var(--acc)}
 .card.duo .d{color:#fff}
 .card.breath{background:linear-gradient(135deg,#0b1030,#1b1650 55%,#0f766e);border-color:transparent}.card.breath .d{color:#d6f5ef}
 .card.bhangra{background:linear-gradient(135deg,#ff5a36,#ffd23f 45%,#22c55e);border-color:transparent}.card.bhangra .t,.card.bhangra .d{color:#1d1206}
+.card.tbl{background:linear-gradient(135deg,#f97316,#facc15 50%,#22c55e);border-color:transparent}.card.tbl .t,.card.tbl .d{color:#1d1206}
 .card.beat{background:linear-gradient(135deg,#1e0b4d,#7c3aed 60%,#22d3ee);border-color:transparent}.card.beat .d{color:#e9e2ff}
 .songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;width:100%}
 .song{background:var(--card);border:3px solid;border-radius:20px;padding:18px;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px;text-align:left;min-height:110px}
@@ -219,7 +220,7 @@ en:{tag:'Play in front of the camera. The game is your workout.',time:'Time',wei
  w_left:'Move LEFT',w_right:'Move RIGHT',w_up:'Arms UP',w_squat:'SQUAT low',w_star:'STAR jump pose',
  t_jog:'Jog on the spot to start running',t_left:'Step LEFT',t_right:'Step RIGHT',t_center:'Back to the CENTER',t_jump:'JUMP!',t_down:'Squat DOWN!',t_good:'Great!',t_ready:'Ready? Run!',skip:'Skip tutorial',
  cheers:{pass:['Oh wow!','Nice!','Excellent!','Awesome!','Great move!'],fast:['Super fast!','You are flying!','Excellent speed!'],coins:['Coin combo!','Excellent!','Amazing!'],slow:['Run faster!','Keep moving!'],mile:['meters! Excellent!','meters! Keep going!']},
- units:{points:'points',reps:'reps',score:'score',walls:'walls',hits:'hits',stars:'stars',tries:'tries',coins:'coins',bounce:'hits',sync:'% in sync'},kDone:'All done for today! Time to rest and drink some water.',kSay:'All done! Now rest and drink water.',kGate:'Parents: press and hold 3 sec to play again',kHold:'Keep holding…'},
+ units:{points:'points',reps:'reps',score:'score',walls:'walls',hits:'hits',stars:'stars',tries:'tries',coins:'coins',done:'done',bounce:'hits',sync:'% in sync'},kDone:'All done for today! Time to rest and drink some water.',kSay:'All done! Now rest and drink water.',kGate:'Parents: press and hold 3 sec to play again',kHold:'Keep holding…'},
 hi:{tag:'Camera ke saamne khelo, game khelte-khelte exercise ho jayegi',time:'Time',weight:'Weight',fullscreen:'Fullscreen',back:'Wapas',stop:'Rok do',done:'Shabash! Workout poora hua',again:'Phir se khelo',menu:'Menu',
  kcalNote:'Calories ek andaza hai (MET formula, body weight ke hisaab se), exact value nahi.',
  tip:'Setup: tab ya phone ko TV ke neeche rakho, front camera tumhari taraf, aur screen TV pe cast karo. 2–3 meter peeche khade ho jao, sir se pair tak poori body frame mein dikhni chahiye. Roshni achhi ho.',
@@ -234,12 +235,13 @@ hi:{tag:'Camera ke saamne khelo, game khelte-khelte exercise ho jayegi',time:'Ti
  w_left:'LEFT jao',w_right:'RIGHT jao',w_up:'Haath UPAR',w_squat:'SQUAT karo',w_star:'STAR pose banao',
  t_jog:'Jagah pe jogging karo, tabhi daudoge',t_left:'LEFT khisko',t_right:'RIGHT khisko',t_center:'Wapas BEECH mein aao',t_jump:'JUMP karo!',t_down:'Neeche SQUAT karo!',t_good:'Badhiya!',t_ready:'Taiyaar? Bhaago!',skip:'Tutorial skip karo',
  cheers:{pass:['Oh wow!','Wah!','Zabardast!','Kya baat hai!','Shabash!'],fast:['Bahut tez!','Udd rahe ho!','Shandaar speed!'],coins:['Coin combo!','Excellent!','Kamaal!'],slow:['Tez bhaago!','Ruko mat!'],mile:['meter! Shabash!','meter! Chalte raho!']},
- units:{points:'points',reps:'reps',score:'score',walls:'deewarein',hits:'punch',stars:'taare',tries:'koshish',coins:'sikke',bounce:'baar',sync:'% saath'},kDone:'Aaj ka khel poora! Ab aaram karo aur paani piyo.',kSay:'खेल पूरा हुआ! अब आराम करो और पानी पियो।',kGate:'Parents: dobara khilane ke liye 3 sec dabake rakho',kHold:'Dabaye rakho…'}};
+ units:{points:'points',reps:'reps',score:'score',walls:'deewarein',hits:'punch',stars:'taare',tries:'koshish',coins:'sikke',done:'poore',bounce:'baar',sync:'% saath'},kDone:'Aaj ka khel poora! Ab aaram karo aur paani piyo.',kSay:'खेल पूरा हुआ! अब आराम करो और पानी पियो।',kGate:'Parents: dobara khilane ke liye 3 sec dabake rakho',kHold:'Dabaye rakho…'}};
 const MODES={
  circuit:{big:true,name:{en:'Full Workout',hi:'Full Workout'},d:{en:'All games one after another with short breaks · ~6 min',hi:'Saare games baari-baari se, beech mein chhota break · ~6 min'}},
  beat:{beatCard:true,isNew:true,met:6,unit:'score',name:{en:'Beat Rush',hi:'Beat Rush'},d:{en:'Rhythm game: touch the glowing circles on the beat, squat on the bars · 3 songs',hi:'Rhythm game: beat pe chamakte gole chhuo, patti pe squat · 3 gaane'},h:{en:'Touch circles on the beat · squat on yellow bars',hi:'Beat pe gole chhuo · peeli patti pe squat'}},
  keepy:{isNew:true,met:5,unit:'bounce',name:{en:'Balloon Keep-Up',hi:'Gubbara Uchhaalo'},d:{en:'Keep the balloon in the air with hands or head. Great for 2 people',hi:'Haath ya sir se gubbara hawa mein rakho. 2 log saath bhi khel sakte hain'},h:{en:'Do not let it touch the floor!',hi:'Zameen pe mat girne do!'}},
  breathe:{breathCard:true,isNew:true,met:1.5,unit:'sync',name:{en:'Calm Breath',hi:'Shant Saans'},d:{en:'Guided breathing with your arms: balloon, sips, box, 4-7-8, breath stairs · 1–2 min',hi:'Haathon ke saath saans: gubbara, sip, box, 4-7-8, saans ki seedhi · 1–2 min'},h:{en:'Arms up = breathe in · arms down = breathe out',hi:'Haath upar = saans andar · haath neeche = saans bahar'}},
+ tables:{tblCard:true,isNew:true,name:{en:'Table Express (2–20)',hi:'Table Express (2–20)'},d:{en:'Learn times tables by moving: jump & chant, pop answers, climb the ladder, beat the boss',hi:'Khelte-khelte tables seekho: jump karke bolo, jawab phodo, seedhi chadho, boss haraao'}},
  bhangra:{bhCard:true,isNew:true,met:6,unit:'points',name:{en:'Bhangra Freeze',hi:'Bhangra Freeze'},d:{en:'Dance to Punjabi dhol beats, freeze like a statue when the music stops · all ages',hi:'Punjabi dhol pe nacho, music rukte hi statue ban jao · sab umar ke liye'},h:{en:'Dance hard · hands up = x2 · freeze when music stops',hi:'Jam ke nacho · haath upar = x2 · music ruke to freeze'}},
  duo:{duoCard:true,isNew:true,name:{en:'2 Player Battle',hi:'2 Player Battle'},d:{en:'Two players, one camera. Fruit battle, jumping-jack race, pose duel, squat race',hi:'Do players, ek camera. Fruit battle, jumping jack race, pose duel, squat race'}},
  shadow:{dark:true,isNew:true,met:5,unit:'coins',name:{en:'Shadow Run',hi:'Shadow Run'},d:{en:'A misty silhouette adventure. Jog to walk, jump over traps, squat under branches, push boxes, collect coins · 6 levels',hi:'Dhundh bhari parchhaiyon ki duniya. Jogging se chalo, jaal pe kudo, daali ke neeche jhuko, box khiskao, sikke jodo · 6 levels'},h:{en:'Jog = walk · Jump · Squat = duck · Step left = back · Hands up = stop',hi:'Jogging = chalo · Jump · Squat = jhuko · Left kadam = peeche · Haath upar = ruko'}},
@@ -256,6 +258,10 @@ const MODES={
  k_animal:{hidden:1,met:4.5,unit:'stars',name:{en:'Animal Moves',hi:'Janwar Bano'},h:{en:'Move like the animal',hi:'Janwar ki tarah karo'}},
  k_clap:{hidden:1,met:3,unit:'stars',name:{en:'Clap & Count',hi:'Taali Ginti'},h:{en:'Clap as many times as you hear',hi:'Jitna bola jaye, utni taali'}},
  k_shape:{hidden:1,met:3.5,unit:'stars',name:{en:'Shape Hunt',hi:'Shape Dhoondo'},h:{en:'Touch the shape you hear',hi:'Jo shape bola jaye, use chhoo lo'}},
+ t_chant:{hidden:1,met:6,unit:'done',name:{en:'Jump & Chant',hi:'Kudo aur Bolo'},h:{en:'Every jump = next line',hi:'Har jump = agli line'}},
+ t_fill:{hidden:1,met:4,unit:'done',name:{en:'Pop the Answer',hi:'Jawab Phodo'},h:{en:'Touch the right balloon',hi:'Sahi gubbara chhuo'}},
+ t_ladder:{hidden:1,met:5.5,unit:'done',name:{en:'Number Ladder',hi:'Number ki Seedhi'},h:{en:'Squat to climb, fill the gap',hi:'Squat se chadho, khaali jagah bharo'}},
+ t_boss:{hidden:1,met:4,unit:'done',name:{en:'Table Boss',hi:'Table Boss'},h:{en:'Step to your answer, raise both hands',hi:'Jawab wali taraf jao, dono haath upar'}},
  k_car:{hidden:1,met:2.5,unit:'stars',name:{en:'Car Drive',hi:'Car Chalao'},h:{en:'Hold the wheel with both hands and turn',hi:'Dono haathon se steering pakdo aur ghumao'}},
  k_plane:{hidden:1,met:3,unit:'stars',name:{en:'Fly the Plane',hi:'Plane Udao'},h:{en:'Arms out like wings, up and down to fly',hi:'Haath pankh jaise failao, upar-neeche karke udo'}},
  k_freeze:{hidden:1,met:4.5,unit:'stars',name:{en:'Freeze Dance',hi:'Freeze Dance'},h:{en:'Dance with the music, freeze when it stops',hi:'Music pe nacho, rukte hi ruk jao'}},
@@ -392,8 +398,8 @@ function applyLang(){
   document.documentElement.lang=L==='hi'?'hi':'en';
   for(const b of document.querySelectorAll('#lang button'))b.classList.toggle('on',b.dataset.l===L);
   for(const el of document.querySelectorAll('[data-i]'))el.textContent=t_(el.dataset.i);
-  $('#cards').innerHTML=Object.keys(MODES).filter(k=>!MODES[k].hidden).map(k=>{const m=MODES[k];return`<button class="card${m.big?' big':''}${m.kid?' kid':''}${m.questCard?' quest':''}${m.dark?' dark':''}${m.duoCard?' duo':''}${m.beatCard?' beat':''}${m.breathCard?' breath':''}${m.bhCard?' bhangra':''}" data-mode="${k}">${m.isNew?'<span class="new">NEW</span>':''}<div class="t">${m.name[L]}</div><div class="d">${m.d[L]}</div></button>`}).join('');
-  for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>b.dataset.mode==='quest'?openMap():b.dataset.mode==='duo'?openDuo():b.dataset.mode==='beat'?openSongs():b.dataset.mode==='breathe'?openBreath():b.dataset.mode==='kids'?openKids():b.dataset.mode==='bhangra'?openBhangra():start(b.dataset.mode);
+  $('#cards').innerHTML=Object.keys(MODES).filter(k=>!MODES[k].hidden).map(k=>{const m=MODES[k];return`<button class="card${m.big?' big':''}${m.kid?' kid':''}${m.questCard?' quest':''}${m.dark?' dark':''}${m.duoCard?' duo':''}${m.beatCard?' beat':''}${m.breathCard?' breath':''}${m.bhCard?' bhangra':''}${m.tblCard?' tbl':''}" data-mode="${k}">${m.isNew?'<span class="new">NEW</span>':''}<div class="t">${m.name[L]}</div><div class="d">${m.d[L]}</div></button>`}).join('');
+  for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>b.dataset.mode==='quest'?openMap():b.dataset.mode==='duo'?openDuo():b.dataset.mode==='beat'?openSongs():b.dataset.mode==='breathe'?openBreath():b.dataset.mode==='kids'?openKids():b.dataset.mode==='bhangra'?openBhangra():b.dataset.mode==='tables'?openTables():start(b.dataset.mode);
   showBest();renderHome();
 }
 for(const b of document.querySelectorAll('#lang button'))b.onclick=()=>{L=b.dataset.l;store.set('lang',L);applyLang()};
@@ -450,7 +456,7 @@ const weight=()=>Math.max(25,+$('#wt').value||70);
 
 async function start(mode){
   lastMode=mode;beep(1,.01,'sine',.001);runTutDone=false;
-  plan=mode.startsWith('online:')?[{m:mode.split(':')[1],s:+mode.split(':')[2]}]:mode==='circuit'?CIRCUIT.map(([m,s])=>({m,s})):mode==='kids'?KIDS.map(([m,s])=>({m,s})):mode==='kids1'?[{m:KONE.split(':')[0],s:+KONE.split(':')[1]}]:mode==='beat'?[{m:'beat',s:Math.ceil(songLen(SONGS[SONG]))+2}]:mode==='breathe'?[{m:'breathe',s:Math.ceil(brTotal(BRP))+8}]:mode==='duo'?DUOPLAN.map(([m,s])=>({m,s})):mode==='shadow'?SH_LV.map((_,i)=>({m:'shadow',s:99999,lv:i})).slice(Math.min(store.get(PK('shLv'),0),SH_LV.length-1)):[{m:mode,s:+$('#dur').value}];
+  plan=mode.startsWith('online:')?[{m:mode.split(':')[1],s:+mode.split(':')[2]}]:mode==='circuit'?CIRCUIT.map(([m,s])=>({m,s})):mode==='kids'?KIDS.map(([m,s])=>({m,s})):mode==='tables'?TSEL.st.map(m=>({m,s:99999,tn:TSEL.n})):mode==='kids1'?[{m:KONE.split(':')[0],s:+KONE.split(':')[1]}]:mode==='beat'?[{m:'beat',s:Math.ceil(songLen(SONGS[SONG]))+2}]:mode==='breathe'?[{m:'breathe',s:Math.ceil(brTotal(BRP))+8}]:mode==='duo'?DUOPLAN.map(([m,s])=>({m,s})):mode==='shadow'?SH_LV.map((_,i)=>({m:'shadow',s:99999,lv:i})).slice(Math.min(store.get(PK('shLv'),0),SH_LV.length-1)):[{m:mode,s:+$('#dur').value}];
   seg=0;done=[];
   show('load');$('#err').textContent='';$('#back1').style.display='none';
   try{await init()}catch(e){let inFrame=false;try{inFrame=window.self!==window.top}catch(x){inFrame=true}
@@ -460,13 +466,14 @@ async function start(mode){
 function beginSeg(needPos){
   const p=plan[seg];
   cur={m:p.m,count:0,kcal:0,ph:'up',l:{up:false},r:{up:false},fruits:[],parts:[],nextSpawn:0,
-    run:null,wall:null,box:null,k:null,qz:null,quest:null,sh:null,vs:null,bh:null};
+    run:null,wall:null,box:null,k:null,qz:null,quest:null,sh:null,vs:null,bh:null,tz:null};
   segDur=p.s;$('#mName').textContent=mn(p.m);$('#mHint').textContent=MODES[p.m].h[L];
   $('#unit').textContent=TX[L].units[MODES[p.m].unit];$('#count').textContent='0';$('#timer').textContent=fmt(segDur);
   $('#seg').textContent=plan.length>1?`Round ${seg+1} / ${plan.length}`:'';
   progress=-1;
   if(p.quest)qSetup(p.quest);
   if(p.m.startsWith('v_')){$('#mName').textContent='2 Player · '+mn(p.m);$('#count').textContent='';$('#unit').textContent='';if(p.m==='v_pose')$('#timer').textContent=''}
+  if(p.tn){cur.tn=p.tn;cur.tz=null;cur.tDone=0;$('#mName').textContent=`Table ${p.tn} · ${mn(p.m)}`;$('#timer').textContent='';$('#count').textContent='0'}
   if(p.m==='breathe'){$('#mName').textContent=MODES.breathe.name[L]+' · '+BR_PAT[BRP].name[L];cur.br=null}
   if(p.m==='shadow'){cur.lv=p.lv;cur.sh=null;$('#mName').textContent='Shadow Run · '+SH_LV[p.lv].name[L];$('#timer').textContent=''}
   if(needPos){state='pos';posOK=0;flash(t_('fullBody'),'#fff',true)}
@@ -490,6 +497,7 @@ function finish(){
   $('#home').textContent=t_('menu');
   if(lastMode==='quest'){questFinish();return}
   if(lastMode==='duo'){duoFinish();$('#again').textContent=t_('again');return}
+  if(lastMode==='tables'){const bs=done.find(x=>x.m==='t_boss');$('#totK').textContent=`Table ${TSEL.n} `+(bs?'★'.repeat(bs.qStars||0)+'☆'.repeat(3-(bs.qStars||0)):'✓');$('#results .tag').textContent=tb('done');$('#again').textContent=t_('again');speak(L==='hi'?'Shabash! Table poora.':'Well done! Table complete.');onlineFinish();return}
   if(lastMode==='kids'||lastMode==='kids1'){const st=done.reduce((a,s)=>a+s.count,0);$('#totK').textContent='⭐ '+st;$('#results .tag').textContent=t_('kDone');$('#again').textContent=t_('kGate');speak(t_('kSay'),TX.en.kSay)}
   else{$('#results .tag').textContent=t_('done');$('#again').textContent=t_('again');speak(t_('sayDone'))}
   onlineFinish();
@@ -1427,7 +1435,7 @@ function drawShPlayer(S,t,X,Y,SC){
   if(S.feather>S.time){ctx.fillStyle='rgba(245,248,255,.85)';const fl=Math.sin(T*10)*.2;for(const s of [-1,1]){ctx.save();ctx.translate(sho[0]-.1*u,sho[1]);ctx.rotate(-1.9+s*.25+fl*s);ctx.beginPath();ctx.ellipse(0,-.25*u,.07*u,.28*u,0,0,7);ctx.fill();ctx.restore()}}
   ctx.restore();
 }
-window.__brS=()=>cur&&cur.br;window.__run=()=>cur&&cur.run;
+window.__brS=()=>cur&&cur.br;window.__tz=()=>({cur,G});window.__run=()=>cur&&cur.run;
 window.__mk={S:()=>cur&&cur.sh,LV:SH_LV,PV,logEnd,keys:KEYS,jump:()=>{KJUMP=true}};
 // ---------- 2 Player Battle ----------
 let LMS=[];
@@ -1958,6 +1966,97 @@ function openKids(){
 let KONE='k_car:90';
 
 UPD.k_car=KUPD.k_car;UPD.k_plane=KUPD.k_plane;
+// ---------- Table Express (times tables 2-20) ----------
+const TBT={en:{pick:'Which table do you want to learn?',stages:'Pick a stage',all:'All 4 stages',s1:'Jump & Chant',s1d:'Every jump = next line',s2:'Pop the Answer',s2d:'Touch the right balloon',s3:'Number Ladder',s3d:'Squat to climb, fill the gap',s4:'Table Boss',s4d:'10 questions, beat the robot',
+  jump:'Jump for the next line!',touch:'Touch the right answer!',squat:'Squat to climb!',next:'What comes next?',choose:'Step to your answer, then raise both hands',boss:'Beat the Table Boss!',wrong:'Try again',weak:'Practise',done:'Table done!',back:'Back',report:'Weak facts'},
+ hi:{pick:'Kaunsa table seekhna hai?',stages:'Stage chuno',all:'Saare 4 stage',s1:'Kudo aur Bolo',s1d:'Har jump = agli line',s2:'Jawab Phodo',s2d:'Sahi gubbara chhuo',s3:'Number ki Seedhi',s3d:'Squat se chadho, khaali jagah bharo',s4:'Table Boss',s4d:'10 sawaal, robot ko haraao',
+  jump:'Jump karo, agli line!',touch:'Sahi jawab chhuo!',squat:'Squat karke chadho!',next:'Agla number kya?',choose:'Jawab wali taraf jao, phir dono haath upar',boss:'Table Boss ko haraao!',wrong:'Phir try karo',weak:'Practice',done:'Table poora!',back:'Wapas',report:'Kamzor sawaal'}};
+const tb=k=>TBT[L][k];
+const TPL=['ones','twos','threes','fours','fives','sixes','sevens','eights','nines','tens'];
+const sayEn=t=>{const l=L;L='en';try{speak(t)}finally{L=l}};
+const tChant=(n,i)=>`${n} ${TPL[i-1]} ${i===1?'is':'are'} ${n*i}`;
+let TSEL={n:2,st:['t_chant','t_fill','t_ladder','t_boss']};
+const tWeak=()=>store.get(PK('tblWeak'),{});
+function tMark(n,i,ok){const w=tWeak(),k=n+'x'+i;w[k]=Math.max(0,(w[k]||0)+(ok?-1:2));if(!w[k])delete w[k];store.set(PK('tblWeak'),w)}
+function tFact(n,used){const w=tWeak(),weak=Object.keys(w).filter(k=>k.startsWith(n+'x')).map(k=>+k.split('x')[1]).filter(i=>!used.includes(i));
+  if(weak.length&&Math.random()<.55)return weak[Math.floor(Math.random()*weak.length)];
+  let i,g=0;do{i=1+Math.floor(Math.random()*10);g++}while(used.includes(i)&&g<30);return i}
+function tOpts(n,i){const a=n*i,s=new Set([a]);const c=[n*(i+1),n*(i-1),a+1,a-1,a+2,a+10,a-10].filter(v=>v>0&&v!==a).sort(()=>Math.random()-.5);for(const v of c){if(s.size>=3)break;s.add(v)}return[...s].sort(()=>Math.random()-.5)}
+function tProg(n,bit,stars){const P=store.get(PK('tbl'),{}),r=P[n]||{st:0,stars:0};r.st|=bit;if(stars)r.stars=Math.max(r.stars,stars);P[n]=r;store.set(PK('tbl'),P)}
+function tLane(Z,dt){if(!lm||!B)return;const m=M(),dx=m.nx-B.cx;if(dx<-.08)Z.lane=0;else if(dx>.08)Z.lane=2;else if(Math.abs(dx)<.045)Z.lane=1;
+  if(m.up&&Z.lane!==Z.lock)Z.hold+=dt;else Z.hold=Math.max(0,Z.hold-dt*2);Z.prog=Math.min(1,Z.hold/600);if(Z.hold>=600){Z.hold=0;Z.prog=0;return Z.lane}return-1}
+function tWin(t,bit,stars){const n=cur.tn;tProg(n,bit,stars);cur.tDone=1;cur.endAt=t+2200;setTimeout(()=>{flash(tb('done'),'#b6f23a',true);sayK(L==='hi'?'Shabash!':'Well done!','शाबाश!')},700)}
+const TUPD={
+  t_chant(t,el,dt){const n=cur.tn,Z=cur.tz||(cur.tz={i:0,st:0,last:t,said:0,lineT:0});if(cur.tDone)return;
+    if(!Z.said){Z.said=1;sayEn(`Table of ${n}. Jump!`)}
+    let j=false;if(lm&&B){const m=M();j=isJump(m);if(!j&&!isDuck(m))B.hipY=B.hipY*.98+m.hipY*.02}
+    if((j&&!Z.st&&t-Z.lineT>500)||KJUMP){KJUMP=false;Z.i++;Z.lineT=t;Z.last=t;beep(600+Z.i*60,.08,'triangle');sayEn(tChant(n,Z.i));cur.count=Z.i;$('#count').textContent=Z.i;
+      if(Z.i>=10){qStar();tWin(t,1,0)}}
+    Z.st=j;if(t-Z.last>6000){Z.last=t;flash(tb('jump'),'#ffd23f');sayK('Jump!','जंप करो!')}},
+  t_fill(t,el,dt){const n=cur.tn,Z=cur.tz||(cur.tz={q:-1,used:[],next:t+500,mis:0,items:[],oops:0});if(cur.tDone)return;
+    if(Z.next&&t>Z.next){Z.next=0;Z.q++;if(Z.q>=6){tWin(t,2,0);return}
+      const i=tFact(n,Z.used);Z.used.push(i);Z.i=i;Z.first=true;const op=tOpts(n,i);
+      let cx=W/2,cy=H*.45,reach=Math.min(W,H)*.28;if(lm){const a=S(11),b=S(12),sw=Math.hypot(a.x-b.x,a.y-b.y);cx=(a.x+b.x)/2;cy=(a.y+b.y)/2;reach=Math.max(sw*1.5,Math.min(W,H)*.2)}
+      const r=Math.min(W,H)*.08,pos=[[-1,-.3],[0,-1],[1,-.3]].sort(()=>Math.random()-.5);
+      Z.items=op.map((v,k)=>({v,x:Math.max(r,Math.min(W-r,cx+pos[k][0]*reach)),y:Math.max(r+H*.3,Math.min(H-r,cy+pos[k][1]*reach*.8)),r,born:t,shake:0}));
+      sayEn(`${n} times ${i}?`);cur.count=Z.q;$('#count').textContent=`${Z.q}/6`;return}
+    if(Z.next)return;const hs=handPts();
+    for(const it of Z.items){if(t<it.shake)continue;if(hs.some(h=>Math.hypot(h.x-it.x,h.y-it.y)<it.r*1.2)){
+      if(it.v===n*Z.i){tMark(n,Z.i,Z.first);burst(it.x,it.y,'#ffd23f',20);qStar();sayEn(tChant(n,Z.i));Z.items=[];Z.next=t+1900;cur.count=Z.q+1;$('#count').textContent=`${Z.q+1}/6`;break}
+      else{it.shake=t+900;Z.first=false;Z.mis++;beep(160,.2,'sawtooth',.2);if(t>Z.oops){Z.oops=t+1500;flash(tb('wrong'),'#ffd38a')}}}}},
+  t_ladder(t,el,dt){const n=cur.tn,Z=cur.tz||(cur.tz={k:0,st:0,gap:null,lane:1,hold:0,lock:-1,prog:0,last:t});if(cur.tDone)return;
+    if(Z.gap){const pick=tLane(Z,dt);if(pick>=0){if(Z.gap.op[pick]===n*Z.gap.i){tMark(n,Z.gap.i,Z.lock<0);Z.k=Z.gap.i;Z.gap=null;qStar();sayEn(String(n*Z.k));cur.count=Z.k;$('#count').textContent=`${Z.k}/10`;if(Z.k>=10)tWin(t,4,0)}
+        else{Z.lock=pick;beep(160,.2,'sawtooth',.2);flash(tb('wrong'),'#ffd38a')}}return}
+    let d=false;if(lm&&B){const m=M();d=isDuck(m);if(!d&&!m.up)B.shY=B.shY*.98+m.shY*.02}
+    if((d&&!Z.st)||KJUMP){KJUMP=false;const nx=Z.k+1;Z.last=t;
+      if(nx%3===0){Z.gap={i:nx,op:tOpts(n,nx)};Z.lock=-1;Z.hold=0;sayK(`What comes after ${n*Z.k}?`,`${n*Z.k} के बाद क्या?`)}
+      else{Z.k=nx;beep(500+nx*50,.08,'triangle');sayEn(String(n*nx));cur.count=Z.k;$('#count').textContent=`${Z.k}/10`;if(Z.k>=10){qStar();tWin(t,4,0)}}}
+    Z.st=d;if(t-Z.last>7000){Z.last=t;flash(tb('squat'),'#ffd23f');sayK('Squat!','स्क्वॉट करो!')}},
+  t_boss(t,el,dt){const n=cur.tn,Z=cur.tz||(cur.tz={q:-1,used:[],next:t+800,ok:0,lane:1,hold:0,lock:-1,prog:0,hit:0,laugh:0});if(cur.tDone)return;
+    if(Z.next&&t>Z.next){Z.next=0;Z.q++;if(Z.q>=10){const st=Z.ok>=8?3:Z.ok>=6?2:Z.ok>=4?1:0;cur.qStars=st;tWin(t,8,st);return}
+      if(Z.q===0)sayK(tb('boss'),'टेबल बॉस को हराओ!');const i=tFact(n,Z.used);Z.used.push(i);Z.i=i;Z.op=tOpts(n,i);Z.lock=-1;Z.hold=0;Z.first=true;setTimeout(()=>sayEn(`${n} times ${i}?`),Z.q===0?1600:0);return}
+    if(Z.next)return;const pick=tLane(Z,dt);if(pick<0)return;
+    if(Z.op[pick]===n*Z.i){tMark(n,Z.i,Z.first);if(Z.first)Z.ok++;Z.hit=t;beep(140,.15,'square',.25);setTimeout(()=>beep(900,.1,'triangle'),120);burst(W/2,H*.3,'#ff5a36',22);cur.count=Z.ok;$('#count').textContent=`${Z.ok}/10`;sayEn(tChant(n,Z.i));Z.next=t+1600}
+    else{Z.first=false;Z.lock=pick;Z.laugh=t;beep(160,.25,'sawtooth',.2);flash(tb('wrong'),'#ffd38a')}}
+};
+Object.assign(UPD,TUPD);
+function tPanels(op,Z,y0){const ph=H*.2,pw=W/3-W*.04;for(let i=0;i<3;i++){const px=i*W/3+W*.02,sel=Z.lane===i,lock=Z.lock===i;
+  ctx.fillStyle=lock?'rgba(90,90,110,.6)':sel?'rgba(56,200,255,.45)':'rgba(20,16,60,.6)';ctx.beginPath();ctx.roundRect(px,y0,pw,ph,22*DPR);ctx.fill();ctx.strokeStyle=sel&&!lock?'#b6f23a':'rgba(255,255,255,.35)';ctx.lineWidth=(sel?6:2)*DPR;ctx.stroke();
+  ctx.fillStyle='#fff';ctx.font=`800 ${Math.round(Math.min(pw*.3,ph*.5))}px 'Baloo 2',sans-serif`;ctx.textAlign='center';ctx.fillText(String(op[i]),px+pw/2,y0+ph*.68);
+  if(sel&&Z.prog>0){ctx.strokeStyle='#b6f23a';ctx.lineWidth=10*DPR;ctx.beginPath();ctx.arc(px+pw/2,y0+ph+H*.06,H*.04,-Math.PI/2,-Math.PI/2+6.283*Z.prog);ctx.stroke()}}
+  ctx.fillStyle='rgba(255,255,255,.9)';ctx.font=`700 ${Math.round(Math.min(W*.022,H*.035))}px 'Baloo 2',sans-serif`;ctx.fillText(tb('choose'),W/2,y0+ph+H*.15)}
+function drawTables(t){const Z=cur.tz,n=cur.tn,m=cur.m;if(!Z)return;const U=Math.min(W,H);
+  if(m==='t_chant'){const x0=W*.72,lh=H*.068;ctx.fillStyle='rgba(20,16,60,.72)';ctx.beginPath();ctx.roundRect(x0-W*.02,H*.16,W*.25,lh*10+H*.03,18*DPR);ctx.fill();
+    for(let i=1;i<=10;i++){const on=i<=Z.i,curL=i===Z.i;ctx.fillStyle=curL?'#ffd23f':on?'#b6f23a':'rgba(255,255,255,.3)';ctx.font=`800 ${Math.round(lh*.62)}px 'Baloo 2',sans-serif`;ctx.textAlign='left';ctx.fillText(`${n} × ${i} = ${on?n*i:'?'}`,x0,H*.16+lh*i)}
+    if(Z.i>0){const a=Math.min(1,(t-Z.lineT)/250);ctx.globalAlpha=a;drawBanner(tChant(n,Z.i),H*.42,U*.1);ctx.fillStyle='#ffd23f';ctx.font=`800 ${Math.round(U*.16)}px 'Baloo 2',sans-serif`;ctx.textAlign='center';ctx.fillText(`${n} × ${Z.i} = ${n*Z.i}`,W*.38,H*.36);ctx.globalAlpha=1}
+    else drawBanner(tb('jump'),H*.42)}
+  if(m==='t_fill'&&Z.i){drawBanner(`${n} × ${Z.i} = ?`,H*.16,U*.12);
+    for(const it of Z.items){const dx=t<it.shake?Math.sin(t/25)*8*DPR:0,k=Math.min(1,(t-it.born)/250);drawBalloon({x:it.x+dx,y:it.y,r:it.r*k,ci:it.v%4,ph:it.v},t);
+      ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.5)';ctx.lineWidth=5*DPR;ctx.font=`800 ${Math.round(it.r*.8)}px 'Baloo 2',sans-serif`;ctx.textAlign='center';ctx.strokeText(String(it.v),it.x+dx,it.y+it.r*.28);ctx.fillText(String(it.v),it.x+dx,it.y+it.r*.28)}}
+  if(m==='t_ladder'){const x=W*.16,top=H*.14,h=H*.78,rh=h/11;ctx.strokeStyle='#c08a4a';ctx.lineWidth=10*DPR;ctx.beginPath();ctx.moveTo(x-U*.07,top);ctx.lineTo(x-U*.07,top+h);ctx.moveTo(x+U*.07,top);ctx.lineTo(x+U*.07,top+h);ctx.stroke();
+    for(let i=1;i<=10;i++){const y=top+h-rh*i;ctx.strokeStyle=i<=Z.k?'#b6f23a':'#e0b47a';ctx.lineWidth=8*DPR;ctx.beginPath();ctx.moveTo(x-U*.07,y);ctx.lineTo(x+U*.07,y);ctx.stroke();
+      ctx.font=`800 ${Math.round(rh*.55)}px 'Baloo 2',sans-serif`;ctx.textAlign='left';ctx.fillStyle=i<=Z.k?'#b6f23a':'rgba(255,255,255,.35)';ctx.fillText(i<=Z.k?String(n*i):Z.gap&&i===Z.gap.i?'?':'·',x+U*.1,y+rh*.2)}
+    const py=top+h-rh*Z.k;ctx.fillStyle='#ff5a36';ctx.beginPath();ctx.arc(x,py-rh*.35,rh*.32,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x-rh*.1,py-rh*.42,rh*.07,0,7);ctx.arc(x+rh*.1,py-rh*.42,rh*.07,0,7);ctx.fill();
+    if(Z.gap){drawBanner(`${tb('next')}  ${n*Z.k}, ?`,H*.16,U*.1);tPanels(Z.gap.op,Z,H*.4)}else drawBanner(tb('squat'),H*.16)}
+  if(m==='t_boss'){const bx=W/2,by=H*.2,s=U*.1,hit=t-Z.hit<300,lg=t-Z.laugh<600;ctx.save();ctx.translate(bx+(hit?Math.sin(t/20)*10*DPR:0),by);
+    ctx.fillStyle=hit?'#ff8a8a':'#7c3aed';ctx.beginPath();ctx.roundRect(-s,-s*.8,s*2,s*1.6,s*.3);ctx.fill();ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.arc(-s*.45,-s*.2,s*.2,0,7);ctx.arc(s*.45,-s*.2,s*.2,0,7);ctx.fill();
+    ctx.fillStyle='#1d1d2b';ctx.fillRect(-s*.5,s*.25,s,s*(lg?.25:.1));ctx.strokeStyle='#7c3aed';ctx.lineWidth=s*.12;ctx.beginPath();ctx.moveTo(0,-s*.8);ctx.lineTo(0,-s*1.1);ctx.stroke();ctx.fillStyle='#ff5a36';ctx.beginPath();ctx.arc(0,-s*1.15,s*.12,0,7);ctx.fill();
+    ctx.font=`800 ${Math.round(s*.45)}px 'Baloo 2',sans-serif`;ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText('×',0,s*.12);ctx.restore();
+    const hp=1-Z.ok/10,bw=W*.3;ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(bx-bw/2,by+s,bw,12*DPR);ctx.fillStyle='#ff5a36';ctx.fillRect(bx-bw/2,by+s,bw*hp,12*DPR);
+    if(Z.op&&!Z.next){drawBanner(`${n} × ${Z.i} = ?`,H*.33,U*.09);tPanels(Z.op,Z,H*.5)}}
+}
+function openTables(sel){
+  const P=store.get(PK('tbl'),{}),w=tWeak(),st=['t_chant','t_fill','t_ladder','t_boss'],lab=[['s1','s1d'],['s2','s2d'],['s3','s3d'],['s4','s4d']];
+  if(sel==null){$('#songBody').innerHTML=`<h2>🚂 Table Express · ${tb('pick')}</h2><div class="lvls" style="width:100%">${Array.from({length:19},(_,k)=>k+2).map(n=>{const r=P[n]||{st:0,stars:0},done=[1,2,4,8].filter(b=>r.st&b).length;
+      return`<button class="lvl ${n<=10?'bd':'br'}" data-tn="${n}"><b>${n}</b><span>${done}/4</span><i>${'★'.repeat(r.stars)}${'☆'.repeat(3-r.stars)}</i></button>`}).join('')}</div><button class="btn ghost" id="tbBack">${tb('back')}</button>`;
+    for(const b of document.querySelectorAll('#songBody [data-tn]'))b.onclick=()=>openTables(+b.dataset.tn);$('#tbBack').onclick=()=>show('menu');show('songs');return}
+  const n=sel,weak=Object.keys(w).filter(k=>k.startsWith(n+'x')).map(k=>k.replace('x',' × '));
+  $('#songBody').innerHTML=`<h2>Table ${n} · ${tb('stages')}</h2><p class="tip">${Array.from({length:10},(_,i)=>`${n}×${i+1}=${n*(i+1)}`).join(' · ')}</p>
+   <div class="songs"><button class="song" data-ts="all" style="border-color:#ffd23f"><b style="color:#ffd23f">⭐ ${tb('all')}</b><span>~6 min</span></button>
+   ${st.map((m,i)=>`<button class="song" data-ts="${m}" style="border-color:${['#38c8ff','#ff5fa2','#b6f23a','#a855f7'][i]}"><b>${i+1}. ${tb(lab[i][0])}</b><span>${tb(lab[i][1])}</span></button>`).join('')}</div>
+   ${weak.length?`<p class="tip" style="color:#ffd38a">${tb('report')}: ${weak.join(', ')}</p>`:''}<button class="btn ghost" id="tbBack">${tb('back')}</button>`;
+  for(const b of document.querySelectorAll('#songBody [data-ts]'))b.onclick=()=>{TSEL={n,st:b.dataset.ts==='all'?st:[b.dataset.ts]};start('tables')};
+  $('#tbBack').onclick=()=>openTables();show('songs')}
 // ---------- Cloud: login, one device, expiry, admin panel, online rooms ----------
 const SB_URL='https://ssrflsmefpzseevkzbnf.supabase.co',SB_KEY='sb_publishable_ffj9CeMLd6oJdOGuaMINlg_180B21Cv';
 const CLOUD=/^https:\/\//.test(SB_URL)&&SB_KEY.length>20;
@@ -2377,12 +2476,12 @@ function loop(t){
   const isKid=cur&&cur.m.startsWith('k_');
   const isQ=cur&&cur.m.startsWith('q_');const isV=cur&&cur.m.startsWith('v_');const isB=cur&&cur.m==='beat';const isK=cur&&cur.m==='keepy';
   const isSh=cur&&cur.m==='shadow'&&(state==='play'||state==='count');const isBr=cur&&cur.m==='breathe'&&(state==='play'||state==='count');
-  const isCP=cur&&(cur.m==='k_car'||cur.m==='k_plane')&&state==='play';const isBh=cur&&cur.m==='bhangra';
-  if(isBr)drawBreath(t);else if(isSh)drawShadow(t);else if(isRun)drawRunner(t);else if(isCP){if(cur.k)(cur.m==='k_car'?drawCar:drawPlane)(t);else drawVideo(.18)}else drawVideo(isKid?.18:isB?.15:isQ||isV||isK||isBh?.3:.45);
+  const isCP=cur&&(cur.m==='k_car'||cur.m==='k_plane')&&state==='play';const isBh=cur&&cur.m==='bhangra';const isT=cur&&cur.m.startsWith('t_');
+  if(isBr)drawBreath(t);else if(isSh)drawShadow(t);else if(isRun)drawRunner(t);else if(isCP){if(cur.k)(cur.m==='k_car'?drawCar:drawPlane)(t);else drawVideo(.18)}else drawVideo(isKid?.18:isB?.15:isQ||isV||isK||isBh||isT?.3:.45);
 
   if(state==='pos'){
     drawGuide();
-    if(cur.m.startsWith('v_')?vsReady():cur.m.startsWith('k_')||cur.m.startsWith('q_')||cur.m==='beat'||cur.m==='keepy'||cur.m==='breathe'||cur.m==='bhangra'?upperBody():fullBody()){posOK+=dt;if(posOK>1200){if(cur.m==='runner'&&!runTutDone)tutStart(t);else{state='count';cdStart=t;cdLast=-1}}}
+    if(cur.m.startsWith('v_')?vsReady():cur.m.startsWith('k_')||cur.m.startsWith('q_')||cur.m==='beat'||cur.m==='keepy'||cur.m==='breathe'||cur.m==='bhangra'||cur.m.startsWith('t_')?upperBody():fullBody()){posOK+=dt;if(posOK>1200){if(cur.m==='runner'&&!runTutDone)tutStart(t);else{state='count';cdStart=t;cdLast=-1}}}
     else{posOK=0;flash(cur.m.startsWith('v_')?dt_('both'):lm?t_('backUp'):t_('comeFront'),'#fff',true)}
   }else if(state==='tut'){tutStep(t,dt)
   }else if(state==='count'){
@@ -2393,9 +2492,9 @@ function loop(t){
     if(left<=0)beginSeg(false);
   }else if(state==='play'){
     const el=(t-segStart)/1000,left=Math.max(0,segDur-el);
-    const m=cur.m;$('#timer').textContent=m.startsWith('k_')||cur.quest||m==='shadow'||m==='v_pose'||m==='breathe'?'':fmt(left);
-    if(['fruit','runner','wall','boxing'].includes(m)||m.startsWith('k_')||m.startsWith('q_')||m==='shadow'||m.startsWith('v_')||m==='beat'||m==='keepy'||m==='breathe'||m==='bhangra')UPD[m](t,el,dt);else if(lm)UPD[m](t,el,dt);
-    if(lm&&(fullBody()||m==='fruit'||m==='boxing'||m==='beat'||m==='keepy'||m==='bhangra'||m.startsWith('k_')))cur.kcal+=MODES[m].met*weight()*dt/3600000;
+    const m=cur.m;$('#timer').textContent=m.startsWith('k_')||cur.quest||m==='shadow'||m==='v_pose'||m==='breathe'||m.startsWith('t_')?'':fmt(left);
+    if(['fruit','runner','wall','boxing'].includes(m)||m.startsWith('k_')||m.startsWith('q_')||m==='shadow'||m.startsWith('v_')||m==='beat'||m==='keepy'||m==='breathe'||m==='bhangra'||m.startsWith('t_'))UPD[m](t,el,dt);else if(lm)UPD[m](t,el,dt);
+    if(lm&&(fullBody()||m==='fruit'||m==='boxing'||m==='beat'||m==='keepy'||m==='bhangra'||m.startsWith('k_')||m.startsWith('t_')))cur.kcal+=MODES[m].met*weight()*dt/3600000;
     if(cur.quest)qCheck(t);
     onlineTick(t);
     const tot=done.reduce((a,s)=>a+s.kcal,0)+cur.kcal;$('#kcal').textContent=`~${tot.toFixed(1)} kcal`;
@@ -2411,6 +2510,7 @@ function loop(t){
     if(isB)drawBeat(t);
     if(isK)drawKeepy(t);
     if(isBh&&state==='play')drawBhangra(t);
+    if(isT&&state==='play')drawTables(t);
     if(isBh&&state==='play'&&BHSEL.kind!=='dhol'){ctx.fillStyle='rgba(255,255,255,.85)';ctx.font=`700 ${Math.round(Math.min(W,H)*.03)}px 'Baloo 2',sans-serif`;ctx.textAlign='left';ctx.fillText('♪ '+BHSEL.name.slice(0,40),24*DPR,H*.3)}
     for(const f of cur.fruits)drawFruit(f,t);
     cur.parts=cur.parts.filter(p=>(p.life-=.03)>0);
