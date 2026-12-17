@@ -393,7 +393,7 @@ function applyLang(){
   for(const b of document.querySelectorAll('#lang button'))b.classList.toggle('on',b.dataset.l===L);
   for(const el of document.querySelectorAll('[data-i]'))el.textContent=t_(el.dataset.i);
   $('#cards').innerHTML=Object.keys(MODES).filter(k=>!MODES[k].hidden).map(k=>{const m=MODES[k];return`<button class="card${m.big?' big':''}${m.kid?' kid':''}${m.questCard?' quest':''}${m.dark?' dark':''}${m.duoCard?' duo':''}${m.beatCard?' beat':''}${m.breathCard?' breath':''}${m.bhCard?' bhangra':''}" data-mode="${k}">${m.isNew?'<span class="new">NEW</span>':''}<div class="t">${m.name[L]}</div><div class="d">${m.d[L]}</div></button>`}).join('');
-  for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>b.dataset.mode==='quest'?openMap():b.dataset.mode==='duo'?openDuo():b.dataset.mode==='beat'?openSongs():b.dataset.mode==='breathe'?openBreath():b.dataset.mode==='kids'?openKids():start(b.dataset.mode);
+  for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>b.dataset.mode==='quest'?openMap():b.dataset.mode==='duo'?openDuo():b.dataset.mode==='beat'?openSongs():b.dataset.mode==='breathe'?openBreath():b.dataset.mode==='kids'?openKids():b.dataset.mode==='bhangra'?openBhangra():start(b.dataset.mode);
   showBest();renderHome();
 }
 for(const b of document.querySelectorAll('#lang button'))b.onclick=()=>{L=b.dataset.l;store.set('lang',L);applyLang()};
@@ -1783,7 +1783,7 @@ function bhStart(){try{ac=ac||new (window.AudioContext||window.webkitAudioContex
   BHM.on=true;BHM.gain=ac.createGain();BHM.gain.gain.value=0;BHM.gain.connect(ac.destination);BHM.gain.gain.setTargetAtTime(.32,ac.currentTime,.05);
   if(!BHM.noise){const b=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;BHM.noise=b}
   BHM.next=ac.currentTime+.05;BHM.step=0;BHM.timer=setInterval(bhTick,25)}catch(e){}}
-function bhStop(scratch){if(!BHM.on)return;BHM.on=false;clearInterval(BHM.timer);try{const g=BHM.gain;g.gain.setTargetAtTime(0,ac.currentTime,.04);setTimeout(()=>g.disconnect(),500);
+function bhStop(scratch){try{if(!BHA.paused)BHA.pause()}catch(e){}if(!BHM.on)return;BHM.on=false;clearInterval(BHM.timer);try{const g=BHM.gain;g.gain.setTargetAtTime(0,ac.currentTime,.04);setTimeout(()=>g.disconnect(),500);
   if(scratch){const o=ac.createOscillator(),gg=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(700,ac.currentTime);o.frequency.exponentialRampToValueAtTime(60,ac.currentTime+.35);gg.gain.setValueAtTime(.18,ac.currentTime);gg.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.4);o.connect(gg).connect(ac.destination);o.start();o.stop(ac.currentTime+.4)}}catch(e){}}
 function bhTick(){const spb=60/104/4;while(BHM.next<ac.currentTime+.12){bhStep(BHM.step,BHM.next);BHM.next+=spb*(BHM.step%2?.85:1.15);BHM.step=(BHM.step+1)%32}}
 function bhNoise(t,f,q,d,v,type='bandpass'){const s=ac.createBufferSource();s.buffer=BHM.noise;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=ac.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(fl).connect(g).connect(BHM.gain);s.start(t);s.stop(t+d+.02)}
@@ -1799,6 +1799,26 @@ function bhStep(i,t){const st=i%16,G=BHM.gain;
   if(st===0){const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.value=110;const fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.value=300;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(fl).connect(g).connect(G);o.start(t);o.stop(t+.95)}
 }
 const BH_SHOUT=[['Hoye!','होए!'],['Balle balle!','बल्ले बल्ले!'],['Burrrah!','बुर्रा!'],['Shava shava!','शावा शावा!']];
+
+// ----- Bhangra song picker (built-in dhol, repo MP3s, or the player's own file) -----
+// To add songs: put MP3 files in a 'songs' folder next to index.html and list them here.
+const BH_SONGS=[/* {name:'Song name',src:'songs/file.mp3'} */];
+let BHSEL={kind:'dhol',name:'Dhol Beat'};const BHA=new Audio();window.__bha=BHA;BHA.loop=true;BHA.preload='auto';
+function bhPlay(){if(BHSEL.kind==='dhol'){bhStart();return}BHM.mp3=true;try{BHA.volume=1;const p=BHA.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function bhPause(scratch){if(BHSEL.kind==='dhol'){bhStop(scratch);return}try{BHA.pause()}catch(e){}
+  if(scratch)try{const o=ac.createOscillator(),gg=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(700,ac.currentTime);o.frequency.exponentialRampToValueAtTime(60,ac.currentTime+.35);gg.gain.setValueAtTime(.18,ac.currentTime);gg.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.4);o.connect(gg).connect(ac.destination);o.start();o.stop(ac.currentTime+.4)}catch(e){}}
+function bhPick(sel){BHSEL=sel;if(sel.kind!=='dhol'){BHA.src=sel.src;BHA.currentTime=0;try{const p=BHA.play();if(p&&p.then)p.then(()=>BHA.pause()).catch(()=>{})}catch(e){}}start('bhangra')}
+function openBhangra(){
+  const H2=L==='hi'?{pick:'Gaana chuno',own:'📱 Phone se gaana chuno',ownD:'Apne phone/tab ka MP3. Sirf isi device pe bajega, kahin upload nahi hota.',dhol:'Dhol Beat (MoveKaro)',dholD:'Original dhol + tumbi'}
+    :{pick:'Pick a song',own:'📱 Pick a song from this device',ownD:'Any MP3 on this phone/tablet. It plays only here and is never uploaded.',dhol:'Dhol Beat (MoveKaro)',dholD:'Original dhol + tumbi'};
+  $('#songBody').innerHTML=`<h2>Bhangra Freeze · ${H2.pick}</h2><div class="songs">
+   <button class="song" data-bh="dhol" style="border-color:#ffd23f"><b style="color:#ffd23f">🥁 ${H2.dhol}</b><span>${H2.dholD}</span></button>
+   ${BH_SONGS.map((x,i)=>`<button class="song" data-bh="${i}" style="border-color:#22c55e"><b style="color:#22c55e">♪ ${esc(x.name)}</b></button>`).join('')}
+   <label class="song" style="border-color:#38c8ff;cursor:pointer"><b style="color:#38c8ff">${H2.own}</b><span>${H2.ownD}</span><input id="bhFile" type="file" accept="audio/*" style="display:none"></label></div>
+   <button class="btn ghost" id="bhBack">${t_('back')}</button>`;
+  for(const b of document.querySelectorAll('#songBody [data-bh]'))b.onclick=()=>{const v=b.dataset.bh;if(v==='dhol')bhPick({kind:'dhol',name:'Dhol Beat'});else{const x=BH_SONGS[+v];bhPick({kind:'url',src:x.src,name:x.name})}};
+  $('#bhFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(BHSEL.obj)URL.revokeObjectURL(BHSEL.obj);const u=URL.createObjectURL(f);bhPick({kind:'file',src:u,obj:u,name:f.name.replace(/\.[^.]+$/,'')})};
+  $('#bhBack').onclick=()=>show('menu');show('songs')}
 UPD.bhangra=function(t,el,dt){
   const K=cur.bh||(cur.bh={ph:'start',until:t+600,energy:0,prev:null,still:0,prog:0,combo:0,shout:t+3000,beat:0});
   if(lm){const p=[0,11,12,13,14,15,16,23,24,25,26].map(i=>[lm[i].x,lm[i].y]);
@@ -1806,11 +1826,11 @@ UPD.bhangra=function(t,el,dt){
     K.prev=p}
   const up=lm&&lm[15].y<lm[0].y&&lm[16].y<lm[0].y;K.up=up;
   progress=K.ph==='dance'?Math.min(1,K.energy/60):K.ph==='freeze'?K.prog:0;
-  if(K.ph==='start'&&t>K.until){K.ph='dance';K.until=t+5000+Math.random()*4000;bhStart();K.prompt=bg_('dance');flash(bg_('dance'),'#ffd23f');speak(L==='hi'?'नाचो!':'Dance!','Dance!')}
+  if(K.ph==='start'&&t>K.until){K.ph='dance';K.until=t+5000+Math.random()*4000;bhPlay();K.prompt=bg_('dance');flash(bg_('dance'),'#ffd23f');speak(L==='hi'?'नाचो!':'Dance!','Dance!')}
   else if(K.ph==='dance'){
     if(K.energy>8){const pts=Math.min(60,K.energy)*dt/1000*(up?2:1)*.5;K.acc=(K.acc||0)+pts;if(K.acc>=1){const n=Math.floor(K.acc);K.acc-=n;cur.count+=n;$('#count').textContent=cur.count}}
     if(t>K.shout&&K.energy>20){K.shout=t+5000+Math.random()*3000;const s=BH_SHOUT[Math.floor(Math.random()*BH_SHOUT.length)];flash(s[0],'#ff5fa2');speak(L==='hi'?s[1]:s[0],s[0])}
-    if(t>K.until){K.ph='freeze';K.fs=t;K.until=t+4200;K.still=0;K.prog=0;bhStop(true);K.prompt=bg_('freeze');flash(bg_('freeze'),'#7ee0ff',true);speak(L==='hi'?'फ़्रीज़!':'Freeze!','Freeze!')}}
+    if(t>K.until){K.ph='freeze';K.fs=t;K.until=t+4200;K.still=0;K.prog=0;bhPause(true);K.prompt=bg_('freeze');flash(bg_('freeze'),'#7ee0ff',true);speak(L==='hi'?'फ़्रीज़!':'Freeze!','Freeze!')}}
   else if(K.ph==='freeze'){
     if(t-K.fs>650){if(K.energy<7)K.still+=dt;else{K.still=Math.max(0,K.still-dt);if(!K.warn&&K.energy>14){K.warn=1;flash(bg_('moved'),'#ff8a8a')}}}
     K.prog=Math.min(1,K.still/1800);
@@ -1824,7 +1844,7 @@ function drawBhangra(t){
     ctx.strokeStyle='#b6f23a';ctx.lineWidth=16*DPR;ctx.beginPath();ctx.arc(W/2,H*.55,U*.12,-Math.PI/2,-Math.PI/2+6.283*K.prog);ctx.stroke();
     ctx.fillStyle='#fff';ctx.font=`800 ${Math.round(U*.11)}px 'Baloo 2',sans-serif`;ctx.textAlign='center';ctx.shadowColor='#0aa';ctx.shadowBlur=20;ctx.fillText('FREEZE!',W/2,H*.32);ctx.shadowBlur=0;return}
   // stage lights
-  const beat=BHM.on?((BHM.step%4)===0?1:.4):0,cols=['255,90,54','255,210,63','182,242,58','56,200,255','255,95,162','155,93,229'];
+  const beat=BHM.on?((BHM.step%4)===0?1:.4):(BHSEL.kind!=='dhol'&&!BHA.paused?((t%577)<120?1:.4):0),cols=['255,90,54','255,210,63','182,242,58','56,200,255','255,95,162','155,93,229'];
   for(let i=0;i<4;i++){const a=t/900+i*1.6,x=W*(.5+.45*Math.sin(a)),c=cols[(i+Math.floor(t/600))%cols.length];const g=ctx.createRadialGradient(x,H*.1,0,x,H*.5,H*.7);g.addColorStop(0,`rgba(${c},${.25+.15*beat})`);g.addColorStop(1,`rgba(${c},0)`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
   // bunting (colourful triangle flags)
   const n=Math.ceil(W/(40*DPR));for(let i=0;i<n;i++){const x=i*40*DPR,y=10*DPR+Math.sin(i*.5)*6*DPR+(i%2?4:0)*DPR;ctx.fillStyle=`rgb(${cols[i%cols.length]})`;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+36*DPR,y);ctx.lineTo(x+18*DPR,y+34*DPR);ctx.fill()}
@@ -2391,6 +2411,7 @@ function loop(t){
     if(isB)drawBeat(t);
     if(isK)drawKeepy(t);
     if(isBh&&state==='play')drawBhangra(t);
+    if(isBh&&state==='play'&&BHSEL.kind!=='dhol'){ctx.fillStyle='rgba(255,255,255,.85)';ctx.font=`700 ${Math.round(Math.min(W,H)*.03)}px 'Baloo 2',sans-serif`;ctx.textAlign='left';ctx.fillText('♪ '+BHSEL.name.slice(0,40),24*DPR,H*.3)}
     for(const f of cur.fruits)drawFruit(f,t);
     cur.parts=cur.parts.filter(p=>(p.life-=.03)>0);
     for(const p of cur.parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.25*DPR;ctx.globalAlpha=p.life;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,6*DPR,0,7);ctx.fill()}
