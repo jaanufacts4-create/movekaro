@@ -70,6 +70,7 @@ input,select{width:min(340px,90vw);padding:14px 16px;border-radius:12px;border:2
   <button class="btn ghost" id="bPrac">PRACTICE (akele, 1 phone)</button>
   <div class="warn">⚠️ Sirf khuli, safe jagah pe khelo: ghar, ground ya park. Sadak pe ya seedhiyon ke paas bhaagte hue mat khelo. Kisi anjaan ko target mat karo.</div>
   <p id="msgLobby" class="sub"></p>
+  <a href="index.html" class="btn ghost" style="text-decoration:none;text-align:center">← MoveKaro</a>
 </section>
 
 <section id="sRoom" class="screen">
@@ -126,9 +127,52 @@ function renderWeap(){$('#weap').innerHTML=Object.entries(WEAPONS).map(([k,w])=>
 
 // ---------- sound ----------
 let AC=null;const ac=()=>{if(!AC)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(AC&&AC.state==='suspended')AC.resume();return AC};
-function shot(k){const a=ac();if(!a)return;const t=a.currentTime,len=k==='sniper'?.45:.18,b=a.createBuffer(1,a.sampleRate*len,a.sampleRate),d=b.getChannelData(0);
-  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,k==='sniper'?2:3.5);
-  const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=k==='rifle'?2600:1800;const g=a.createGain();g.gain.value=.55;s.connect(f).connect(g).connect(a.destination);s.start(t)}
+// ---- realistic procedural gun audio (no samples; layered crack + blast + boom + room echo + mechanics) ----
+let SND=null;
+function sndInit(){const a=ac();if(!a)return null;if(SND)return SND;
+  const comp=a.createDynamicsCompressor();comp.threshold.value=-14;comp.knee.value=6;comp.ratio.value=6;comp.attack.value=.001;comp.release.value=.18;
+  const mk=a.createGain();mk.gain.value=2.1;const lim=a.createDynamicsCompressor();lim.threshold.value=-1.5;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.0005;lim.release.value=.08;
+  const master=a.createGain();master.gain.value=1.3;master.connect(comp).connect(mk).connect(lim).connect(a.destination);
+  const nb=a.createBuffer(1,a.sampleRate*2,a.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  // outdoor-ish impulse: early slap off walls + diffuse decay
+  const irLen=a.sampleRate*1.6,ir=a.createBuffer(2,irLen,a.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);
+    for(let i=0;i<irLen;i++){const tt=i/a.sampleRate;d[i]=(Math.random()*2-1)*Math.pow(1-i/irLen,3.2)*.55}
+    for(const [dl,g] of [[.045,.5],[.11,.38],[.19,.22],[.33,.12]]){const s=Math.floor((dl+c*.007)*a.sampleRate);for(let k=0;k<400;k++)d[s+k]+=(Math.random()*2-1)*g*(1-k/400)}}
+  const rev=a.createConvolver();rev.buffer=ir;const wet=a.createGain();wet.gain.value=1;rev.connect(wet).connect(master);
+  const curve=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/512-1;curve[i]=Math.tanh(x*4)}
+  SND={a,master,rev,nb,curve};return SND}
+function nsrc(S,t,dur,off){const s=S.a.createBufferSource();s.buffer=S.nb;s.start(t,off??Math.random()*1.5,dur+.05);return s}
+function env(S,t,peak,att,dec,curve){const g=S.a.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+att+dec);return g}
+function filt(S,type,f,q){const b=S.a.createBiquadFilter();b.type=type;b.frequency.value=f;if(q)b.Q.value=q;return b}
+function click(S,t,f,vol,dur=.004){const n=nsrc(S,t,dur+.01),b=filt(S,'bandpass',f,3),g=env(S,t,vol,.0005,dur);n.connect(b).connect(g).connect(S.master)}
+function ping(S,t,f,vol,dur){for(const m of[1,1.51,2.2]){const o=S.a.createOscillator();o.type='sine';o.frequency.value=f*m;const g=env(S,t,vol/m,.001,dur/m);o.connect(g).connect(S.master);o.start(t);o.stop(t+dur+.05)}}
+const GP={pistol:{crack:1,cHP:2600,body:1500,bodyQ:.8,bDec:.16,boomF:160,boomE:48,boomDec:.2,boomV:1.1,wet:.32,tail:.22},
+ rifle:{crack:1.15,cHP:3000,body:1900,bodyQ:.7,bDec:.11,boomF:190,boomE:55,boomDec:.14,boomV:1,wet:.24,tail:.16},
+ sniper:{crack:1.3,cHP:2000,body:900,bodyQ:.6,bDec:.42,boomF:110,boomE:28,boomDec:.55,boomV:1.4,wet:.6,tail:.7}};
+function shot(k){const S=sndInit();if(!S)return;const a=S.a,t=a.currentTime+.002,p=GP[k]||GP.pistol,r=1+(Math.random()*2-1)*.06;
+  // 1. supersonic crack / muzzle transient
+  {const n=nsrc(S,t,.012),hp=filt(S,'highpass',p.cHP*r),g=env(S,t,p.crack,.0004,.012);n.connect(hp).connect(g).connect(S.master)}
+  // 2. blast body: shaped, distorted band of noise
+  {const n=nsrc(S,t,p.bDec+.05),bp=filt(S,'bandpass',p.body*r,p.bodyQ),sh=a.createWaveShaper();sh.curve=S.curve;const g=env(S,t,1.5,.0015,p.bDec),lp=filt(S,'lowpass',6000);
+   n.connect(bp).connect(sh).connect(lp).connect(g);g.connect(S.master);const send=a.createGain();send.gain.value=p.wet;g.connect(send).connect(S.rev)}
+  // 3. low boom (pressure wave): pitch-dropping sine through saturation
+  {const o=a.createOscillator();o.type='sine';o.frequency.setValueAtTime(p.boomF*r,t);o.frequency.exponentialRampToValueAtTime(p.boomE,t+p.boomDec);const sh=a.createWaveShaper();sh.curve=S.curve;
+   const g=env(S,t,p.boomV,.002,p.boomDec);o.connect(sh).connect(g).connect(S.master);const send=a.createGain();send.gain.value=p.wet*.6;g.connect(send).connect(S.rev);o.start(t);o.stop(t+p.boomDec+.1)}
+  // 4. low rumble tail
+  {const n=nsrc(S,t,p.tail+.1),lp=filt(S,'lowpass',420),g=env(S,t+.01,.8,.01,p.tail);n.connect(lp).connect(g).connect(S.master)}
+  // 5. mechanics
+  if(k==='pistol'){click(S,t+.045,3800,.35);click(S,t+.07,2600,.3,.006);if(Math.random()<.8)ping(S,t+.38+Math.random()*.12,4300+Math.random()*600,.06,.12)}
+  else if(k==='rifle'){click(S,t+.035,3200,.22);if(Math.random()<.35)ping(S,t+.4+Math.random()*.2,4600+Math.random()*500,.05,.1)}
+  else{click(S,t+.55,1800,.5,.01);click(S,t+.68,2400,.45,.008);click(S,t+.86,1600,.5,.012);click(S,t+.98,2800,.4,.006);ping(S,t+1.1,3900,.06,.14)}}
+function sndReload(k,dur){const S=sndInit();if(!S)return;const t=S.a.currentTime,d=dur/1000;
+  click(S,t+.05,1400,.5,.01);// mag release
+  {const n=nsrc(S,t+.08,.18),bp=filt(S,'bandpass',900,1.2),g=env(S,t+.08,.18,.02,.16);n.connect(bp).connect(g).connect(S.master)}// mag slide out
+  {const n=nsrc(S,t+d*.5,.08),bp=filt(S,'bandpass',600,1),g=env(S,t+d*.5,.4,.002,.07);n.connect(bp).connect(g).connect(S.master);click(S,t+d*.5+.01,2200,.45,.006)}// mag in
+  {const n=nsrc(S,t+d*.8,.14),bp=filt(S,'bandpass',k==='sniper'?1400:2000,1.5),g=env(S,t+d*.8,.3,.01,.12);n.connect(bp).connect(g).connect(S.master);click(S,t+d*.8+.12,3200,.5,.006)}}// slide/bolt rack
+function sndDry(){const S=sndInit();if(!S)return;click(S,S.a.currentTime,3000,.5,.005)}
+function sndHit(head){const S=sndInit();if(!S)return;const t=S.a.currentTime+.05;ping(S,t,head?2600:1900,head?.22:.14,head?.18:.09);if(head)ping(S,t+.06,3400,.12,.12)}
+function sndHurt(){const S=sndInit();if(!S)return;const t=S.a.currentTime;const o=S.a.createOscillator();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(40,t+.25);const g=env(S,t,.9,.003,.25);o.connect(g).connect(S.master);o.start(t);o.stop(t+.3);
+  const n=nsrc(S,t,.2),lp=filt(S,'lowpass',900),g2=env(S,t,.5,.002,.18);n.connect(lp).connect(g2).connect(S.master)}
 function tone(fr,dur=.08,type='square',vol=.12){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=fr;g.gain.setValueAtTime(vol,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+dur);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+dur)}
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-IN';u.rate=1.05;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
@@ -185,17 +229,17 @@ bind($('#bAim'),()=>{if(!G)return;G.aim=!G.aim;$('#bAim').classList.toggle('on',
 bind($('#bRel'),()=>startReload(performance.now()));
 addEventListener('keydown',e=>{if(!G)return;if(e.key===' '||e.key==='f'){G.fire=true;tryShoot(performance.now())}if(e.key==='r')startReload(performance.now());if(e.key==='a')$('#bAim').dispatchEvent(new PointerEvent('pointerdown'))});
 addEventListener('keyup',e=>{if(G&&(e.key===' '||e.key==='f'))G.fire=false});
-function startReload(t){if(!G||G.phase!=='play'||G.reloadUntil>t||G.ammo===G.w.mag)return;G.reloadUntil=t+G.w.reload;tone(300,.06);setTimeout(()=>tone(500,.06),G.w.reload*.6)}
+function startReload(t){if(!G||G.phase!=='play'||G.reloadUntil>t||G.ammo===G.w.mag)return;G.reloadUntil=t+G.w.reload;sndReload(G.wk,G.w.reload)}
 function tryShoot(t){if(!G||G.phase!=='play'||G.over)return;const w=G.w;if(t<G.reloadUntil)return;if(t-G.lastShot<w.rate)return;
-  if(G.ammo<=0){tone(120,.05);startReload(t);return}
+  if(G.ammo<=0){sndDry();startReload(t);return}
   G.lastShot=t;G.ammo--;G.shots++;shot(G.wk);G.flash=t;vib(15);const gun=$('#gun');gun.style.transform='translateY(6%) rotate(-4deg)';setTimeout(()=>gun.style.transform='',70);
   const sp=(G.aim?(w.aimSpread??w.spread*.35):w.spread)*Math.min(W,H),c={x:W/2+(Math.random()*2-1)*sp,y:H/2+(Math.random()*2-1)*sp};
   // crosshair is in the centre of the *screen*; when zoomed (AIM) the stage is scaled about centre so the centre point is unchanged.
   let best=null;for(const lm of LMS){const h=hitTest(lm,c);if(h&&(!best||h.part==='head'))best=h}
   if(best){const dmg=Math.round(w.dmg*(best.part==='head'?w.head:MULT[best.part]));G.hits++;G.dmgDone+=dmg;G.marks.push({x:c.x,y:c.y,t,head:best.part==='head'});G.pops.push({x:c.x,y:c.y-30*DPR,t,txt:(best.part==='head'?'💥 ':'')+dmg,head:best.part==='head'});
-    tone(best.part==='head'?1500:1100,.05,'square',.1);if(!practice){NET&&NET.send({t:'hit',dmg,part:best.part});G.enHp=Math.max(0,G.enHp-dmg)}else G.enHp=Math.max(0,G.enHp-dmg)}
+    sndHit(best.part==='head');if(!practice){NET&&NET.send({t:'hit',dmg,part:best.part});G.enHp=Math.max(0,G.enHp-dmg)}else G.enHp=Math.max(0,G.enHp-dmg)}
   if(G.ammo===0)startReload(t)}
-function takeHit(dmg,part){if(!G||G.over||G.phase!=='play')return;G.hp=Math.max(0,G.hp-dmg);G.lastHurt=performance.now();G.hurtFlash=performance.now();vib(part==='head'?[80,40,80]:60);tone(90,.15,'sawtooth',.18);
+function takeHit(dmg,part){if(!G||G.over||G.phase!=='play')return;G.hp=Math.max(0,G.hp-dmg);G.lastHurt=performance.now();G.hurtFlash=performance.now();vib(part==='head'?[80,40,80]:60);sndHurt();
   NET&&NET.send({t:'hp',hp:G.hp});if(G.hp<=0){G.over=true;NET&&NET.send({t:'dead'});endMatch('lose')}}
 
 // ---------- HUD ----------
