@@ -48,15 +48,17 @@ h1 b{color:var(--acc)}
 .err{color:#ff8a8a;min-height:1.2em}
 .lgWrap{width:min(1080px,100%);margin:0 auto;display:flex;flex-direction:column;gap:22px;min-height:100%}
 .lgTop{display:flex;justify-content:space-between;align-items:center;gap:12px}.lgLogo{font:800 30px 'Baloo 2',system-ui;letter-spacing:.01em}.lgLogo b{color:var(--orange,#ff5a36)}
-.lgGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;flex:1}
+.lgGrid{display:grid;grid-template-columns:1.05fr minmax(220px,.62fr) .85fr;grid-template-areas:'hero demo card';gap:28px;align-items:center;flex:1}.lgHero{grid-area:hero}.lgCard{grid-area:card}.lgDemo{grid-area:demo}
+.lgDemo{display:flex;flex-direction:column;align-items:center;gap:8px}.lgDemoT{margin:0;font-weight:800;color:var(--lime,#b6f23a);text-align:center}.demoBox{position:relative;width:100%;max-width:300px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:3px solid var(--line);background:#000;box-shadow:0 10px 40px rgba(0,0,0,.5)}.demoBox video{width:100%;height:100%;object-fit:cover;display:block}
+.demoSnd{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(10,12,35,.85);color:#fff;border:2px solid var(--lime,#b6f23a);border-radius:999px;padding:7px 14px;font:700 14px system-ui;cursor:pointer;white-space:nowrap}.lgWatch{display:none;color:var(--lime,#b6f23a);font-weight:800;text-decoration:none}
 .lgHero{display:flex;flex-direction:column;gap:12px;text-align:left}.lgHero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0}.lgSub{color:var(--muted);font-size:18px;margin:0;max-width:520px}
-.lgPts{list-style:none;padding:0;margin:4px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:16px}.lgNew{margin:6px 0 0;font-weight:700}
+.lgPts{list-style:none;padding:0;margin:4px 0;display:grid;grid-template-columns:1fr;gap:8px 16px;font-size:16px}.lgNew{margin:6px 0 0;font-weight:700}
 .lgCta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.lgCta #trialBox:empty{display:none}
 .lgCard{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;text-align:left}.lgCard h2{margin:0}.lgCard .err{text-align:center}
 .lgFoot{display:flex;flex-direction:column;align-items:center;gap:6px;padding-bottom:8px}
 .helpMini{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;align-items:center;font-size:14px;color:var(--muted)}.helpMini a{color:#cfe3ff;text-decoration:none;font-weight:700}.helpMini a:hover{text-decoration:underline}
 #login .lgWrap{min-height:calc(100vh - 48px);justify-content:center}
-@media(max-width:820px){#login .lgWrap{min-height:0;justify-content:flex-start}.lgGrid{grid-template-columns:1fr;gap:18px}.lgHero{text-align:center;align-items:center;gap:10px}.lgHero h1{font-size:30px}.lgSub{font-size:16px}.lgPts{display:none}.lgCta{justify-content:center}.lgLogo{font-size:26px}}
+@media(max-width:820px){#login .lgWrap{min-height:0;justify-content:flex-start}.lgGrid{grid-template-columns:1fr;grid-template-areas:'hero' 'card' 'demo';gap:18px}.lgWatch{display:inline-block}.demoBox{max-width:330px}.lgHero{text-align:center;align-items:center;gap:10px}.lgHero h1{font-size:30px}.lgSub{font-size:16px}.lgPts{display:none}.lgCta{justify-content:center}.lgLogo{font-size:26px}}
 .helpB{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;width:min(520px,100%)}.helpB p{margin:0;color:var(--muted);font-size:15px}.helpB.hot{border-color:#ffd23f;background:#2a230c}.btn.wa{background:#25d366;color:#05210f}
 .btn.green{background:linear-gradient(90deg,#b6f23a,#3cf28f);color:#0b1a05}.note{background:#14260f;border:2px solid var(--lime);border-radius:14px;padding:10px 14px;font-weight:700;text-align:center}.btn.big{font-size:20px;padding:16px 26px}.btn.demoPill{background:linear-gradient(90deg,#ffd23f,#ff9f1c);color:#1d1206}
 .gSteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;width:100%}
@@ -1324,23 +1326,33 @@ function shCoin(S,c){cur.count++;$('#count').textContent=cur.count;const n=cur.c
 function shInput(S,t,dt){
   const R=S.R,s=sense(R,t,dt);let walk=0,back=false,stop=false,jump=false;
   if(lm&&B){
-    const kd=(lm[25].y-lm[26].y)/B.torso,a=Math.min(1,dt/60);S.kd=S.kd==null?kd:S.kd+(kd-S.kd)*a;
-    if(S.kdp!=null){const v=Math.abs(S.kd-S.kdp)*1000/Math.max(8,dt),b=Math.min(1,dt/150);S.wv=(S.wv||0)*(1-b)+Math.min(12,v)*b}
-    S.kdp=S.kd;
+    // walking = legs moving in turns (knees OR ankles, whichever the camera sees), or arms pumping in turns while the body bounces.
+    // Jumping (both legs together) and waving (no bounce) do not walk.
+    const T=B.torso||.25,vis=i=>lm[i].visibility==null?1:lm[i].visibility,ms=Math.max(8,dt),k=Math.min(1,dt/70);
+    const sig={kn:(lm[25].y-lm[26].y)/T,an:(lm[27].y-lm[28].y)/T,wr:(lm[15].y-lm[16].y)/T,hp:((lm[23].y+lm[24].y)/2)/T,sh:((lm[11].y+lm[12].y)/2)/T};
+    S.sm=S.sm||{};S.pv=S.pv||{};const vel={};
+    for(const key in sig){const p=S.sm[key]==null?sig[key]:S.sm[key]+(sig[key]-S.sm[key])*k;vel[key]=S.pv[key]==null?0:Math.min(10,Math.abs(p-S.pv[key])*1000/ms);S.pv[key]=p;S.sm[key]=p}
+    const vk=Math.min(vis(25),vis(26)),va=Math.min(vis(27),vis(28)),vw=Math.min(vis(15),vis(16));
+    const leg=Math.max(vk>.35?vel.kn:0,va>.35?vel.an*1.2:0),bounce=Math.max(vel.hp,vel.sh),arm=vw>.4?vel.wr:0;
+    const raw=leg+.6*Math.min(arm,bounce*4),b=Math.min(1,dt/(raw>(S.wv||0)?200:80));S.wv=(S.wv||0)*(1-b)+raw*b;
+    // adaptive floor: learns this camera's jitter while the player stands still
+    S.floor=S.floor==null?.25:(S.wv<S.floor?S.floor+(S.wv-S.floor)*.05:S.walking?S.floor:S.floor+(Math.min(S.wv,1)-S.floor)*.004);
+    const on=S.floor+.45,off=S.floor+.25;
+    if(S.wv>on)S.walking=true,S.lastMove=t;else if(S.wv>off&&S.walking)S.lastMove=t;
+    if(t-(S.lastMove||-9e3)>200)S.walking=false;
     const m=M();stop=m.up;back=!stop&&(m.nx-B.cx)<-.09;
     const hy=m.hipY,ha=Math.min(1,dt/35);S.hy=S.hy==null?hy:S.hy+(hy-S.hy)*ha;
     S.hv=S.hyp!=null?(S.hyp-S.hy)*1000/Math.max(8,dt)/B.torso:0;S.hyp=S.hy;
     const lift=(B.hipY-S.hy)/B.torso;
     if(!S.inAir&&lift>.06&&S.hv>1.1&&!s.duck){S.inAir=true;jump=true}else if(S.inAir&&lift<.03)S.inAir=false;
-  }else{S.wv=(S.wv||0)*.9;S.kdp=null;S.hyp=null}
-  if((S.wv||0)>1.3)S.lastMove=t;
-  const moving=t-(S.lastMove||-9e3)<200;walk=moving?.5+.5*Math.max(0,Math.min(1,((S.wv||0)-1.3)/4)):0;
+  }else{S.wv=(S.wv||0)*.9;S.pv={};S.walking=false;S.hyp=null}
+  walk=S.walking?.55+.45*Math.max(0,Math.min(1,((S.wv||0)-(S.floor||.25)-.45)/2.5)):0;
   if(KEYS.has('ArrowRight')||KEYS.has('d'))walk=1;
   if(KEYS.has('ArrowLeft')||KEYS.has('a'))back=true;
   if(KJUMP){jump=true;KJUMP=false}
   let I=stop?0:back?-.6:walk;if(t<S.ready)I=0;
   if(stop&&t-S.stopSaid>4000){S.stopSaid=t;shFlash('✋ '+sht('stop'),'#fff')}
-  progress=Math.min(1,(S.wv||0)/6);
+  progress=Math.min(1,(S.wv||0)/4);
   return{I,jump:jump&&t>=S.ready-300,duck:s.duck||KEYS.has('ArrowDown')}}
 UPD.shadow=function(t,el,dt){
   const S=cur.sh||(cur.sh=shInit(cur.lv,t));
@@ -2441,8 +2453,8 @@ async function cloudBoot(){
   show('login');renderLogin();
   try{await sbLoad();const{data:{session}}=await sb.auth.getSession();if(session)await afterLogin()}catch(e){$('#loginErr').textContent=String(e.message||e)}
 }
-const LGT={en:{h:'Exercise that feels like a game',p:'Camera games for kids and families. No gadgets needed: just a phone, tablet or laptop.',pts:['🎮 {n} motion games','📚 Padhai Zone: maths, spelling, GK','📺 Play on the big TV screen','🔒 Camera video never leaves your device'],have:'Already have an account?',newU:'New here?'},
- hi:{h:'Aisi exercise jo game jaisi lage',p:'Bachon aur family ke liye camera games. Koi gadget nahi chahiye: bas phone, tablet ya laptop.',pts:['🎮 {n} motion games','📚 Padhai Zone: maths, spelling, GK','📺 Badi TV screen pe khelo','🔒 Camera ki video device se bahar nahi jaati'],have:'Pehle se account hai?',newU:'Naye ho?'}};
+const LGT={en:{h:'Exercise that feels like a game',p:'Camera games for kids and families. No gadgets needed: just a phone, tablet or laptop.',pts:['🎮 {n} motion games','📚 Padhai Zone: maths, spelling, GK','📺 Play on the big TV screen','🔒 Camera video never leaves your device'],have:'Already have an account?',newU:'New here?',demo:'See MoveKaro in action',watch:'Watch demo',snd:'Tap for sound',mute:'Mute'},
+ hi:{h:'Aisi exercise jo game jaisi lage',p:'Bachon aur family ke liye camera games. Koi gadget nahi chahiye: bas phone, tablet ya laptop.',pts:['🎮 {n} motion games','📚 Padhai Zone: maths, spelling, GK','📺 Badi TV screen pe khelo','🔒 Camera ki video device se bahar nahi jaati'],have:'Pehle se account hai?',newU:'Naye ho?',demo:'MoveKaro khelte hue dekho',watch:'Demo dekho',snd:'Awaaz ke liye tap karo',mute:'Awaaz band'}};
 function renderLogin(msg){const T=LGT[L],n=Object.values(MODES).filter(m=>!m.hidden).length,pend=msg&&msg===ct('pending');
   $('#loginBody').innerHTML=`<div class="lgWrap">
   <header class="lgTop"><div class="lgLogo">Move<b>Karo</b></div><div class="seg" id="lgLang"><button data-ll="en" class="${L==='en'?'on':''}">English</button><button data-ll="hi" class="${L==='hi'?'on':''}">Hinglish</button></div></header>
@@ -2450,7 +2462,10 @@ function renderLogin(msg){const T=LGT[L],n=Object.values(MODES).filter(m=>!m.hid
    <section class="lgHero"><h1>${esc(T.h)}</h1><p class="lgSub">${esc(T.p)}</p>
     <ul class="lgPts">${T.pts.map(x=>`<li>${esc(x.replace('{n}',n))}</li>`).join('')}</ul>
     <p class="lgNew">${esc(T.newU)} ${esc(ct('noAcc').replace(/^(New here\?|Naye ho\?)\s*/,''))}</p>
-    <div class="lgCta"><div id="trialBox"></div><button class="btn ghost" id="lgBuy">🛒 ${esc(bil('buy'))}</button></div></section>
+    <div class="lgCta"><div id="trialBox"></div><button class="btn ghost" id="lgBuy">🛒 ${esc(bil('buy'))}</button></div>
+    <a href="#lgDemo" class="lgWatch" id="lgWatch">▶ ${esc(T.watch)}</a></section>
+   <section class="lgDemo" id="lgDemo"><p class="lgDemoT">▶ ${esc(T.demo)}</p><div class="demoBox"><video id="demoV" src="demo.mp4" poster="demo.jpg" muted loop playsinline preload="metadata"></video>
+    <button class="demoSnd" id="demoSnd">🔇 ${esc(T.snd)}</button></div></section>
    <section class="lgCard"><h2>${esc(ct('login'))}</h2><p class="muted small">${esc(T.have)}</p>
     <form id="loginF" class="loginF"><label><span>${esc(ct('mobile'))}</span><input id="lgM" type="text" inputmode="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80" required></label>
     <label><span>${esc(ct('pass'))}</span><input id="lgP" type="password" autocomplete="current-password" maxlength="32" required></label>
@@ -2458,6 +2473,10 @@ function renderLogin(msg){const T=LGT[L],n=Object.values(MODES).filter(m=>!m.hid
   </div>
   <footer class="lgFoot"><div id="helpBox"></div>${PWR}</footer></div>`;
   if(pend)fillHelp('#lgPend','pending',lastMob);
+  {const v=$('#demoV'),sb=$('#demoSnd');const play=()=>{try{const p=v.play();p&&p.catch(()=>{})}catch(e){}};
+   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting)play();else v.pause()}},{threshold:.35});io.observe(v)}else play();
+   sb.onclick=()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=v.currentTime;play()}sb.textContent=v.muted?'🔇 '+T.snd:'🔊 '+T.mute};
+   $('#lgWatch').onclick=e=>{e.preventDefault();$('#lgDemo').scrollIntoView({behavior:'smooth',block:'center'});play()}}
   trialButton();fillHelpMini('#helpBox');
   $('#lgBuy').onclick=()=>openBuy($('#lgM').value.replace(/\D/g,'').length>=10?$('#lgM').value:'',false);
   for(const b of document.querySelectorAll('[data-ll]'))b.onclick=()=>{L=b.dataset.ll;store.set('lang',L);applyLang();renderLogin(msg)};
