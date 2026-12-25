@@ -22,6 +22,7 @@ input,select{width:min(340px,90vw);padding:14px 16px;border-radius:12px;border:2
 .warn{background:#2a1608;border:1px solid #ff9b3a;color:#ffd2a1;border-radius:12px;padding:10px 14px;font-size:13px;max-width:520px;text-align:center}
 #code{font-size:46px;font-weight:900;letter-spacing:.3em;color:#b6ff3a}
 #msgL{min-height:20px;color:#ff8a8a;text-align:center}
+.pwr{font-size:12px;opacity:.7;text-align:center}.pwr b{color:#cfe3ff}
 /* game */
 #game{position:fixed;inset:0;display:none;background:#000}
 #game.on{display:block}
@@ -58,6 +59,8 @@ input,select{width:min(340px,90vw);padding:14px 16px;border-radius:12px;border:2
   <input id="lgM" inputmode="tel" placeholder="Mobile number" maxlength="14">
   <input id="lgP" type="password" placeholder="Password" maxlength="32" autocomplete="current-password">
   <button class="btn" id="lgGo">LOGIN</button><p id="msgL"></p>
+  <a href="index.html" class="btn ghost" style="text-decoration:none;text-align:center">🛒 Plan khareedo / Buy plan</a>
+  <p class="pwr">Powered by <b>Smart Office Automations</b></p>
 </section>
 
 <section id="sLobby" class="screen">
@@ -68,9 +71,10 @@ input,select{width:min(340px,90vw);padding:14px 16px;border-radius:12px;border:2
   <div class="row"><button class="btn green" id="bCreate">ROOM BANAO</button></div>
   <div class="row"><input id="jc" inputmode="numeric" maxlength="4" placeholder="Room code (4 digit)" style="width:min(200px,50vw)"><button class="btn" id="bJoin" style="min-width:120px">JOIN</button></div>
   <button class="btn ghost" id="bPrac">PRACTICE (akele, 1 phone)</button>
-  <div class="warn">⚠️ Sirf khuli, safe jagah pe khelo: ghar, ground ya park. Sadak pe ya seedhiyon ke paas bhaagte hue mat khelo. Kisi anjaan ko target mat karo.</div>
+  <div class="warn">⚠️ Sirf khuli, safe jagah pe khelo: ghar, ground ya park. Sadak pe ya seedhiyon ke paas bhaagte hue mat khelo. Kisi anjaan ko target mat karo.<br>⚡ Game mein flash/chamakti light hai: mirgi (epilepsy) ya dil/saans ki bimari ho toh pehle doctor se poochein. Chakkar aaye toh turant rok dein.</div>
   <p id="msgLobby" class="sub"></p>
   <a href="index.html" class="btn ghost" style="text-decoration:none;text-align:center">← MoveKaro</a>
+  <p class="pwr">Powered by <b>Smart Office Automations</b></p>
 </section>
 
 <section id="sRoom" class="screen">
@@ -317,8 +321,11 @@ $('#bQuit').onclick=()=>{if(G&&!G.over){NET&&NET.send({t:'quit'});G.over=true;G.
 $('#bAgain').onclick=()=>{if(practice){$('#bPrac').onclick();return}$('#bStart').onclick()};
 $('#bHome').onclick=()=>{NET&&NET.close();NET=null;show('sLobby')};
 // login
-$('#lgGo').onclick=async()=>{$('#msgL').textContent='';try{await sbLoad();const{error}=await sb.auth.signInWithPassword({email:toEmail($('#lgM').value),password:$('#lgP').value});if(error)throw error;lobby()}catch(e){$('#msgL').textContent='Login nahi hua: mobile/password check karo'}};
+$('#lgGo').onclick=async()=>{$('#msgL').textContent='';try{await sbLoad();const{error}=await sb.auth.signInWithPassword({email:toEmail($('#lgM').value),password:$('#lgP').value});if(error)throw error;await planGate()}catch(e){$('#msgL').textContent='Login nahi hua: mobile/password check karo'}};
+async function planGate(){const{data}=await sb.rpc('my_status');const r=Array.isArray(data)?data[0]:data;
+  const bad=!r?'Account nahi mila':r.plan_status==='pending'?'Payment check ho raha hai / Payment is being checked':!r.active?'Account band hai / Account is off':(r.expires_at&&new Date(r.expires_at)<new Date())?'Plan khatam / Plan expired: MoveKaro mein Renew karo':null;
+  if(bad){await sb.auth.signOut({scope:'local'});show('sLogin');$('#msgL').textContent=bad;return}lobby()}
 function lobby(){$('#nm').value=store.get('name','');renderWeap();show('sLobby')}
-async function boot(){if(LOCAL){lobby();return}try{await sbLoad();const{data}=await sb.auth.getSession();if(data&&data.session)lobby();else show('sLogin')}catch(e){show('sLogin');$('#msgL').textContent='Internet check karo'}}
+async function boot(){if(LOCAL){lobby();return}try{await sbLoad();const{data}=await sb.auth.getSession();if(data&&data.session)await planGate();else show('sLogin')}catch(e){show('sLogin');$('#msgL').textContent='Internet check karo'}}
 boot();
 </script></body></html>
