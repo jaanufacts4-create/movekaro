@@ -11,7 +11,7 @@
 *{box-sizing:border-box;margin:0;min-width:0}
 html,body{height:100%;background:var(--bg);color:var(--ink);font-family:'Baloo 2',system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
 canvas#cv{position:fixed;inset:0;width:100%;height:100%}
-video{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
+#vid{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
 .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;padding:28px 20px;text-align:center;overflow-y:auto;background:radial-gradient(1200px 600px at 50% -10%,#28306b 0%,var(--bg) 60%)}
 .screen.mid{justify-content:center}
 .screen.on{display:flex}
@@ -49,7 +49,7 @@ h1 b{color:var(--acc)}
 .lgWrap{width:min(1080px,100%);margin:0 auto;display:flex;flex-direction:column;gap:22px;min-height:100%}
 .lgTop{display:flex;justify-content:space-between;align-items:center;gap:12px}.lgLogo{font:800 30px 'Baloo 2',system-ui;letter-spacing:.01em}.lgLogo b{color:var(--orange,#ff5a36)}
 .lgGrid{display:grid;grid-template-columns:1.05fr minmax(220px,.62fr) .85fr;grid-template-areas:'hero demo card';gap:28px;align-items:center;flex:1}.lgHero{grid-area:hero}.lgCard{grid-area:card}.lgDemo{grid-area:demo}
-.lgDemo{display:flex;flex-direction:column;align-items:center;gap:8px}.lgDemoT{margin:0;font-weight:800;color:var(--lime,#b6f23a);text-align:center}.demoBox{position:relative;width:100%;max-width:300px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:3px solid var(--line);background:#000;box-shadow:0 10px 40px rgba(0,0,0,.5)}.demoBox video{width:100%;height:100%;object-fit:cover;display:block}
+.lgDemo{display:flex;flex-direction:column;align-items:center;gap:8px}.lgDemoT{margin:0;font-weight:800;color:var(--lime,#b6f23a);text-align:center}.demoBox{position:relative;width:100%;max-width:300px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:3px solid var(--line);background:#000;box-shadow:0 10px 40px rgba(0,0,0,.5)}.demoBox video{position:static;opacity:1;pointer-events:auto;width:100%;height:100%;object-fit:cover;display:block}
 .demoSnd{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(10,12,35,.85);color:#fff;border:2px solid var(--lime,#b6f23a);border-radius:999px;padding:7px 14px;font:700 14px system-ui;cursor:pointer;white-space:nowrap}.lgWatch{display:none;color:var(--lime,#b6f23a);font-weight:800;text-decoration:none}
 .lgHero{display:flex;flex-direction:column;gap:12px;text-align:left}.lgHero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0}.lgSub{color:var(--muted);font-size:18px;margin:0;max-width:520px}
 .lgPts{list-style:none;padding:0;margin:4px 0;display:grid;grid-template-columns:1fr;gap:8px 16px;font-size:16px}.lgNew{margin:6px 0 0;font-weight:700}
