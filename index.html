@@ -46,6 +46,7 @@ h1 b{color:var(--acc)}
 #songBody h2{font-size:32px}
 .loginF{display:flex;flex-direction:column;gap:12px;width:100%}.loginF label{flex-direction:column;align-items:stretch;gap:4px}.loginF input{width:100%;font-size:20px}
 .err{color:#ff8a8a;min-height:1.2em}
+.helpB{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;width:min(520px,100%)}.helpB p{margin:0;color:var(--muted);font-size:15px}.helpB.hot{border-color:#ffd23f;background:#2a230c}.btn.wa{background:#25d366;color:#05210f}
 .btn.green{background:linear-gradient(90deg,#b6f23a,#3cf28f);color:#0b1a05}.note{background:#14260f;border:2px solid var(--lime);border-radius:14px;padding:10px 14px;font-weight:700;text-align:center}.btn.big{font-size:20px;padding:16px 26px}.btn.demoPill{background:linear-gradient(90deg,#ffd23f,#ff9f1c);color:#1d1206}
 .gSteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;width:100%}
 .gStep{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left}.gStep p{margin:4px 0 0;color:var(--muted);font-size:15px;line-height:1.4}.gE{font-size:30px;line-height:1;width:42px;flex:none;text-align:center}
@@ -59,7 +60,7 @@ h1 b{color:var(--acc)}
 .plan.sel{border-color:var(--lime);background:#14260f}.plan b{font-size:18px}.plan .pr{font-size:28px;font-weight:800;color:var(--lime)}
 .buyF{display:flex;flex-direction:column;gap:10px;width:min(420px,100%)}.buyF label,.upiB label{display:flex;flex-direction:column;gap:4px;text-align:left}.buyF input,.upiB input{width:100%}
 .upiB{display:flex;flex-direction:column;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;width:min(420px,100%)}
-.qr{background:#fff;border-radius:12px;padding:6px;line-height:0;width:max-content}a.btn{text-decoration:none}.qr svg{width:200px;height:200px}
+.upiQR{background:#fff;border-radius:12px;padding:6px;line-height:0;width:max-content}a.btn{text-decoration:none}.upiQR svg{width:200px;height:200px}
 .adBox{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px}.adBox summary{cursor:pointer;list-style:none}.adBox summary h3{display:inline}
 .badge{background:#ff5a36;color:#fff;border-radius:999px;padding:0 9px;font-size:14px}.utab tr.hl td{background:rgba(255,210,63,.08)}
 .pi{width:130px}.pi.sm{width:80px}input[data-f=active]{width:22px;height:22px}.small{font-size:13px}.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:15px}
@@ -162,6 +163,7 @@ input{width:84px}
   </div>
   <p class="best" id="best"></p>
   <p class="tip" data-i="tip"></p>
+  <div id="homeHelp"></div>
   <p class="pwr">Powered by <b>Smart Office Automations</b></p>
 </section>
 
@@ -315,7 +317,7 @@ const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23
 const BODY=[11,12,23,24,25,26,27,28];
 
 const store={get(k,d){try{const v=localStorage.getItem('mk_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mk_'+k,JSON.stringify(v))}catch(e){}}};
-let L=store.get('lang','hi');
+let L=store.get('lang','en');
 // ---------- Profiles, XP, streak, daily quests, badges ----------
 const PT={
  en:{lv:'Lv',streak:'day streak',quests:"Today's quests",add:'Add player',name:'Nickname',save:'Save',play:'Play as',badges:'Badges',stats:'Totals',back:'Back',
@@ -2402,7 +2404,7 @@ const DOMAIN='movekaro.app';
 let sb=null,MEMBER=null,SID=null,statusT=null;
 const CT={
  en:{login:'Login',mobile:'Mobile number',pass:'Password',go:'Login',wrong:'Mobile number or password is wrong',expired:'Your plan has expired. Tap “Buy / Renew plan” below to renew.',pending:'Your payment is being checked. You can log in after it is approved.',blocked:'This account is turned off. Please contact us.',
-  kicked:'You were logged out because this account was opened on another device.',noAcc:'New here? Buy a plan and make your own account in 1 minute.',logout:'Logout',valid:'Valid till',admin:'Admin',online:'Play online',
+  kicked:'You were logged out because this account was opened on another device.',noAcc:'New here? Play free first, then pick a plan.',logout:'Logout',valid:'Valid till',admin:'Admin',online:'Play online',
   addUser:'Create user',name:'Name (optional)',days:'Validity',create:'Create',users:'Users',extend:'+30 days',block:'Turn off',unblock:'Turn on',reset:'New password',del:'Delete',sure:'Tap again to confirm',
   created:'User created. Send these details:',copy:'Copy',copied:'Copied',wa:'Send on WhatsApp',status:'Status',on:'On',off:'Off',exp:'Expired',last:'Last login',never:'never',back:'Back',loading:'Loading…',
   waMsg:(m,p,u,d)=>`MoveKaro login\nMobile: ${m}\nPassword: ${p}\nValid till: ${d}\nOpen: ${u}`,
@@ -2410,7 +2412,7 @@ const CT={
   pick:'Pick a game',startG:'Start',full:'This room is full',notFound:'Waiting for the host to start…',left:'Your friend left the room',you:'You',
   dur:'Time',onlineNeed:'Online play needs internet and login.',win:'You win!',lose:'Your friend wins!',tie:"It's a tie!",vs:'vs'},
  hi:{login:'Login',mobile:'Mobile number',pass:'Password',go:'Login karo',wrong:'Mobile number ya password galat hai',expired:'Aapka plan khatam ho gaya hai. Neeche “Plan khareedo / Renew” dabao.',pending:'Aapka payment check ho raha hai. Approve hone ke baad login kar paoge.',blocked:'Yeh account band hai. Sampark karein.',
-  kicked:'Yeh account doosre device pe khula, isliye yahan se logout ho gaya.',noAcc:'Naye ho? Plan khareedo aur 1 minute mein apna account banao.',logout:'Logout',valid:'Valid till',admin:'Admin',online:'Online khelo',
+  kicked:'Yeh account doosre device pe khula, isliye yahan se logout ho gaya.',noAcc:'Naye ho? Pehle free khelo, phir plan lo.',logout:'Logout',valid:'Valid till',admin:'Admin',online:'Online khelo',
   addUser:'Naya user banao',name:'Naam (optional)',days:'Validity',create:'Banao',users:'Users',extend:'+30 din',block:'Band karo',unblock:'Chalu karo',reset:'Naya password',del:'Delete',sure:'Confirm ke liye dobara dabao',
   created:'User ban gaya. Yeh details bhejo:',copy:'Copy',copied:'Copy ho gaya',wa:'WhatsApp pe bhejo',status:'Status',on:'Chalu',off:'Band',exp:'Expired',last:'Last login',never:'kabhi nahi',back:'Wapas',loading:'Load ho raha hai…',
   waMsg:(m,p,u,d)=>`MoveKaro login\nMobile: ${m}\nPassword: ${p}\nValid till: ${d}\nLink: ${u}`,
@@ -2432,9 +2434,9 @@ function renderLogin(msg){
   $('#loginBody').innerHTML=`<h1>Move<b>Karo</b></h1><p class="tag">${esc(ct('login'))}</p>
   <form id="loginF" class="loginF"><label><span>${esc(ct('mobile'))}</span><input id="lgM" type="text" inputmode="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80" required></label>
   <label><span>${esc(ct('pass'))}</span><input id="lgP" type="password" autocomplete="current-password" maxlength="32" required></label>
-  <button class="btn" type="submit">${esc(ct('go'))}</button></form><p id="loginErr" class="err">${msg?esc(msg):''}</p><p class="tip">${esc(ct('noAcc'))}</p><div id="trialBox"></div><button class="btn ghost" id="lgBuy">🛒 ${esc(bil('buy'))}</button>
+  <button class="btn" type="submit">${esc(ct('go'))}</button></form><p id="loginErr" class="err">${msg?esc(msg):''}</p><p class="tip">${esc(ct('noAcc'))}</p><div id="trialBox"></div><button class="btn ghost" id="lgBuy">🛒 ${esc(bil('buy'))}</button><div id="helpBox"></div>
   <div class="seg" id="lgLang"><button data-ll="en" class="${L==='en'?'on':''}">English</button><button data-ll="hi" class="${L==='hi'?'on':''}">Hinglish</button></div>${PWR}`;
-  trialButton();
+  trialButton();fillHelp('#helpBox',msg&&msg===ct('pending')?'pending':'login',lastMob);
   $('#lgBuy').onclick=()=>openBuy($('#lgM').value.replace(/\D/g,'').length>=10?$('#lgM').value:'',false);
   for(const b of document.querySelectorAll('[data-ll]'))b.onclick=()=>{L=b.dataset.ll;store.set('lang',L);applyLang();renderLogin(msg)};
   $('#loginF').onsubmit=async e=>{e.preventDefault();$('#loginErr').textContent=ct('loading');
@@ -2445,9 +2447,10 @@ async function afterLogin(){
   SID=Math.random().toString(36).slice(2)+Date.now().toString(36);
   const{data,error}=await sb.rpc('claim_session',{sid:SID,dev:navigator.userAgent.slice(0,120)});
   const r=Array.isArray(data)?data[0]:data,bad=error?'wrong':okPlan(r);
+  if(r&&r.mobile)lastMob=r.mobile;
   if(bad==='expired'&&r&&r.mobile){await sb.auth.signOut();openBuy(r.mobile,true,bil('overPlan'));return}
   if(bad){await sb.auth.signOut();const why=error?' [rpc: '+(error.message||error.code)+']':!r?' [members row missing]':'';renderLogin(ct(bad)+why);show('login');return}
-  MEMBER=r;renderHome();show('menu');
+  MEMBER=r;renderHome();show('menu');fillHelp('#homeHelp','home');
   clearInterval(statusT);statusT=setInterval(checkStatus,15000);
 }
 async function checkStatus(){
@@ -2473,7 +2476,7 @@ const BILT={
   utr:'UPI transaction ID / UTR (12 digits, see your UPI app)',sent:'I have paid · Submit',review:'Thank you! We will check your payment and switch on your account within 24 hours. Then log in with your mobile number and password.',
   ok:'Payment received! 🎉 Your plan is active till',loginNow:'Login now',checking:'Checking your payment…',notyet:'Payment not received yet. If money was cut, wait 5 minutes and refresh, or contact us.',
   err:{mobile:'Enter a correct 10 digit mobile number',plan:'Please choose a plan',password:'Password must be 6 to 32 characters',utr:'Enter the transaction ID from your UPI app','too many':'Too many tries today. Please contact us.',
-   exists:'This number already has an account. Leave password empty to renew.','instamojo off':'Online payment is off right now','upi off':'UPI payment is off right now',consent:'Please tick the parent consent box','trial used':'This number already has an account. Log in, or buy a plan.','trial off':'Free demo is off right now'},
+   exists:'This number already has an account. Leave password empty to renew.','instamojo off':'Online payment is off right now','upi off':'UPI payment is off right now',consent:'Please tick the parent consent box','trial used':'This number already has an account. Log in, or buy a plan.','trial off':'Free demo is off right now','instamojo down':'Online payment is not working right now. Please pay by UPI below.'},
   nopay:'Payment is not set up yet. Please contact us.',trialBtn:m=>`🎁 ${m} minute free try`,trialT:m=>`Try MoveKaro free for ${m} minutes`,trialSub:'Make your account now. After the free time, choose a plan to keep playing.',trialGo:'Start free demo',demo:'Free demo',buyNow:'Buy plan',over:'Your free demo is over 🎉 Choose a plan to keep playing.',overPlan:'Your plan has ended. Renew to keep playing.',trialMin:'Free demo minutes (0 = off)',help:'Need help? WhatsApp us',back:'Back',amount:'Amount',renewBtn:'Renew',pick:'Pick a plan first',
   plans:'Plans',addPlan:'Add plan',pname:'Name (English)',pnameHi:'Name (Hinglish)',price:'Price ₹',pdays:'Days',pnote:'Note (optional)',show:'Show',save:'Save',saved:'Saved ✓',
   pay:'Payment settings',upiId:'UPI ID (e.g. name@okaxis)',upiName:'Name in UPI',imOn:'Online payment (Instamojo)',upiOn:'Direct UPI payment',supWa:'Support WhatsApp (10 digit)',
@@ -2484,7 +2487,7 @@ const BILT={
   utr:'UPI transaction ID / UTR (12 digit, UPI app mein dikhega)',sent:'Maine pay kar diya · Submit',review:'Shukriya! Hum payment check karke 24 ghante mein account chalu kar denge. Phir apne mobile number aur password se login karo.',
   ok:'Payment mil gaya! 🎉 Aapka plan chalu hai, valid till',loginNow:'Ab login karo',checking:'Payment check ho raha hai…',notyet:'Abhi payment nahi mila. Paise kat gaye hain toh 5 minute ruk ke refresh karo, ya humse baat karo.',
   err:{mobile:'Sahi 10 digit mobile number daalo',plan:'Plan chuno',password:'Password 6 se 32 akshar ka hona chahiye',utr:'UPI app se transaction ID daalo','too many':'Aaj bahut baar try ho gaya. Humse baat karo.',
-   exists:'Is number pe account pehle se hai. Renew ke liye password khaali chhodo.','instamojo off':'Online payment abhi band hai','upi off':'UPI payment abhi band hai',consent:'Parent consent wale box pe tick karein','trial used':'Is number pe account pehle se hai. Login karein ya plan khareedein.','trial off':'Free demo abhi band hai'},
+   exists:'Is number pe account pehle se hai. Renew ke liye password khaali chhodo.','instamojo off':'Online payment abhi band hai','upi off':'UPI payment abhi band hai',consent:'Parent consent wale box pe tick karein','trial used':'Is number pe account pehle se hai. Login karein ya plan khareedein.','trial off':'Free demo abhi band hai','instamojo down':'Online payment abhi nahi chal raha. Neeche UPI se pay karein.'},
   nopay:'Payment abhi set nahi hua. Humse baat karo.',trialBtn:m=>`🎁 ${m} minute free try`,trialT:m=>`MoveKaro ${m} minute free khelo`,trialSub:'Abhi account banao. Free time ke baad khelte rehne ke liye plan chuno.',trialGo:'Free demo shuru karo',demo:'Free demo',buyNow:'Plan lo',over:'Aapka free demo khatam 🎉 Khelte rehne ke liye plan chuno.',overPlan:'Aapka plan khatam ho gaya. Khelte rehne ke liye renew karo.',trialMin:'Free demo minute (0 = band)',help:'Madad chahiye? WhatsApp karo',back:'Wapas',amount:'Amount',renewBtn:'Renew',pick:'Pehle plan chuno',
   plans:'Plans',addPlan:'Naya plan',pname:'Naam (English)',pnameHi:'Naam (Hinglish)',price:'Keemat ₹',pdays:'Din',pnote:'Note (optional)',show:'Dikhao',save:'Save',saved:'Save ho gaya ✓',
   pay:'Payment settings',upiId:'UPI ID (jaise name@okaxis)',upiName:'UPI mein naam',imOn:'Online payment (Instamojo)',upiOn:'Seedha UPI payment',supWa:'Support WhatsApp (10 digit)',
@@ -2514,7 +2517,7 @@ function renderBuy(){const S=BUY.set,box=$('#buyBody'),imOn=S.instamojo_on==='1'
    ${!imOn&&!upOn?`<p class="err">${esc(bil('nopay'))}</p>`:''}
    <div class="row">${imOn?`<button class="btn" id="byIm">💳 ${esc(bil('payOn'))}</button>`:''}${upOn?`<button class="btn ${imOn?'ghost':''}" id="byUp">📱 ${esc(bil('payUpi'))}</button>`:''}</div>
    <div id="upiBox"></div><p id="byErr" class="err"></p>
-   <div class="row">${wa}<button class="btn ghost" id="byBack">${esc(bil('back'))}</button></div>${PWR}`;
+   <div id="buyHelp">${helpHTML(S,'buy')}</div><button class="btn ghost" id="byBack">${esc(bil('back'))}</button>${PWR}`;
   for(const b of box.querySelectorAll('[data-pl]'))b.onclick=()=>{BUY.pick=+b.dataset.pl;keep();renderBuy()};
   const keep=()=>{BUY.agree=$('#byAgree').checked;BUY.mobile=$('#byM').value;BUY.name=$('#byN')?.value||'';BUY.pw=$('#byP')?.value||''};
   if($('#byN')){$('#byN').value=BUY.name||'';$('#byP').value=BUY.pw||''}
@@ -2525,13 +2528,13 @@ function renderBuy(){const S=BUY.set,box=$('#buyBody'),imOn=S.instamojo_on==='1'
     const{data,err}=await fnCall('billing',{action:'order',consent:true,method:'instamojo',mobile:m,name:BUY.name,password:BUY.pw,plan_id:p.id,return_url:location.origin+location.pathname});
     if(err){$('#byErr').textContent=bErr(err);return}location.href=data.pay_url};
   if($('#byUp'))$('#byUp').onclick=async()=>{const m=check();if(!m)return;const link=upiLink(p);
-    $('#upiBox').innerHTML=`<div class="upiB"><p><b>${esc(bil('amount'))}: ₹${p.price}</b> · ${esc(S.upi_id)}</p><div id="qr" class="qr"></div><p class="muted small">${esc(bil('scan'))}</p>
+    $('#upiBox').innerHTML=`<div class="upiB"><p><b>${esc(bil('amount'))}: ₹${p.price}</b> · ${esc(S.upi_id)}</p><div id="qr" class="upiQR"></div><p class="muted small">${esc(bil('scan'))}</p>
      <a class="btn sm" href="${esc(link)}">${esc(bil('openUpi'))}</a>
      <label><span>${esc(bil('utr'))}</span><input id="byU" maxlength="30" inputmode="text" autocapitalize="characters"></label><button class="btn" id="bySent">${esc(bil('sent'))}</button></div>`;
     try{await loadQR();const q=qrcode(0,'M');q.addData(link);q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:5,margin:2})}catch(e){$('#qr').textContent=S.upi_id}
     $('#bySent').onclick=async()=>{const m2=check();if(!m2)return;const utr=$('#byU').value.trim();if(utr.replace(/\s/g,'').length<6){$('#byErr').textContent=bErr('utr');return}$('#byErr').textContent=ct('loading');
       const{err}=await fnCall('billing',{action:'order',consent:true,method:'upi',mobile:m2,name:BUY.name,password:BUY.pw,plan_id:p.id,utr});
-      if(err){$('#byErr').textContent=bErr(err);return}box.innerHTML=`<h2>🙏</h2><p class="tip" style="font-size:18px">${esc(bil('review'))}</p>${wa}<button class="btn" id="byLg">${esc(ct('login'))}</button>${PWR}`;
+      if(err){$('#byErr').textContent=bErr(err);return}box.innerHTML=`<h2>🙏</h2><p class="tip" style="font-size:18px">${esc(bil('review'))}</p>${helpHTML(S,'pending',m2)}<button class="btn" id="byLg">${esc(ct('login'))}</button>${PWR}`;
       $('#byLg').onclick=()=>{renderLogin();show('login')}};
     $('#upiBox').scrollIntoView({behavior:'smooth'})}}
 async function buyReturn(oid){show('buy');const box=$('#buyBody');let tries=0;
@@ -2544,6 +2547,18 @@ async function buyReturn(oid){show('buy');const box=$('#buyBody');let tries=0;
     box.innerHTML=`<h2>⚠️</h2><p class="tip">${esc(bil('notyet'))}</p><button class="btn" id="byRe">↻</button><button class="btn ghost" id="byLg">${esc(ct('login'))}</button>${PWR}`;
     $('#byRe').onclick=()=>{tries=0;tick()};$('#byLg').onclick=()=>{history.replaceState(null,'',location.pathname);renderLogin();show('login')}};
   await sbLoad();tick()}
+// ----- help / contact -----
+const HT={en:{h:'Need help? We are here',wa:'WhatsApp',call:'Call',mail:'Email',pend:'Payments are usually approved within 24 hours. Need it faster? Message us with your mobile number.',
+  m:{login:'Hi, I need help logging in to MoveKaro.',pending:'Hi, my MoveKaro payment is pending. Mobile: ',buy:'Hi, I need help buying a MoveKaro plan.',home:'Hi, I need help with MoveKaro.'}},
+ hi:{h:'Madad chahiye? Hum yahin hain',wa:'WhatsApp',call:'Call',mail:'Email',pend:'Payment aam taur pe 24 ghante mein approve ho jaata hai. Jaldi chahiye? Apne mobile number ke saath humein message karein.',
+  m:{login:'Namaste, mujhe MoveKaro login mein madad chahiye.',pending:'Namaste, mera MoveKaro payment pending hai. Mobile: ',buy:'Namaste, mujhe MoveKaro plan khareedne mein madad chahiye.',home:'Namaste, mujhe MoveKaro mein madad chahiye.'}}};
+let PUB=null,PUBat=0,lastMob='';
+async function pubSettings(){if(PUB&&Date.now()-PUBat<60000)return PUB;await sbLoad();const{data}=await sb.from('settings').select('key,value');PUB=Object.fromEntries((data||[]).map(r=>[r.key,r.value]));PUBat=Date.now();return PUB}
+function helpHTML(S,ctx,mob){const wa=(S.support_wa||'').replace(/\D/g,'').slice(-10),em=S.support_email||'';if(!wa&&!em)return'';const T=HT[L],txt=T.m[ctx]+(ctx==='pending'?(mob||''):'');
+  return`<div class="helpB ${ctx==='pending'?'hot':''}"><b>🤝 ${esc(T.h)}</b>${ctx==='pending'?`<p>${esc(T.pend)}</p>`:''}<div class="row">
+   ${wa?`<a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/91${wa}?text=${encodeURIComponent(txt)}">💬 ${esc(T.wa)}</a><a class="btn ghost sm" href="tel:+91${wa}">📞 ${esc(T.call)} ${esc(wa)}</a>`:''}
+   ${em?`<a class="btn ghost sm" href="mailto:${esc(em)}?subject=${encodeURIComponent('MoveKaro help')}&body=${encodeURIComponent(txt)}">✉️ ${esc(T.mail)}</a>`:''}</div></div>`}
+async function fillHelp(sel,ctx,mob){try{const S=await pubSettings(),el=$(sel);if(el)el.innerHTML=helpHTML(S,ctx,mob)}catch(e){}}
 // ----- free demo -----
 async function trialButton(){const bx=$('#trialBox');if(!bx)return;try{await sbLoad();const{data}=await sb.from('settings').select('value').eq('key','trial_minutes').maybeSingle();
   const m=+(data&&data.value)||0;if(!m||!$('#trialBox'))return;$('#trialBox').innerHTML=`<button class="btn green big" id="lgTrial">${esc(bil('trialBtn')(m))}</button>`;$('#lgTrial').onclick=()=>openTrial(m)}catch(e){}}
@@ -2592,6 +2607,7 @@ async function adminBilling(){
    <input id="sUid" placeholder="${esc(bil('upiId'))}" value="${esc(S.upi_id||'')}" maxlength="60">
    <input id="sUnm" placeholder="${esc(bil('upiName'))}" value="${esc(S.upi_name||'')}" maxlength="60">
    <input id="sWa" type="tel" placeholder="${esc(bil('supWa'))}" value="${esc(S.support_wa||'')}" maxlength="13">
+   <input id="sEm" type="email" placeholder="Support email (optional)" value="${esc(S.support_email||'')}" maxlength="80">
    <label>${esc(bil('trialMin'))} <input id="sTr" type="number" min="0" max="1440" value="${esc(S.trial_minutes??'10')}" style="width:90px"></label>
    <button class="btn" id="sSave">${esc(bil('save'))}</button><span id="sMsg" class="tip"></span></div></details>`;
   return{html,wire:box=>{
@@ -2603,7 +2619,7 @@ async function adminBilling(){
       if(error){$('#plMsg').textContent=error.message;return}renderAdmin()};
     for(const b of box.querySelectorAll('[data-pd]'))b.onclick=async()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent=ct('sure');return}
       const{error}=await sb.from('plans').delete().eq('id',+b.dataset.pd);if(error){await sb.from('plans').update({active:false}).eq('id',+b.dataset.pd)}renderAdmin()};
-    $('#sSave').onclick=async()=>{const up=[['instamojo_on',$('#sIm').checked?'1':'0'],['upi_on',$('#sUp').checked?'1':'0'],['upi_id',$('#sUid').value.trim()],['upi_name',$('#sUnm').value.trim()],['support_wa',$('#sWa').value.replace(/\D/g,'').slice(-10)],['trial_minutes',String(Math.max(0,Math.min(1440,+$('#sTr').value||0)))]].map(([key,value])=>({key,value}));
+    $('#sSave').onclick=async()=>{const up=[['instamojo_on',$('#sIm').checked?'1':'0'],['upi_on',$('#sUp').checked?'1':'0'],['upi_id',$('#sUid').value.trim()],['upi_name',$('#sUnm').value.trim()],['support_wa',$('#sWa').value.replace(/\D/g,'').slice(-10)],['support_email',$('#sEm').value.trim()],['trial_minutes',String(Math.max(0,Math.min(1440,+$('#sTr').value||0)))]].map(([key,value])=>({key,value}));
       const{error}=await sb.from('settings').upsert(up);$('#sMsg').textContent=error?error.message:bil('saved')}}}}
 // ----- setup guide + parent safety consent -----
 const SAFE_VER='2026-12';
@@ -2644,7 +2660,7 @@ function safetyHTML(withBox){return`<h3>⚠️ ${esc(gd('safeT'))}</h3><ul class
 function openGuide(next){const need=!safeOK();show('guide');const box=$('#guideBody');
   box.innerHTML=`<h2>${esc(gd('title'))}</h2><div class="gSteps">${gd('steps').map(([e,t,d],i)=>`<div class="gStep"><span class="gE">${e}</span><div><b>${i+1}. ${esc(t)}</b><p>${esc(d)}</p></div></div>`).join('')}</div>
    <div class="gSafe">${safetyHTML(need)}</div><p id="gErr" class="err"></p>
-   <div class="row"><button class="btn" id="gGo">${esc(next?gd('go'):need?gd('go'):gd('close'))}</button>${!need&&!next?'':`<button class="btn ghost" id="gBack">${esc(bil('back'))}</button>`}</div>${PWR}`;
+   <div class="row"><button class="btn" id="gGo">${esc(next?gd('go'):need?gd('go'):gd('close'))}</button>${!need&&!next?'':`<button class="btn ghost" id="gBack">${esc(bil('back'))}</button>`}</div><div id="gHelp"></div>${PWR}`;fillHelp('#gHelp','home');
   const done=()=>{if(next)next();else show('menu')};
   $('#gGo').onclick=()=>{if(need){if(!$('#sfAgree').checked){$('#gErr').textContent=gd('need');$('#sfAgree').closest('label').classList.add('shake');return}
       store.set('safety',{v:SAFE_VER,at:new Date().toISOString()});if(CLOUD&&MEMBER&&sb)sb.rpc('accept_terms').then(()=>{},()=>{})}done()};
